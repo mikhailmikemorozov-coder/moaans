@@ -49,7 +49,7 @@ test('only POST', async () => {
 })
 
 test('methods outside the allow-list are rejected', async () => {
-  for (const m of ['setWebhook', 'logOut', 'close', 'sendVideo', 'getFile', 'deleteMessage', '', '../getMe', 'getMe/x']) {
+  for (const m of ['setWebhook', 'logOut', 'close', 'sendAudio', 'getFile', 'deleteMessage', '', '../getMe', 'getMe/x']) {
     const tg = fakeTelegram()
     const res = await handle(post(m), ENV, tg.impl)
     assert.equal(res.status, 400, m)
@@ -105,7 +105,7 @@ test('Telegram errors come back with their status; the token never leaks', async
 test('allow-list is what the server needs', () => {
   assert.deepEqual([...ALLOWED_METHODS].sort(), [
     'answerCallbackQuery', 'deleteWebhook', 'getMe', 'getUpdates', 'getWebhookInfo',
-    'sendDocument', 'sendMediaGroup', 'sendMessage', 'sendPhoto',
+    'sendDocument', 'sendMediaGroup', 'sendMessage', 'sendPhoto', 'sendVideo',
   ])
 })
 
@@ -126,4 +126,16 @@ test('sendDocument (the order PDF) is passed through as multipart', async () => 
   assert.equal(res.status, 200)
   assert.ok(seen.url.endsWith('/sendDocument'))
   assert.match(seen.type, /^multipart\/form-data/)
+})
+
+test('omoy uses its own token and never falls back to the default', async () => {
+  const tg = fakeTelegram()
+  const request = () => post('getMe&bot=omoy')
+  const missing = await handle(request(), ENV, tg.impl)
+  assert.equal(missing.status, 503)
+  assert.match((await missing.json()).description, /omoy/i)
+  assert.equal(tg.calls.length, 0)
+  const env = { ...ENV, TELEGRAM_BOT_TOKEN_OMOY: 'test-omoy' }
+  assert.equal((await handle(request(), env, tg.impl)).status, 200)
+  assert.equal(tg.calls[0].url, 'https://api.telegram.org/bottest-omoy/getMe')
 })

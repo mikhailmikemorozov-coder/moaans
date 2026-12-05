@@ -47,13 +47,17 @@ function sameKey(given, expected) {
 
 export async function handle(request, env = process.env, fetchImpl = fetch) {
   if (request.method !== 'POST') return reply(405, 'POST only')
-  const token = env.TELEGRAM_BOT_TOKEN
+  const params = new URL(request.url).searchParams
+  const bot = params.get('bot')
+  if (bot && bot !== 'omoy') return reply(400, 'unknown bot')
+  const token = bot === 'omoy' ? env.TELEGRAM_BOT_TOKEN_OMOY : env.TELEGRAM_BOT_TOKEN
   const key = env.BC_RELAY_KEY
+  if (bot === 'omoy' && !token) return reply(503, 'omoy bot is not configured')
   if (!token || !key) return reply(503, 'not configured')
   const given = request.headers.get('x-relay-key')
   if (!given || !sameKey(given, key)) return reply(401, 'bad key')
 
-  const method = new URL(request.url).searchParams.get('m') || ''
+  const method = params.get('m') || ''
   if (!ALLOWED_METHODS.has(method)) return reply(400, 'method not allowed')
   const type = request.headers.get('content-type') || ''
   if (!/^(application\/json|multipart\/form-data)/i.test(type)) {
