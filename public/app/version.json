@@ -1,7 +1,7 @@
 {
   "version": "2.1.14",
-  "build": 29,
-  "notes": "Скидка на заказ не на все работы и скидка на отдельную работу; обе видны в заказ-наряде",
-  "sha256": "6336c64328385d9ed856ebedb7984101a71df0b9d14da3094d019ef3239a95a2",
+  "build": 30,
+  "notes": "Новое название «О мой бокс!», вход crm.omoyboks.ru, общий Telegram-бот",
+  "sha256": "7e99ae47815ffec2e0a35fda8693b87a3e87a44bcaa03d0a632f2cca8007cf6c",
   "url": "https://bi-color.ru/app/bicolor.apk"
 }
