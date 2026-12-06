@@ -1,7 +1,7 @@
 {
-  "version": "2.1.14",
-  "build": 30,
-  "notes": "Новое название «О мой бокс!», вход crm.omoyboks.ru, общий Telegram-бот",
-  "sha256": "7e99ae47815ffec2e0a35fda8693b87a3e87a44bcaa03d0a632f2cca8007cf6c",
+  "version": "2.1.15",
+  "build": 31,
+  "notes": "Скидка клиента на покраску; подпись сервиса в сообщениях бота",
+  "sha256": "1055b816b54bce8731541d44b57cd44268dee7f356a798785259a4d08eb21c8f",
   "url": "https://bi-color.ru/app/bicolor.apk"
 }
