@@ -1,7 +1,7 @@
 {
   "version": "2.1.15",
-  "build": 31,
-  "notes": "Скидка клиента на покраску; подпись сервиса в сообщениях бота",
-  "sha256": "1055b816b54bce8731541d44b57cd44268dee7f356a798785259a4d08eb21c8f",
+  "build": 32,
+  "notes": "Шиномонтаж отдельной вкладкой приёмки",
+  "sha256": "68ed06eee350eae58fdcb649a5a2bbfe02db69810c940bca49278f0c3608afe5",
   "url": "https://bi-color.ru/app/bicolor.apk"
 }
