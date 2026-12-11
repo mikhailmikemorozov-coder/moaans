@@ -1450,6 +1450,9 @@ export default function App() {
             <div style={{ fontSize: 13, color: "rgba(255,255,255,.2)" }}>© 2026 BI Color. Все права защищены.</div>
             <div style={{ fontSize: 13, color: "rgba(255,255,255,.2)", cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }} onClick={() => setPrivacyOpen(true)}>Политика конфиденциальности</div>
           </div>
+          <p style={{ margin: "12px 0 0", fontSize: 13, color: "rgba(255,255,255,.55)" }}>
+            Заказы и уведомления клиентам — в CRM <a href="https://omoyboks.ru/?utm_source=bi-color.ru&utm_medium=referral&utm_campaign=footer" style={{ color: "inherit", textUnderlineOffset: 3 }}>О мой бокс!</a>
+          </p>
         </div>
       </footer>
     </div>
