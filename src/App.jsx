@@ -320,7 +320,11 @@ export default function App() {
     const [g, c] = await Promise.allSettled([googlePath, crmPath]);
     leadCaptchaRef.current?.reset();
     setSending(false);
-    if (g.status === "fulfilled" || c.status === "fulfilled") setSubmitted(true);
+    if (g.status === "fulfilled" || c.status === "fulfilled") {
+      setSubmitted(true);
+      // Цель Метрики для Директа: заявка с сайта ушла.
+      try { window.ym?.(109118479, "reachGoal", "lead_sent"); } catch { /* Метрика не загрузилась */ }
+    }
     else setSendFailed(true);
   };
 
@@ -625,7 +629,7 @@ export default function App() {
             </Link>
           </div>
           <div style={{ padding: "24px 32px 48px", borderTop: "1px solid rgba(255,255,255,.06)", display: "flex", flexDirection: "column", gap: 16 }}>
-            <a href="tel:+79652130999" style={{ fontFamily: "'Rajdhani'", fontSize: 22, fontWeight: 700, color: "rgba(255,255,255,.6)", letterSpacing: 1 }}>+7 (965) 213-09-99</a>
+            <a href="tel:+79858691106" style={{ fontFamily: "'Rajdhani'", fontSize: 22, fontWeight: 700, color: "rgba(255,255,255,.6)", letterSpacing: 1 }}>+7 (985) 869-11-06</a>
             <a href="tel:+79251101052" style={{ fontFamily: "'Rajdhani'", fontSize: 20, fontWeight: 700, color: "rgba(255,255,255,.45)", letterSpacing: 1 }}>+7 (925) 110-10-52</a>
             <button className="btn btn-grad" onClick={() => scrollTo("contact")} style={{ justifyContent: "center" }}>Записаться</button>
             {bcEnabled && (
@@ -685,8 +689,8 @@ export default function App() {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <a className="nav-phone" href="tel:+79652130999" style={{ fontFamily: "'Rajdhani'", fontSize: 17, fontWeight: 700, color: "rgba(255,255,255,.8)", letterSpacing: 0.5 }}>
-            +7 (965) 213-09-99
+          <a className="nav-phone" href="tel:+79858691106" style={{ fontFamily: "'Rajdhani'", fontSize: 17, fontWeight: 700, color: "rgba(255,255,255,.8)", letterSpacing: 0.5 }}>
+            +7 (985) 869-11-06
           </a>
           <button className="btn btn-grad btn-sm nav-cta-btn" onClick={() => scrollTo("contact")}>Записаться</button>
           <button className="hamburger" onClick={() => setMobileMenu(true)} aria-label="Меню">
