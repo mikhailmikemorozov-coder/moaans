@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Logo } from "./Logo";
 
-const PHONE = { label: "+7 (985) 869-11-06", href: "tel:+79858691106" };
+const PHONE = { label: "+7 (925) 110-10-52", href: "tel:+79251101052" };
 
 const NAV = [
   ["Услуги",   "/#services"],
