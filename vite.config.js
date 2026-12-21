@@ -1,5 +1,7 @@
+import process from 'node:process'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { caliperMeta } from './src/lib/caliperMeta.js'
 import { mkdirSync, readFileSync, writeFileSync } from 'fs'
 
 const routeMeta = {
@@ -23,11 +25,7 @@ const routeMeta = {
     description: 'Реставрация и ремонт литых дисков в Москве: правка геометрии, аргонная сварка TIG, технология Димет. Бесплатная диагностика. Гарантия 4 года. Сервис BI Color, Внуково.',
     canonical: 'https://bi-color.ru/remont-diskov-moskva',
   },
-  'pokraska-supportov-moskva': {
-    title: 'Покраска суппортов в Москве — термостойкая краска | BI Color',
-    description: 'Покраска тормозных суппортов термостойкой краской до 300°C. Любой цвет RAL: красный, жёлтый, синий. От 2 000 руб./суппорт. Москва, Внуково.',
-    canonical: 'https://bi-color.ru/pokraska-supportov-moskva',
-  },
+  'pokraska-supportov-moskva': caliperMeta,
   'tseny': {
     title: 'Цены на покраску и ремонт дисков в Москве | BI Color',
     description: 'Цены на покраску дисков, алмазную проточку, ремонт и восстановление, покраску суппортов в Москве. BI Color, Внуково. +7 (499) 136-55-00.',
@@ -126,6 +124,12 @@ function injectMeta(html, meta) {
     /<meta property="og:description" content="[^"]*"/,
     `<meta property="og:description" content="${meta.description}"`
   )
+  if (meta.image) {
+    result = result.replace(
+      /<meta property="og:image" content="[^"]*"/,
+      `<meta property="og:image" content="${meta.image}"`
+    )
+  }
   return result
 }
 

@@ -1,44 +1,171 @@
-import ServicePage from "./ServicePage";
+import { useRef, useState } from "react";
+import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import { SiteHeader } from "../components/SiteHeader";
+import { Logo } from "../components/Logo";
+import { caliperMeta as meta } from "../lib/caliperMeta";
+import "./PokraskaSupportov.css";
+
+const booking = "/?service=supporty#contact";
+const phone = "tel:+79251101052";
+const photos = [
+  { src: "lettering", alt: "Красная надпись на жёлтом тормозном суппорте крупным планом", label: "Жёлтый глянец · красная надпись" },
+  { src: "detail", position: "50% 58%", alt: "Покрашенный суппорт с надписью на автомобиле", label: "Жёлтый глянец · на автомобиле" },
+  { src: "brembo-red-pair", position: "50% 25%", alt: "Два красных суппорта Brembo с белой надписью", label: "Красный глянец · белая надпись" },
+  { src: "brembo-teal", position: "50% 68%", alt: "Бирюзовый суппорт Brembo с чёрной надписью", label: "Бирюзовый · чёрная надпись" },
+  { src: "purple-close", alt: "Суппорт с покрытием фиолетовый металлик", label: "Фиолетовый металлик · без надписи" },
+];
+const steps = [
+  { src: "prep", title: "Подготовка металла", alt: "Очищенные суппорт и скоба перед покраской",
+    text: "Удаляем старое покрытие, ржавчину и тормозную пыль. Обезжириваем поверхность и готовим её к покраске." },
+  { src: "pair", title: "Цвет и надпись", alt: "Два готовых жёлтых суппорта с красными буквами на столе в мастерской",
+    text: "Для этой пары выбрали жёлтый глянец. Буквы по краям сделали крупнее, а цифры уместили прямо над вырезом корпуса." },
+  { src: "fitted", title: "На автомобиле", alt: "Установленный жёлтый суппорт с красной надписью рядом с тормозным диском",
+    text: "На месте видно, как надпись повторяет изгиб суппорта. Красные буквы хорошо читаются на жёлтом фоне." },
+];
+const faq = [
+  ["Сколько стоит покраска суппортов с надписью?", "Покраска стоит от 2 000 ₽ за один суппорт. Для расчёта укажите модель автомобиля, количество суппортов, цвет и текст. Итоговую цену с надписью согласуем до начала работы."],
+  ["Что можно написать на суппорте?", "Любой текст, например ваши инициалы, название клуба или модели автомобиля. Если есть эскиз, пришлите его в Telegram. Если нет, достаточно текста. Подберём размер и расположение букв под форму детали."],
+  ["Можно заказать покраску без надписи?", "Да. Выберите однотонное покрытие по палитре RAL. Можно подобрать оттенок в тон кузову или сделать яркий акцент за спицами диска."],
+  ["Нужно ли снимать суппорты?", "Для равномерного покрытия со всех сторон рекомендуем красить снятые детали. Если хотите приехать на машине, заранее обсудите с мастером снятие и установку."],
+  ["Какую краску вы используете?", "Для тормозных суппортов используем термостойкую порошковую краску. Покрытие запекаем в печи."],
+  ["Можно покрасить диски и суппорты вместе?", "Да, цвета дисков и суппортов можно подобрать вместе. Стоимость покраски дисков рассчитаем отдельно по диаметру и состоянию."],
+];
+
+function Arrow({ back = false }) {
+  return <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d={back ? "M20 12H4m7-7-7 7 7 7" : "M4 12h16m-7-7 7 7-7 7"} />
+  </svg>;
+}
+
+function Gallery() {
+  const [index, setIndex] = useState(0);
+  const dialog = useRef(null);
+  const start = useRef(null);
+  const current = photos[index];
+  const move = delta => setIndex(i => (i + delta + photos.length) % photos.length);
+  const swipe = {
+    onTouchStart(e) { start.current = e.touches.length === 1 ? e.touches[0] : null; },
+    onTouchEnd(e) {
+      if (!start.current) return;
+      const dx = e.changedTouches[0].clientX - start.current.clientX;
+      const dy = e.changedTouches[0].clientY - start.current.clientY;
+      if (Math.abs(dx) > Math.max(45, Math.abs(dy))) move(dx < 0 ? 1 : -1);
+      start.current = null;
+    },
+  };
+  const controls = <div className="cp-controls">
+    <span aria-live="polite">{current.label}</span>
+    <button type="button" aria-label="Предыдущее фото" onClick={() => move(-1)}><Arrow back /></button>
+    <button type="button" aria-label="Следующее фото" onClick={() => move(1)}><Arrow /></button>
+  </div>;
+
+  return (
+    <div className="cp-gallery" role="group" aria-label="Фото работ BI Color">
+      <button type="button" className="cp-photo" aria-label="Увеличить фото" onClick={() => dialog.current.showModal()} {...swipe}>
+        <img src={`/support-${current.src}.webp`} alt={current.alt} fetchPriority="high"
+          srcSet={index === 0 ? "/support-lettering-small.webp 680w, /support-lettering.webp 1360w" : undefined}
+          sizes="(max-width: 780px) 92vw, 54vw" style={{ objectPosition: current.position }} />
+        <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6" /></svg></span>
+      </button>
+      <div className="cp-thumbs">
+        {photos.map((photo, i) => (
+          <button type="button" key={photo.src} aria-label={photo.label} aria-pressed={index === i} onClick={() => setIndex(i)}>
+            <img src={`/support-${i === 0 ? "lettering-small" : photo.src}.webp`} alt="" loading="lazy" style={{ objectPosition: photo.position }} />
+          </button>
+        ))}
+      </div>
+      {controls}
+      <dialog ref={dialog} className="cp-viewer" aria-label="Фото во весь экран"
+        onKeyDown={e => {
+          if (e.key === "ArrowRight") move(1);
+          if (e.key === "ArrowLeft") move(-1);
+        }}
+        onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
+        <button type="button" className="cp-close" aria-label="Закрыть фото" onClick={() => dialog.current.close()}>×</button>
+        <img src={`/support-${current.src}.webp`} alt={current.alt} loading="lazy" {...swipe} />
+        {controls}
+      </dialog>
+    </div>
+  );
+}
 
 export default function PokraskaSupportov() {
   return (
-    <ServicePage
-      meta={{
-        title: "Покраска суппортов в Москве — BI Color | от 2 000 ₽",
-        description: "Покраска тормозных суппортов в Москве: термостойкая краска, любой цвет, видно сквозь спицы дисков. Гарантия. Внуково, Центральная ул. 18с2.",
-        keywords: "покраска суппортов москва, покраска тормозных суппортов, красные суппорты, суппорты покраска цена внуково",
-        path: "/pokraska-supportov-moskva",
-        ogImage: "/og-supporty.png",
-      }}
-      color="#ff6b00"
-      h1="Покраска суппортов"
-      h1Accent="в Москве"
-      intro="Яркие суппорты сквозь спицы — эффектная деталь, которую замечают все. Термостойкая краска выдерживает нагрев до 300 °C, не выгорает и не шелушится."
-      price="от 2 000 ₽"
-      benefits={[
-        { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="24" height="24"><path d="M12 2C9.5 6.5 7 9 7 13a5 5 0 0010 0c0-3.5-1.5-5.5-3-7 0 1.5-.5 2.5-1 3C12.5 7 12.5 4 12 2z"/></svg>, title: "Термостойкая краска", desc: "Специальная краска для тормозных суппортов выдерживает нагрев до 300 °C в постоянном режиме. Не трескается и не выгорает." },
-        { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="24" height="24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z"/><path d="M20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>, title: "Любой цвет", desc: "Классический красный, жёлтый, синий, чёрный, зелёный — или любой нестандартный цвет под ваш стиль." },
-        { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="24" height="24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>, title: "Выглядит как спортивный авто", desc: "Цветные суппорты — деталь, которую сразу замечают. Особенно эффектно сочетается с тёмными дисками." },
-        { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="24" height="24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>, title: "Подготовка поверхности", desc: "Обезжириваем, грунтуем и только потом красим. Краска держится долго и не отслаивается при перепадах температур." },
-      ]}
-      faqItems={[
-        { q: "Нужно ли снимать суппорт?", a: "Для качественного результата — желательно. Полный демонтаж позволяет покрасить суппорт равномерно со всех сторон и правильно подготовить поверхность. При покраске на машине качество будет ниже." },
-        { q: "Выдержит ли краска нагрев?", a: "Да. Используем специализированную термостойкую краску, рассчитанную на постоянный нагрев до 300 °C. Активная зона тормозного диска нагревается значительно сильнее, чем суппорт, поэтому краска работает в штатном режиме." },
-        { q: "Какие цвета самые популярные?", a: "Красный — классика спортивного стиля. Жёлтый и синий — яркий акцент. Чёрный — строго и дорого, особенно с глянцем. Можем покрасить в любой цвет RAL по вашему выбору." },
-        { q: "Можно ли покрасить суппорты вместе с дисками?", a: "Да, и это популярное комплексное решение. Привозите и диски, и суппорты — сделаем всё за один приезд, согласуем цвета и выдадим общую гарантию." },
-      ]}
-      gallery={[
-        { src: "/support-brembo-red-pair.webp", alt: "Два суппорта Brembo покраска красный глянец", caption: "Два Brembo — красный глянец" },
-        { src: "/support-brembo-teal.webp", alt: "Brembo суппорт покраска бирюзовый", caption: "Brembo — бирюзовый" },
-        { src: "/support-red.webp", alt: "Суппорт покраска красный глянец", caption: "Красный глянец" },
-        { src: "/support-purple-close.webp", alt: "Суппорт покраска фиолетовый крупно", caption: "Фиолетовый металлик" },
-        { src: "/support-purple-pair.webp", alt: "Пара суппортов покраска фиолетовый", caption: "Два суппорта — фиолетовый" },
-      ]}
-      relatedServices={[
-        { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="32" height="32"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z"/><path d="M20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>, title: "Покраска дисков", desc: "Порошковая покраска в любой цвет RAL. Отлично сочетается с покраской суппортов.", price: "от 2 500 ₽", color: "#ff6b00", href: "/pokraska-diskov-moskva" },
-        { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="32" height="32"><path d="M6 3h12l3.3 5-9.3 13-9.3-13z"/><line x1="3" y1="8" x2="21" y2="8"/><path d="M6 3l6 5 6-5"/></svg>, title: "Алмазная проточка", desc: "Восстанавливаем заводской блеск diamond cut на станке с ЧПУ.", price: "от 5 000 ₽", color: "#00d4ff", href: "/almaznaya-prochka-diskov" },
-        { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="32" height="32"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>, title: "Ремонт дисков", desc: "Правка, сварка TIG/аргон, устранение трещин и деформаций.", price: "от 1 500 ₽", color: "#ff0080", href: "/remont-diskov-moskva" },
-      ]}
-    />
+    <div className="cp">
+      <Helmet>
+        <title>{meta.title}</title>
+        <meta name="description" content={meta.description} />
+        <link rel="canonical" href={meta.canonical} />
+        <meta property="og:title" content={meta.title} />
+        <meta property="og:description" content={meta.description} />
+        <meta property="og:url" content={meta.canonical} />
+        <meta property="og:image" content={meta.image} />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org", "@type": "Service",
+          name: "Покраска тормозных суппортов с надписью", url: meta.canonical, image: meta.image,
+          provider: { "@type": "AutoRepair", name: "BI Color", url: "https://bi-color.ru" },
+          areaServed: "Москва и Московская область",
+          offers: { "@type": "Offer", priceSpecification: { "@type": "PriceSpecification", minPrice: 2000, priceCurrency: "RUB" } },
+        })}</script>
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org", "@type": "FAQPage",
+          mainEntity: faq.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+        })}</script>
+      </Helmet>
+      <SiteHeader bookingHref={booking} />
+      <main>
+        <section className="cp-hero">
+          <div className="cp-title">
+            <p className="cp-kicker">Москва · Внуково</p>
+            <h1>Покраска <br />суппортов <br /><em>с надписью</em></h1>
+          </div>
+          <Gallery />
+          <div className="cp-intro">
+            <p>Выберите цвет и любую надпись. Подберём шрифт и размер букв под форму тормозного суппорта.</p>
+            <p className="cp-price"><strong>от 2 000 ₽</strong> за суппорт</p>
+            <div className="cp-actions">
+              <Link className="cp-primary" to={booking}>Узнать стоимость <Arrow /></Link>
+              <a href={phone}>Позвонить</a>
+            </div>
+          </div>
+        </section>
+        <section className="cp-process">
+          <p className="cp-kicker">В мастерской BI Color</p>
+          <h2>От чистого металла до установки</h2>
+          <div className="cp-steps">
+            {steps.map(({ src, alt, title, text }, i) => (
+              <figure key={src}>
+                <img src={`/support-${src}.webp`} alt={alt} loading="lazy" />
+                <figcaption><h3><span>0{i + 1}</span>{title}</h3><p>{text}</p></figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+        <section className="cp-faq">
+          <div><p className="cp-kicker">Перед записью</p><h2>Частые вопросы</h2>
+            <Link to="/blog/pokraska-supportov">Подробнее о покраске <Arrow /></Link>
+          </div>
+          <div>
+            {faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+          </div>
+        </section>
+        <section className="cp-contact">
+          <div><h2>Что напишем на ваших суппортах?</h2>
+            <p>Пришлите фото суппорта и текст в Telegram или оставьте заявку. Мастер подскажет, как разместить надпись, и рассчитает стоимость.</p>
+          </div>
+          <div className="cp-actions">
+            <a className="cp-primary" href="https://t.me/+79652130999" target="_blank" rel="noopener noreferrer">Написать в Telegram <Arrow /></a>
+            <Link to={booking}>Оставить заявку</Link>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <Link to="/"><Logo /></Link>
+        <div>Москва, пос. Внуково, Центральная ул., 18с2<br />Ежедневно с 10:00 до 19:00</div>
+        <nav><Link to="/pokraska-diskov-moskva">Покраска дисков</Link><Link to="/almaznaya-prochka-diskov">Алмазная проточка</Link><Link to="/remont-diskov-moskva">Ремонт дисков</Link></nav>
+        <div><a href={phone}>+7 (925) 110-10-52</a><br /><Link to="/tseny">Цены на услуги</Link></div>
+      </footer>
+    </div>
   );
 }

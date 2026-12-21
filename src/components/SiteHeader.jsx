@@ -20,7 +20,7 @@ const navLinkStyle = {
   transition: "color .2s", textDecoration: "none",
 };
 
-export function SiteHeader() {
+export function SiteHeader({ bookingHref = "/#contact" }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -66,13 +66,13 @@ export function SiteHeader() {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92v2z"/></svg>
             {PHONE.label}
           </a>
-          <a href="/#contact" className="shdr-cta" style={{
+          <a href={bookingHref} className="shdr-cta" style={{
             alignItems: "center", padding: "10px 24px",
             background: "linear-gradient(135deg,#ff6b00,#ff0080)", color: "#fff",
             borderRadius: 50, fontFamily: "'Rajdhani'", fontSize: 14, fontWeight: 700,
             letterSpacing: 1.5, textTransform: "uppercase", textDecoration: "none",
           }}>Записаться</a>
-          <button className="shdr-burger" onClick={() => setOpen(true)} style={{
+          <button className="shdr-burger" aria-label="Открыть меню" onClick={() => setOpen(true)} style={{
             background: "none", border: "none", cursor: "pointer",
             color: "rgba(255,255,255,.8)", padding: 8, alignItems: "center", justifyContent: "center",
           }}>
@@ -113,7 +113,7 @@ export function SiteHeader() {
             fontFamily: "'Rajdhani'", fontSize: 22, fontWeight: 700,
             color: "#ff6b00", textDecoration: "none", marginTop: 40, display: "block",
           }}>{PHONE.label}</a>
-          <a href="/#contact" style={{
+          <a href={bookingHref} style={{
             display: "block", marginTop: 16, padding: "16px 0", textAlign: "center",
             background: "linear-gradient(135deg,#ff6b00,#ff0080)", color: "#fff",
             borderRadius: 50, fontFamily: "'Rajdhani'", fontSize: 16, fontWeight: 700,

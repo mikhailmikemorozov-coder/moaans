@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { bcEnabled, sendLead } from "./lib/bcApi";
 import SmartCaptcha from "./components/SmartCaptcha";
@@ -104,8 +104,9 @@ const SERVICES = [
   },
   {
     id: 7, emoji: "🏎️", title: "Покраска суппортов",
-    short: "Яркие цвета, термостойкая краска — выглядит мощно сквозь спицы.",
-    price: "от 2 000 ₽", tag: null, color: "#ff6b00", variant: 2, url: "/pokraska-supportov-moskva",
+    short: "Порошковая покраска в любой цвет. Нанесём вашу надпись, инициалы или название модели.",
+    slug: "supporty", photo: "/support-lettering-small.webp",
+    price: "от 2 000 ₽", tag: "Любая надпись", color: "#ffda22", variant: 2, url: "/pokraska-supportov-moskva",
   },
   {
     id: 8, emoji: "🔩", title: "Шиномонтаж",
@@ -265,7 +266,11 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [activeService, setActiveService] = useState(null);
-  const [formData, setFormData] = useState({ name: "", phone: "", service: "", comment: "" });
+  const [params] = useSearchParams();
+  const [formData, setFormData] = useState(() => ({
+    name: "", phone: "", comment: "",
+    service: SERVICES.find(s => s.slug && s.slug === params.get("service"))?.title ?? "",
+  }));
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendFailed, setSendFailed] = useState(false);
@@ -273,7 +278,6 @@ export default function App() {
   const [leadCaptcha, setLeadCaptcha] = useState("");
   const leadCaptchaRef = useRef(null);
   const [statusOpen, setStatusOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState(0);
   const nameInputRef = useRef(null);
   const [calcSize, setCalcSize] = useState('R17');
   const [openFaq, setOpenFaq] = useState(null);
@@ -390,7 +394,7 @@ export default function App() {
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Порошковая покраска дисков" }, "price": "2500", "priceCurrency": "RUB" },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Алмазная проточка дисков" }, "price": "5000", "priceCurrency": "RUB" },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ремонт литых дисков" }, "price": "1500", "priceCurrency": "RUB" },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Покраска суппортов" }, "price": "2000", "priceCurrency": "RUB" }
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Покраска суппортов", "description": "Любой цвет и надпись на заказ", "url": "https://bi-color.ru/pokraska-supportov-moskva" }, "price": "2000", "priceCurrency": "RUB" }
             ]
           }
         })}</script>
@@ -824,7 +828,9 @@ export default function App() {
                 onClick={() => s.url ? navigate(s.url) : setActiveService(s)}>
                 {/* Illustration */}
                 <div style={{ position: "relative", height: 160, overflow: "hidden" }}>
-                  <ServiceIllustration color={s.color} variant={s.variant} icon={SERVICE_ICONS[s.id - 1]} />
+                  {s.photo
+                    ? <img loading="lazy" src={s.photo} alt="Жёлтый тормозной суппорт с красной надписью" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    : <ServiceIllustration color={s.color} variant={s.variant} icon={SERVICE_ICONS[s.id - 1]} />}
                   {s.tag && (
                     <div style={{ position: "absolute", top: 10, right: 10 }}>
                       <span className="tag" style={{ background: "rgba(255,107,0,.9)", color: "#fff", fontSize: 10, padding: "3px 10px" }}>{s.tag}</span>
@@ -833,7 +839,9 @@ export default function App() {
                 </div>
                 {/* Text */}
                 <div style={{ padding: "18px 20px 22px", display: "flex", flexDirection: "column", flex: 1 }}>
-                  <h3 style={{ fontFamily: "'Rajdhani'", fontSize: 18, fontWeight: 700, letterSpacing: .4, marginBottom: 8 }}>{s.title}</h3>
+                  <h3 style={{ fontFamily: "'Rajdhani'", fontSize: 18, fontWeight: 700, letterSpacing: .4, marginBottom: 8 }}>
+                    {s.url ? <Link to={s.url} onClick={e => e.stopPropagation()} style={{ color: "inherit", textDecoration: "none" }}>{s.title}</Link> : s.title}
+                  </h3>
                   <p style={{ fontSize: 13, color: "rgba(255,255,255,.48)", lineHeight: 1.6, marginBottom: 14, flex: 1 }}>{s.short}</p>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                     <div style={{ fontFamily: "'Rajdhani'", fontSize: 21, fontWeight: 700, color: s.color }}>{s.price}</div>
@@ -1246,7 +1254,7 @@ export default function App() {
               </div>
               <div>
                 <label style={{ fontSize: 13, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8, letterSpacing: .5 }}>Комментарий (необязательно)</label>
-                <textarea className="input-field" rows={3} placeholder="Опишите задачу, марку авто, размер дисков..." value={formData.comment} onChange={e => setFormData({ ...formData, comment: e.target.value })} style={{ resize: "vertical" }} />
+                <textarea className="input-field" rows={3} placeholder={formData.service === "Покраска суппортов" ? "Модель авто, количество суппортов, цвет и текст надписи" : "Опишите задачу, марку авто, размер дисков..."} value={formData.comment} onChange={e => setFormData({ ...formData, comment: e.target.value })} style={{ resize: "vertical" }} />
               </div>
               {bcEnabled && (
                 <input type="text" name="website" value={honeypot} onChange={e => setHoneypot(e.target.value)}
