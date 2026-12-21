@@ -425,11 +425,6 @@ export default function App() {
             "postalCode": "143350",
             "addressCountry": "RU"
           },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 55.5965,
-            "longitude": 37.2714
-          },
           "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
@@ -525,6 +520,15 @@ export default function App() {
           margin-bottom: 20px;
         }
 
+        .home-intro { max-width: 700px; }
+        .home-intro h1 { font: 800 clamp(56px,5.8vw,80px)/1.04 var(--sans); letter-spacing: -.045em; margin: 0 0 22px; text-wrap: balance; }
+        .home-intro .home-sub { font: 18px/1.53 var(--sans); color: #d2d3d6; max-width: 490px; }
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+        .hero-btns .btn { font: 690 16px/1.35 var(--sans); min-height: 50px; text-transform: none; letter-spacing: 0; padding: 14px 24px; }
+        .home-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; margin-top: 40px; max-width: 690px; }
+        .home-stats > div { padding-left: 16px; border-left: 2px solid #ff6b0066; }
+        .home-stats strong { display: block; font: 780 30px/1.2 var(--sans); }
+        .home-stats span { color: #b7b5bc; font-size: 13px; }
         .home-story {
           display: flex; gap: 18px; align-items: center; padding: 12px;
           margin-top: 36px; border: 1px solid #ffffff26; border-radius: 18px;
@@ -536,6 +540,7 @@ export default function App() {
         .home-story strong { display: block; font-size: clamp(16px, 2.2vw, 22px); line-height: 1.18; margin: 6px 0 10px; letter-spacing: -.02em; }
         .home-story time { white-space: nowrap; }
         @media (min-width: 1150px) {
+          .home-intro, .home-stats { max-width: min(690px,62%); }
           .home-story {
             position: absolute; right: 0; top: 48%; transform: translateY(-50%);
             width: 35%; max-width: 400px; display: block; margin: 0; padding: 0; overflow: hidden;
@@ -545,7 +550,13 @@ export default function App() {
           .home-story strong { font-size: clamp(22px, 1.8vw, 26px); }
         }
         @media (max-width: 600px) {
-          .hero-section h1.fade-up { font-size: min(11.3vw, 56px) !important; }
+          .hero-section h1.fade-up { font-size: min(10.3vw, 54px) !important; margin-bottom: 14px; }
+          .home-intro .home-sub { font-size: 16px; }
+          .hero-btns { margin-top: 20px; gap: 10px; }
+          .hero-btns .btn { padding: 13px 10px; }
+          .hero-section .home-story { margin-top: 22px; }
+          .home-stats { margin-top: 26px; gap: 16px; }
+          .home-stats strong { font-size: 25px; }
           .home-story { gap: 12px; }
           .home-story span { font-size: 12px; }
         }
@@ -609,11 +620,13 @@ export default function App() {
         }
         @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
 
+        @media (max-width:1220px) {
+          .nav-desktop { display: none !important; }
+          .hamburger { display: flex !important; }
+        }
         @media (max-width:768px) {
           .nav-phone { display: none !important; }
           .nav-cta-btn { display: none !important; }
-          .nav-desktop { display: none !important; }
-          .hamburger { display: flex !important; }
           .about-grid { grid-template-columns: 1fr !important; gap: 48px !important; }
           .section-pad { padding: 60px 20px !important; }
           .section-pad-center { padding: 60px 20px !important; max-width: 100% !important; }
@@ -683,7 +696,7 @@ export default function App() {
           .top-info-bar { justify-content: flex-end; padding: 0 20px !important; }
           .info-bar-address { display: none !important; }
           .info-bar-hours { display: none !important; }
-          .hero-section { padding: 116px 20px 60px !important; }
+          .hero-section { padding: 130px 20px 48px !important; }
         }
       `}</style>
 
@@ -807,27 +820,18 @@ export default function App() {
         </div>
 
         <div style={{ maxWidth: 1200, width: "100%", margin: "0 auto", position: "relative", zIndex: 1 }}>
-          <div style={{ maxWidth: 760 }}>
-            <p className="section-kicker fade-up d1">Профессиональный сервис дисков</p>
-
-            <h1 className="fade-up d2" style={{ fontFamily: "'Rajdhani', sans-serif", fontSize: "clamp(52px, 8vw, 100px)", fontWeight: 700, lineHeight: .95, letterSpacing: 2, marginBottom: 28 }}>
-              <span style={{ color: "#fff" }}>ДИСКИ </span>
-              <span className="grad-text">КОТОРЫЕ<br />ВОСХИЩАЮТ</span>
-            </h1>
-
-            <p className="fade-up d3" style={{ fontSize: 18, color: "rgba(255,255,255,.55)", lineHeight: 1.75, maxWidth: 520, marginBottom: 44 }}>
-              Порошковая покраска, алмазная проточка, восстановление и кастомизация литых дисков. Профессиональное оборудование, гарантия результата и чёткие сроки.
+          <div className="home-intro">
+            <p className="section-kicker fade-up d1">Москва · Внуково</p>
+            <h1 className="fade-up d2">Покраска и ремонт <span className="grad-text">дисков</span></h1>
+            <p className="home-sub fade-up d3">
+              Порошковая покраска {from(minimum.paint)} за диск R13–R16. Комплект обычно готов за 1–2 рабочих дня.
             </p>
-
-            <div className="hero-btns fade-up d4" style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 64 }}>
-              <button className="btn btn-grad" onClick={() => scrollTo("prices")}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                Рассчитать стоимость
-              </button>
-              <button className="btn btn-outline" onClick={() => scrollTo("services")}>Наши услуги</button>
+            <div className="hero-btns fade-up d4">
+              <button className="btn btn-grad" onClick={() => scrollTo("prices")}>Рассчитать стоимость</button>
+              <Link className="btn btn-outline" to={servicePages.repair}>Показать повреждение</Link>
             </div>
             {bcEnabled && (
-              <div className="fade-up d4" style={{ marginTop: -44, marginBottom: 56 }}>
+              <div className="fade-up d4" style={{ marginTop: 16, marginBottom: 16 }}>
                 <span onClick={() => setStatusOpen(true)} role="button" tabIndex={0}
                   onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setStatusOpen(true); } }}
                   style={{ display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer", fontSize: 15, fontWeight: 700, color: "var(--blue)", borderBottom: "1px dashed rgba(0,212,255,.5)", paddingBottom: 2 }}>
@@ -837,15 +841,7 @@ export default function App() {
               </div>
             )}
 
-            {/* Stats row */}
-            <div className="stats-row" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 24 }}>
-              {STATS.map((s, i) => (
-                <div key={i} style={{ paddingLeft: 20, borderLeft: "2px solid rgba(255,107,0,.35)" }}>
-                  <div style={{ fontFamily: "'Rajdhani'", fontSize: 36, fontWeight: 700, lineHeight: 1 }} className="grad-text">{s.value}</div>
-                  <div style={{ fontSize: 13, color: "rgba(255,255,255,.45)", marginTop: 4 }}>{s.label}</div>
-                </div>
-              ))}
-            </div>
+
           </div>
           <Link to={nightStory.path} className="home-story">
             <img src="/night-teaser.webp" width="810" height="589" alt="Диск MKW после алмазной проточки" />
@@ -855,6 +851,12 @@ export default function App() {
               <span>Смотреть в блоге →</span>
             </div>
           </Link>
+          <div className="stats-row home-stats">
+            {STATS.map(s => <div key={s.label}>
+              <strong className="grad-text">{s.value}</strong>
+              <span>{s.label}</span>
+            </div>)}
+          </div>
         </div>
       </section>
 
@@ -1061,7 +1063,7 @@ export default function App() {
             <p className="section-kicker">Почему выбирают нас</p>
             <h2 className="section-title">Качество,<br />которое <span className="grad-text">говорит само</span></h2>
             <p style={{ color: "rgba(255,255,255,.5)", fontSize: 16, lineHeight: 1.75, marginBottom: 36 }}>
-              Мы специализируемся исключительно на работе с дисками. Никаких попутных услуг — только то, в чём мы профессионалы на 100%.
+              Красим и восстанавливаем диски, наносим надписи на суппорты. Здесь же можно переобуть машину, отполировать кузов и сделать химчистку салона.
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
               {ADVANTAGES.map((a, i) => (
@@ -1148,7 +1150,7 @@ export default function App() {
         <h2 className="section-title" style={{ textAlign: "center", marginBottom: 48 }}>До и <span className="grad-text">после</span></h2>
 
         <div style={{ position: "relative", maxWidth: 860, margin: "0 auto", borderRadius: 24, overflow: "hidden", border: "1px solid rgba(255,107,0,.2)", boxShadow: "0 24px 80px rgba(255,107,0,.12)" }}>
-          <img src="/before-after.webp" alt="Покраска дисков до и после — BI Color" style={{ width: "100%", display: "block" }} />
+          <img loading="lazy" decoding="async" src="/before-after.webp" width="1254" height="1254" alt="Покраска дисков до и после — BI Color" style={{ width: "100%", height: "auto", display: "block" }} />
 
           {/* До label */}
           <div style={{ position: "absolute", top: 20, left: 20, display: "flex", alignItems: "center", gap: 8, padding: "6px 16px", background: "rgba(0,0,0,.6)", backdropFilter: "blur(8px)", borderRadius: 50, border: "1px solid rgba(255,255,255,.15)" }}>
@@ -1172,14 +1174,14 @@ export default function App() {
 
         {/* Full-width work-1 */}
         <div style={{ marginTop: 32, borderRadius: 16, overflow: "hidden", border: "1px solid rgba(255,255,255,.07)" }}>
-          <img src="/work-1.webp" alt="Примеры работ — покраска дисков BI Color" style={{ width: "100%", display: "block" }} />
+          <img loading="lazy" decoding="async" src="/work-1.webp" width="1280" height="1280" alt="Примеры работ — покраска дисков BI Color" style={{ width: "100%", height: "auto", display: "block" }} />
         </div>
 
         {/* Gallery grid */}
         <div className="grid-2" style={{ marginTop: 16 }}>
           {["/work-5.webp", "/work-2.webp", "/work-3.webp", "/work-4.webp"].map((src, i) => (
             <div key={i} style={{ borderRadius: 16, overflow: "hidden", border: "1px solid rgba(255,255,255,.07)", aspectRatio: "16/9" }}>
-              <img src={src} alt={`Пример работы ${i + 1} — покраска дисков BI Color`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform .4s ease" }}
+              <img loading="lazy" decoding="async" src={src} alt={`Пример работы ${i + 1} — покраска дисков BI Color`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform .4s ease" }}
                 onMouseEnter={e => e.currentTarget.style.transform = "scale(1.04)"}
                 onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
               />

@@ -100,7 +100,7 @@ export default function PolirovkaPost() {
       {/* ВИДЕО */}
       <div style={{ padding: "0 20px 32px" }}>
         <div style={{ display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap" }}>
-          {["/polish-video-1.mp4", "/polish-video-2.mp4"].map((src, i) => (
+          {["/polish-video-1.mp4", "/polish-video-2.mp4"].map(src => (
             <div key={src} style={{ width: "100%", maxWidth: 340, aspectRatio: "9/16", borderRadius: 20, overflow: "hidden", boxShadow: "0 8px 60px rgba(255,215,0,.15)" }}>
               <video autoPlay loop muted playsInline style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}>
                 <source src={src} type="video/mp4" />
@@ -184,8 +184,8 @@ export default function PolirovkaPost() {
             Позвоните или приезжайте — оценим состояние кузова и скажем что можно сделать. Ежедневно 10:00–19:00, Москва, пос. Внуково, Центральная ул., 18с2.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <a href="tel:+79652130999" style={{ display: "inline-flex", alignItems: "center", padding: "12px 28px", background: "linear-gradient(135deg,#ffd700,#ff6b00)", color: "#fff", borderRadius: 50, fontFamily: "'Rajdhani'", fontSize: 15, fontWeight: 700, letterSpacing: 1 }}>
-              +7 (965) 213-09-99
+            <a href="tel:+79251101052" style={{ display: "inline-flex", alignItems: "center", padding: "12px 28px", background: "linear-gradient(135deg,#ffd700,#ff6b00)", color: "#fff", borderRadius: 50, fontFamily: "'Rajdhani'", fontSize: 15, fontWeight: 700, letterSpacing: 1 }}>
+              +7 (925) 110-10-52
             </a>
             <Link to="/polirovka-kuzova-moskva" style={{ display: "inline-flex", alignItems: "center", padding: "12px 28px", background: "transparent", color: "#fff", border: "1.5px solid rgba(255,215,0,.4)", borderRadius: 50, fontFamily: "'Rajdhani'", fontSize: 15, fontWeight: 700, letterSpacing: 1 }}>
               Полировка кузова →

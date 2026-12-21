@@ -31,12 +31,14 @@ export function SiteHeader({ bookingHref = "/#contact" }) {
         .shdr-phone { display: flex !important; }
         .shdr-cta { display: inline-flex !important; }
         .shdr-burger { display: none !important; }
+        @media (max-width: 1199px) {
+          .shdr-nav { display: none !important; }
+          .shdr-burger { display: flex !important; }
+        }
         @media (max-width: 900px) {
           .shdr { padding: 0 20px !important; }
-          .shdr-nav { display: none !important; }
           .shdr-phone { display: none !important; }
           .shdr-cta { display: none !important; }
-          .shdr-burger { display: flex !important; }
         }
       `}</style>
 
