@@ -100,3 +100,39 @@ test("phone and messenger clicks never count as a saved lead",()=>{
   assert.equal(contactGoal("https://max.ru/u/test"),"messenger_click");
   assert.equal(contactGoal("https://bi-color.ru/tseny"),null);
 });
+
+test("Nissan R17, fitting and bringing assembled wheels use separate CRM tariffs", () => {
+  const estimate = options => paintQuote("R17","paint",4,"Алюмохром",false,options);
+  assert.equal(estimate({mode:"none"}).total, 16000);
+  assert.equal(estimate({mode:"wheels"}).total, 18800);
+  const quote = estimate({mode:"car"});
+  assert.equal(quote.tyre.price, 3500);
+  assert.equal(quote.total, 19500);
+  assert.equal(estimate({mode:"car", frame:true}).total, 20600);
+  assert.equal(estimate({mode:"wheels", frame:true}).total, 19200);
+  assert.equal(estimate({mode:"none",frame:true,lowProfile:true}).total, 16000);
+  assert.throws(() => estimate({mode:"unknown"}), RangeError);
+  const lead = leadData(input, {quote, page:servicePages.paint});
+  assert.match(lead.service, /На машине, шиномонтаж \+3 500 ₽ · 19 500 ₽ · \/pokraska-diskov-moskva$/);
+});
+
+test("low profile rounds once for the whole set, express applies to the subtotal", () => {
+  const options = { mode:"car", lowProfile:true };
+  const quote = paintQuote("R20","paint",4,standardColor,true,options);
+  assert.equal(quote.tyre.surcharge,850);
+  assert.equal(quote.tyre.price,5850);
+  assert.equal(quote.total,34275);
+  assert.equal(paintQuote("R20","paint",1,standardColor,false,options).tyre.surcharge,213);
+  const missing = paintQuote("R14","paint",4,standardColor,false,{mode:"car",frame:true});
+  assert.equal(missing.total,11000);
+  assert.equal(missing.tyre.needsEstimate,true);
+  assert.match(leadData(input,{quote:missing}).service,/шиномонтаж уточнить/);
+  for (const mode of ["car","wheels"]) {
+    const full = paintQuote("R22","paint",4,"Алюмохром светлый",true,{mode,frame:true,lowProfile:true});
+    for (const page of Object.values(servicePages)) {
+      const entry = leadData(input,{quote:full,page,promo:"Срочный заказ за 24 часа (+50%)"});
+      assert.ok(entry.service.length <= 200, entry.service);
+      assert.equal(entry.comment,input.comment.trim());
+    }
+  }
+});

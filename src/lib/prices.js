@@ -48,15 +48,17 @@ export function diskGroups(service) {
 }
 
 export const expressPct = 50;
-export function paintQuote(size, service, count, color, express = false) {
+export function paintQuote(size, service, count, color, express = false, tyres = {}) {
   if (!sizes.includes(size) || !["paint", "paintLathe"].includes(service) ||
       !Number.isInteger(count) || count < 1 || count > 4 || !colors.includes(color)) {
     throw new RangeError("Проверьте параметры расчёта");
   }
   const base = diskPrices[size][service] * count;
   const extra = color === standardColor ? 0 : count * liquid.perDisk;
-  const rush = express ? Math.round((base + extra) * expressPct / 100) : 0;
-  return { size, service, count, color, base, extra, rush, total: base + extra + rush };
+  const tyre = tyreQuote(size, count, tyres);
+  const subtotal = base + extra + tyre.price;
+  const rush = express ? Math.round(subtotal * expressPct / 100) : 0;
+  return { size, service, count, color, base, extra, tyre, rush, total: subtotal + rush };
 }
 
 // Снятие и установка, шиномонтаж, балансировка. За колесо на автомобиле.
@@ -83,6 +85,11 @@ export const tyreRates = {
     R22: [600, 650, 650],
   },
 };
+// Колёса в сборе оплачиваются по отдельному тарифу в CRM.
+const assembled = {
+  cat1: { R13: 600, R14: 600, R15: 650, R16: 650, R17: 700, R18: 750, R19: 875, R20: 1000, R21: 1100, R22: 1200 },
+  cat3: { R16: 700, R17: 800, R18: 900, R19: 1000, R20: 1100, R21: 1200, R22: 1300 },
+};
 export const tyreExtras = { lowProfilePct: 50, tpms: 150, valve: 100 };
 export const wheelTotal = row => row[0] + row[1] + row[2];
 export const tyreTable = category => Object.entries(tyreRates[category]).map(([size, row]) =>
@@ -93,6 +100,24 @@ export const tyreCalc = (category, label) => ({
   prices: Object.values(tyreRates[category]).map(wheelTotal),
   defaultSize: Object.keys(tyreRates[category]).indexOf("R18"),
 });
+
+export const arrivals = {
+  none: "Диски сняты",
+  wheels: "Колёса в сборе",
+  car: "Приеду на машине",
+};
+
+function tyreQuote(size, count, { mode = "none", frame = false, lowProfile = false }) {
+  if (!Object.hasOwn(arrivals, mode)) throw new RangeError("Проверьте способ доставки");
+  if (mode === "none") return { mode, price: 0 };
+  const category = frame ? "cat3" : "cat1";
+  const row = tyreRates[category][size];
+  if (!row) return { mode, frame, lowProfile, price: 0, needsEstimate: true };
+  const unit = mode === "car" ? wheelTotal(row) : assembled[category][size];
+  // Как в CRM, доплата только за монтаж и демонтаж шин. Округляем один раз за комплект.
+  const surcharge = lowProfile ? Math.round(row[1] * count * tyreExtras.lowProfilePct / 100) : 0;
+  return { mode, frame, lowProfile, surcharge, price: unit * count + surcharge };
+}
 
 // Для разовой окраски одного суппорта действует отдельное предложение сайта.
 export const singleCaliper = 2000;

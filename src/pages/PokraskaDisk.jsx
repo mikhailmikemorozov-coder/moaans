@@ -1,3 +1,4 @@
+import { PaintIntro } from "../components/ServiceIntro";
 import * as prices from "../lib/prices";
 import ServicePage from "./ServicePage";
 
@@ -14,7 +15,7 @@ export default function PokraskaDisk() {
       color="#ff6b00"
       h1="Порошковая покраска"
       h1Accent="дисков в Москве"
-      intro="Трёхслойное нанесение: грунт — краска — лак. Каждый слой запекается в печи. Покрытие прочнее заводского: устойчиво к сколам, реагентам и мойке высокого давления."
+      Intro={PaintIntro}
       price={prices.from(prices.minimum.paint) + " за диск"}
       benefits={[
         { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="24" height="24"><path d="M12 2a10 10 0 100 20 3 3 0 000-6h-1.5a1.5 1.5 0 010-3H12a10 10 0 000-11z"/><circle cx="7" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="14" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="11" r="1" fill="currentColor" stroke="none"/></svg>, title: "Любой цвет RAL", desc: "Матовый, глянец или сатин — более 200 оттенков. Подбираем цвет по образцу кузова или каталогу RAL." },

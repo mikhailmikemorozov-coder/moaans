@@ -1,10 +1,12 @@
 import { sizes, paintQuote, liquid, rub, colors, standardColor, minimum, fixed, from, singleCaliper, expressPct } from "./lib/prices";
-import { servicePages, leadData, combined, paintTitle } from "./lib/booking";
+import { servicePages, leadData, combined, paintTitle, tyreDetail } from "./lib/booking";
 import { deliverLead, leadErrors, requestFor, reachGoal } from "./lib/lead";
 import "./booking.css";
+import TyreOptions from "./components/TyreOptions";
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { contactLinks } from "./lib/contactLinks";
 import { nightStory } from "./lib/nightStory";
 import { bcEnabled, sendLead } from "./lib/bcApi";
 import SmartCaptcha from "./components/SmartCaptcha";
@@ -315,8 +317,11 @@ export default function App() {
   const [shopOpen] = useState(getMoscowIsOpen);
   const [calcService, setCalcService] = useState('paint');
   const [calcCount, setCalcCount] = useState(4);
-  const [calcColor, setCalcColor] = useState(standardColor);
-  const quote = paintQuote(calcSize, calcService, calcCount, calcColor, promotion === expressTitle && !receipt);
+  const [calcColor, setCalcColor] = useState(
+    initialService?.slug === "paint" && params.get("example") === "nissan" ? "Алюмохром" : standardColor
+  );
+  const [tyres, setTyres] = useState({ mode: "none", frame: false, lowProfile: false });
+  const quote = paintQuote(calcSize, calcService, calcCount, calcColor, promotion === expressTitle && !receipt, tyres);
   const selectedService = withQuote ? (calcService === "paint" ? paintTitle : combined) : formData.service;
   const canSend = Boolean(bcEnabled && formData.name.trim() && formData.phone.replace(/\D/g, "").length === 11 && !sending);
 
@@ -382,7 +387,11 @@ export default function App() {
   const scrollTo = (id) => {
     setMobileMenu(false);
     requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      const target = document.getElementById(id);
+      if (!target) return;
+      const nearby = Math.abs(target.getBoundingClientRect().top) < window.innerHeight * 2;
+      const smooth = nearby && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: smooth ? "smooth" : "instant" });
     });
   };
 
@@ -1013,6 +1022,7 @@ export default function App() {
                     <p>Стандартный RAL входит в цену. Остальные цвета +{rub(liquid.perDisk)} за диск.</p>
                     {quote.extra > 0 && <p>На жидкую краску гарантия 4 года не распространяется.</p>}
                   </div>
+                  <TyreOptions value={tyres} onChange={setTyres} disabled={sending} />
                 </div>
 
                 <div className="quote-result">
@@ -1021,6 +1031,11 @@ export default function App() {
                     <strong>{rub(quote.total)}</strong>
                     <p>{quote.size} · {quote.count} {quote.count === 1 ? "диск" : "диска"} · {calcService === "paint" ? "Покраска" : combined}</p>
                     <p>{quote.color}</p>
+                    {quote.tyre.price > 0 && <p className="quote-extra">
+                      Шиномонтаж и балансировка +{rub(quote.tyre.price)}
+                      {quote.tyre.surcharge > 0 && <> (в том числе {rub(quote.tyre.surcharge)} за профиль)</>}
+                    </p>}
+                    {quote.tyre.needsEstimate && <p className="quote-extra">Шиномонтаж не включён. Цену для этого размера уточнит мастер.</p>}
                     {quote.rush > 0 && <p className="quote-extra">Включена срочность +{rub(quote.rush)}</p>}
                     {quote.extra > 0 && <p className="quote-extra">Включена доплата за цвет +{rub(quote.extra)}</p>}
                   </div>
@@ -1303,6 +1318,7 @@ export default function App() {
                   <b>{selectedService}</b>
                   <small style={{display: "block"}}>Предварительно, до осмотра</small>
                   <p>{quote.size} · {quote.count} {quote.count === 1 ? "диск" : "диска"} · {quote.color}</p>
+                  {quote.tyre.mode !== "none" && <p>{tyreDetail(quote.tyre)}</p>}
                   <button type="button" disabled={sending} onClick={() => scrollTo("prices")}>Изменить расчёт ↑</button>
                 </div>
               )}
@@ -1372,7 +1388,7 @@ export default function App() {
               },
               {
                 icon: <svg viewBox="0 0 720 720" fill="currentColor" fillRule="evenodd" width="20" height="20"><path d="M350.4,9.6C141.8,20.5,4.1,184.1,12.8,390.4c3.8,90.3,40.1,168,48.7,253.7,2.2,22.2-4.2,49.6,21.4,59.3,31.5,11.9,79.8-8.1,106.2-26.4,9-6.1,17.6-13.2,24.2-22,27.3,18.1,53.2,35.6,85.7,43.4,143.1,34.3,299.9-44.2,369.6-170.3C799.6,291.2,622.5-4.6,350.4,9.6h0ZM269.4,504c-11.3,8.8-22.2,20.8-34.7,27.7-18.1,9.7-23.7-.4-30.5-16.4-21.4-50.9-24-137.6-11.5-190.9,16.8-72.5,72.9-136.3,150-143.1,78-6.9,150.4,32.7,183.1,104.2,72.4,159.1-112.9,316.2-256.4,218.6h0Z"/></svg>,
-                label: "MAX", color: "#5b8af5", href: "https://max.ru/u/f9LHodD0cOJYTxRVH7UNrYX5gEvGuAuZmHCZvWv-gAKZxJ9uqv1t6BtCeY8",
+                label: "MAX", color: "#5b8af5", href: contactLinks.max,
               },
               {
                 icon: <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 2L2 22h4.5l2-4.5h7l2 4.5H22L12 2zm0 6l2.5 6.5h-5L12 8z"/></svg>,
@@ -1498,7 +1514,7 @@ export default function App() {
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 {[
                   { label: "ВКонтакте", color: "#4680c2", href: "https://vk.ru/club41751380" },
-                  { label: "Telegram", color: "#00d4ff", href: "https://t.me/+79652130999" },
+                  { label: "Telegram", color: "#00d4ff", href: contactLinks.telegram },
                   { label: "Авито", color: "#00aaff", href: "https://www.avito.ru/odintsovo/predlozheniya_uslug/poroshkovaya_pokraska_diskov_restavratsiya_oshipovka_4511357658" },
                   { label: "2ГИС", color: "#27ae60", href: "https://2gis.ru/moscow/firm/70000001091871156" },
                 ].map(({ label, color, href }) => (

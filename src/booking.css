@@ -1,4 +1,4 @@
-#prices, #contact { scroll-margin-top: 70px; }
+#prices, #contact, #services, #promos, #about, #reviews, #faq { scroll-margin-top: 106px; }
 #prices .calc-grid > div { min-width: 0; }
 #prices .calc-grid button, #contact .input-field { font-family: var(--sans) !important; }
 #prices .calc-grid button { overflow-wrap: anywhere; }
@@ -39,3 +39,6 @@
   .quote-types button > div { font-size: 13px !important; }
   .quote-colors button { padding: 11px 10px; font-size: 13px; }
 }
+.quote-arrival label { display: flex; align-items: center; gap: 10px; cursor: pointer; color: #eee; min-height: 44px; font: 15px/1.4 var(--sans); }
+.quote-arrival input { width: 19px; height: 19px; accent-color: #fc782a; }
+.quote-arrival p + label { margin-top: 8px; }

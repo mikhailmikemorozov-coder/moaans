@@ -18,10 +18,17 @@ export function bookingLink(path) {
 
 export const combined = "Покраска + проточка";
 export const paintTitle = "Порошковая покраска дисков";
+export function tyreDetail(tyre, compact = false) {
+  if (!tyre || tyre.mode === "none") return "";
+  const title = tyre.mode === "car" ? "На машине" : "В сборе";
+  const price = tyre.needsEstimate ? "уточнить" : "+" + rub(tyre.price);
+  return [title, tyre.frame && "рамный", tyre.lowProfile && (compact ? "НП/RF" : "низкий профиль/RunFlat"), "шиномонтаж " + price].filter(Boolean).join(", ");
+}
+
 export const formatQuote = q => [
   q.service === "paint" ? paintTitle : combined,
-  q.size, q.count + (q.count === 1 ? " диск" : " диска"), q.color, rub(q.total),
-].join(" · ");
+  q.size, q.count + (q.count === 1 ? " диск" : " диска"), q.color, tyreDetail(q.tyre, true), rub(q.total),
+].filter(Boolean).join(" · ");
 
 export function leadData(form, { quote, promo, page } = {}) {
   // Only known paths. Never forward the original query string or arbitrary URL parameters.

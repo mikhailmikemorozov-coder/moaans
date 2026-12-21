@@ -1,3 +1,4 @@
+import { RepairIntro } from "../components/ServiceIntro";
 import * as prices from "../lib/prices";
 import ServicePage from "./ServicePage";
 
@@ -14,7 +15,7 @@ export default function RemontDiskov() {
       color="#ff0080"
       h1="Реставрация и ремонт"
       h1Accent="дисков в Москве"
-      intro="Реставрируем и восстанавливаем диски после бордюров, ям и аварий. Технология Димет, аргонная сварка TIG, правка геометрии — диск снова как новый."
+      Intro={RepairIntro}
       price={prices.from(prices.minimum.repair) + " за диск"}
       benefits={[
         { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="24" height="24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>, title: "Технология Димет", desc: "Динамическое металлизирование — холодное нанесение металлического порошка без нагрева. Структура алюминиевого сплава полностью сохраняется, прочность как у нового диска." },

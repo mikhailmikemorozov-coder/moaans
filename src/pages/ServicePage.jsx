@@ -1,3 +1,4 @@
+import { contactLinks } from "../lib/contactLinks";
 import { tyreExtras } from "../lib/prices";
 import { bookingLink, servicePages } from "../lib/booking";
 import { useState } from "react";
@@ -17,7 +18,7 @@ const serviceFacts = path => [
   { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="20" height="20"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>, text: "Фото-отчёт" },
 ];
 
-export default function ServicePage({ meta, color = "#ff6b00", h1, h1Accent, intro, price, benefits, faqItems, gallery, video, relatedServices, priceTable, wheelCalc }) {
+export default function ServicePage({ meta, color = "#ff6b00", h1, h1Accent, intro, price, benefits, faqItems, gallery, video, relatedServices, priceTable, wheelCalc, Intro }) {
   const booking = bookingLink(meta.path);
   const [openFaq, setOpenFaq] = useState(null);
   const [activeTab, setActiveTab] = useState(0);
@@ -82,6 +83,7 @@ export default function ServicePage({ meta, color = "#ff6b00", h1, h1Accent, int
       <SiteHeader bookingHref={booking} />
 
       {/* ── HERO ── */}
+      {Intro ? <Intro h1={h1} h1Accent={h1Accent} price={price} booking={booking} /> : (
       <section className="sp-hero" style={{ padding: "130px 40px 80px", maxWidth: 1200, margin: "0 auto", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", right: -60, top: "50%", transform: "translateY(-50%)", width: "40vw", maxWidth: 480, height: "40vw", maxHeight: 480, opacity: 0.06, pointerEvents: "none" }}>
           <svg viewBox="0 0 100 100" width="100%" height="100%">
@@ -106,7 +108,7 @@ export default function ServicePage({ meta, color = "#ff6b00", h1, h1Accent, int
           <p style={{ fontSize: 18, color: "rgba(255,255,255,.55)", lineHeight: 1.75, maxWidth: 560, marginBottom: 40 }}>{intro}</p>
           <div style={{ marginBottom: 40 }}>
             <div className="sp-price" style={{ fontFamily: "'Rajdhani'", fontSize: 52, fontWeight: 700, color, lineHeight: 1, marginBottom: 6 }}>{price}</div>
-            <div style={{ fontSize: 13, color: "rgba(255,255,255,.7)" }}>{meta.path === servicePages.repair ? "Минимальная цена за R13–R14. Окончательная стоимость после диагностики." : meta.path === servicePages.paint ? "Цена для R13–R16 в стандартном цвете RAL." : "Окончательная цена после осмотра."}</div>
+            <div style={{ fontSize: 13, color: "rgba(255,255,255,.7)" }}>Окончательная цена после осмотра.</div>
           </div>
           <div className="sp-btns" style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
             <a href={PHONES[0].href} className="sp-btn sp-btn-grad">
@@ -117,6 +119,7 @@ export default function ServicePage({ meta, color = "#ff6b00", h1, h1Accent, int
           </div>
         </div>
       </section>
+      )}
 
       {/* ── BENEFITS ── */}
       <section className="sp-section" style={{ padding: "80px 40px", background: "rgba(255,255,255,.015)", borderTop: "1px solid rgba(255,255,255,.06)", borderBottom: "1px solid rgba(255,255,255,.06)" }}>
@@ -458,7 +461,7 @@ export default function ServicePage({ meta, color = "#ff6b00", h1, h1Accent, int
           <div className="sp-btns" style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
             <a href={PHONES[0].href} className="sp-btn sp-btn-grad">{PHONES[0].label}</a>
             <Link to={booking} className="sp-btn sp-btn-outline">Оставить заявку</Link>
-            <a href="https://t.me/+79652130999" target="_blank" rel="noopener noreferrer" className="sp-btn sp-btn-outline">Telegram</a>
+            <a href={contactLinks.telegram} target="_blank" rel="noopener noreferrer" className="sp-btn sp-btn-outline">Telegram</a>
           </div>
         </div>
       </section>

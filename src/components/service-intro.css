@@ -1,0 +1,55 @@
+.service-entry {
+  max-width: 1200px; margin: 0 auto; padding: 130px 40px 68px;
+  display: grid; grid-template-columns: 1.02fr 1fr; grid-template-rows: 1fr auto;
+  column-gap: clamp(32px,5vw,72px); row-gap: 28px; align-items: end;
+  font: 16px/1.5 var(--sans); letter-spacing: 0;
+}
+.service-entry > * { min-width: 0; }
+.entry-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #b3b3bc; margin-bottom: 18px; }
+.entry-eyebrow a, .entry-price, .service-entry figcaption a, .example-quote { color: #ff9856; }
+.entry-heading h1 { font: 790 clamp(40px,4.55vw,64px)/1.06 var(--sans); letter-spacing: -.043em; margin: 0; text-wrap: balance; }
+.entry-actions { align-self: start; margin-bottom: auto; padding-bottom: clamp(0px,3vw,42px); }
+.entry-price { font-size: clamp(21px,2.3vw,31px); font-weight: 750; letter-spacing: -.025em; }
+.entry-price small, .repair-guide small { display: block; color: #c3c2c9; letter-spacing: 0; font: 14px/1.45 var(--sans); }
+.entry-actions p + p, .repair-guide > p { color: #dbdbe2; max-width: 440px; margin-top: 16px; }
+.service-entry .sp-btn { padding: 15px 20px; letter-spacing: .01em; text-transform: none; font: 720 16px/1.3 var(--sans); text-align: center; }
+.entry-actions .sp-btn { margin-top: 26px; min-width: 290px; }
+.service-entry a:not(.sp-btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+.example-quote { display: block; width: fit-content; font-size: 15px; font-weight: 650; padding: 12px 0; margin-top: 6px; }
+.intro-example, .repair-guide { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+.example-photos { position: relative; aspect-ratio: 1.22; overflow: hidden; background: #19191d; border-radius: 24px; }
+.example-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 53%; }
+.example-photos img[aria-hidden=true] { opacity: 0; }
+.example-switch { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); padding: 4px; border-radius: 40px; display: flex; background: #0b0a0bec; border: 1px solid #ffffff4d; }
+.example-switch button { color: white; background: transparent; border: 0; font: 670 14px/1.3 var(--sans); cursor: pointer; min-height: 40px; width: 82px; border-radius: 32px; }
+.example-switch [aria-pressed=true] { background: #fff; color: #141416; }
+.intro-example figcaption { padding-top: 14px; line-height: 1.45; }
+.intro-example figcaption a { display: block; width: fit-content; margin-top: 4px; font-size: 14px; }
+.repair-guide { background: linear-gradient(135deg,#221811,#18131a 72%); padding: clamp(20px,3vw,40px); border-radius: 24px; border: 1px solid #ff975643; }
+.repair-guide h2 { font-size: clamp(22px,2.25vw,32px); font-weight: 740; margin: 0; line-height: 1.14; letter-spacing: -.025em; }
+.repair-shots, .repair-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.repair-shots { margin: 22px 0 28px; }
+.repair-shots figure { text-align: center; font-weight: 630; font-size: 14px; }
+.repair-shots svg { display: block; width: min(100%,154px); margin: auto auto 6px; color: #eee5e2; }
+.repair-links { margin-bottom: 18px; }
+.repair-links .sp-btn { padding: 14px 5px; }
+@media (max-width: 819px) {
+  .service-entry { display: flex; flex-direction: column; align-items: stretch; gap: 20px; padding: 96px 20px 36px; max-width: 600px; }
+  .entry-eyebrow { font-size: 11px; margin-bottom: 9px; }
+  .entry-heading h1 { font-size: clamp(28px,8.4vw,46px); text-wrap: balance; }
+  .intro-example, .repair-guide, .entry-actions { width: 100%; }
+  .example-photos { aspect-ratio: 1.35; border-radius: 18px; }
+  .example-switch { bottom: 9px; }
+  .intro-example figcaption { padding-top: 10px; font-size: 15px; }
+  .intro-example figcaption a { margin-top: 1px; }
+  .entry-actions { display: flex; flex-direction: column; padding: 0; }
+  .entry-actions .sp-btn { min-width: 0; margin-top: 14px; }
+  .paint-entry .entry-actions p + p { order: 1; margin-top: 4px; }
+  .paint-entry .example-quote { text-align: center; align-self: center; margin: 0; font-size: 14px; }
+  .repair-guide { padding: 20px 16px; }
+  .repair-guide > p { font-size: 15px; margin-top: 10px; }
+  .repair-shots { margin: 14px 0 20px; }
+  .repair-shots figure { font-size: 13px; }
+  .repair-links { gap: 8px; margin-bottom: 12px; }
+  .repair-links .sp-btn { font-size: 14px; }
+}
