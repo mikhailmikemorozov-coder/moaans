@@ -108,3 +108,25 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.cookie-choice {
+  box-sizing: border-box; position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 190; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  width: min(850px,calc(100% - 24px)); padding: 12px 18px; font: 14px/1.4 var(--sans);
+  background: #17171cf7; color: #eee; border: 1px solid #ffffff30; border-radius: 18px;
+  box-shadow: 0 8px 36px #0008;
+}
+.cookie-choice div { display: flex; gap: 8px; }
+.cookie-choice button {
+  font: 650 14px/1.2 var(--sans); padding: 10px 16px; color: white; background: transparent;
+  border-radius: 32px; border: 1px solid #ffffff50; cursor: pointer; min-height: 42px;
+}
+.cookie-choice button:last-child { background: #fff; color: #18181b; }
+@media(max-width: 660px) {
+  .cookie-choice { flex-direction: column; align-items: stretch; padding: 12px 14px; gap: 10px; font-size: 13px; }
+  .cookie-choice button { flex: 1; padding: 8px; }
+}
+@supports selector(body:has(input)) {
+  body:has(.cookie-choice) #root { padding-bottom: 145px; }
+  body:has(input:focus,textarea:focus,select:focus) .cookie-choice { display: none; }
+}

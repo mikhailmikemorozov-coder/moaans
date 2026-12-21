@@ -288,7 +288,6 @@ const getMoscowIsOpen = () => {
 /* ─── COMPONENT ─────────────────────────────────────── */
 export default function App() {
   const navigate = useNavigate();
-  const [cookieAccepted, setCookieAccepted] = useState(() => !!localStorage.getItem("cookie_ok"));
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -619,7 +618,6 @@ export default function App() {
           .stats-row { grid-template-columns: repeat(2,1fr) !important; }
           .timeline-line { display: none; }
           .about-stats-grid { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
-          .cookie-banner { padding: 16px 20px !important; }
         }
 
         .ticker-wrap {
@@ -1458,7 +1456,7 @@ export default function App() {
                 ["2. Какие данные мы собираем", "При отправке заявки через форму на Сайте мы собираем следующие данные:\n• Имя\n• Номер телефона\n• Выбранная услуга\n• Комментарий (если указан)\n\nДанные передаются через защищённое соединение."],
                 ["3. Цели обработки данных", "Собранные данные используются исключительно для:\n• Связи с вами по вопросу оставленной заявки\n• Записи на услугу и согласования удобного времени\n\nМы не используем ваши данные для маркетинговых рассылок без вашего согласия."],
                 ["4. Передача данных третьим лицам", "Ваши персональные данные не передаются и не продаются третьим лицам. Данные используются исключительно сотрудниками BI Color для обработки вашей заявки."],
-                ["5. Файлы cookie и аналитика", "Сайт использует файлы cookie и инструменты веб-аналитики для улучшения качества обслуживания и анализа посещаемости. Вы можете отказаться от использования cookie в настройках браузера или через баннер на сайте."],
+                ["5. Файлы cookie и аналитика", "С вашего согласия Яндекс Метрика использует cookie для анализа посещений. Выбор сохраняется в браузере. Чтобы изменить его, очистите данные сайта и обновите страницу."],
                 ["6. Хранение и удаление данных", "Данные хранятся в течение срока, необходимого для обработки заявки. По вашему запросу мы удалим ваши персональные данные в течение 5 рабочих дней."],
                 ["7. Ваши права", "Вы имеете право:\n• Запросить информацию о хранящихся данных\n• Потребовать исправления или удаления данных\n• Отозвать согласие на обработку данных\n\nДля реализации прав свяжитесь с нами по телефону +7 (925) 110-10-52."],
                 ["8. Контакты", "По всем вопросам, связанным с обработкой персональных данных:\nТелефон: +7 (925) 110-10-52\nАдрес: г. Москва, пос. Внуково, Центральная ул., 18с2"],
@@ -1469,30 +1467,6 @@ export default function App() {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* ── COOKIE BANNER ── */}
-      {!cookieAccepted && (
-        <div className="cookie-banner" style={{
-          position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 600,
-          background: "rgba(10,11,15,.97)", backdropFilter: "blur(16px)",
-          borderTop: "1px solid rgba(255,107,0,.2)",
-          padding: "16px 40px", display: "flex", alignItems: "center",
-          justifyContent: "space-between", gap: 20, flexWrap: "wrap",
-        }}>
-          <p style={{ fontSize: 13, color: "rgba(255,255,255,.55)", margin: 0, maxWidth: 680, lineHeight: 1.6 }}>
-            Мы используем файлы cookie и аналитику для улучшения работы сайта.
-            Продолжая использовать сайт, вы соглашаетесь с их использованием.
-          </p>
-          <div style={{ display: "flex", gap: 12, flexShrink: 0 }}>
-            <button className="btn btn-outline btn-sm" onClick={() => setCookieAccepted(true)}>
-              Отклонить
-            </button>
-            <button className="btn btn-grad btn-sm" onClick={() => { localStorage.setItem("cookie_ok", "1"); setCookieAccepted(true); }}>
-              Принять
-            </button>
           </div>
         </div>
       )}
