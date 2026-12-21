@@ -153,6 +153,13 @@ export default function PokraskaSupportovPost() {
           ))}
         </div>
 
+        <h2 style={{ fontSize: 26, fontWeight: 700 }}>Кастомная покраска суппортов с надписью</h2>
+        <p style={{ fontSize: 16, lineHeight: 1.7, marginBottom: 32 }}>
+          На корпус можно нанести инициалы, название модели или любой другой текст.
+          На жёлтом глянце мы сделали буквы красными и вписали цифры в изгиб корпуса.{" "}
+          <Link to="/pokraska-supportov-moskva" style={{ color: "#ffad42" }}>Посмотреть фото этой работы →</Link>
+        </p>
+
         {/* Цена */}
         <h2 style={{ fontFamily: "'Rajdhani'", fontSize: "clamp(22px,3vw,34px)", fontWeight: 700, marginBottom: 16 }}>Сколько стоит</h2>
         <p style={{ fontSize: 15, color: "rgba(255,255,255,.55)", lineHeight: 1.85, marginBottom: 20 }}>
@@ -162,7 +169,7 @@ export default function PokraskaSupportovPost() {
           {[
             ["Стандартный суппорт", "от 2 000 ₽"],
             ["Спортивный (многопоршневой)", "от 3 000 ₽"],
-            ["Комплект (4 суппорта)", "от 7 500 ₽"],
+            ["Комплект (4 суппорта)", "от 8 000 ₽"],
             ["Суппорты + диски", "по согласованию"],
           ].map(([label, price], i) => (
             <div key={label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 24px", borderBottom: i < 3 ? "1px solid rgba(255,255,255,.06)" : "none" }}>
