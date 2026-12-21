@@ -1,3 +1,7 @@
+import { sizes, paintQuote, liquid, rub, colors, standardColor, minimum, fixed, from, singleCaliper, expressPct } from "./lib/prices";
+import { servicePages, leadData, combined, paintTitle } from "./lib/booking";
+import { deliverLead, leadErrors, requestFor, reachGoal } from "./lib/lead";
+import "./booking.css";
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -72,60 +76,60 @@ const ServiceIllustration = ({ color, variant, icon }) => (
 
 const SERVICES = [
   {
-    id: 1, emoji: "🎨", title: "Порошковая покраска дисков",
+    id: 1, slug: "paint", emoji: "🎨", title: paintTitle,
     short: "Порошковая покраска любого цвета — матовый или глянцевый финиш.",
     long: "Трёхслойное нанесение: грунт — краска — лак. Каждый слой запекается в печи при высокой температуре, что даёт покрытие прочнее заводского. Устойчиво к сколам, реагентам и мойке высокого давления.",
-    price: "от 2 750 ₽", tag: "Хит", color: "#ff6b00", variant: 0, url: "/pokraska-diskov-moskva",
+    price: from(minimum.paint), tag: "Хит", color: "#ff6b00", variant: 0, url: servicePages.paint,
   },
   {
-    id: 2, emoji: "💎", title: "Алмазная проточка",
+    id: 2, slug: "lathe", emoji: "💎", title: "Алмазная проточка",
     short: "Токарный станок с ЧПУ — восстанавливаем заводской блеск и геометрию.",
-    price: "от 5 000 ₽", tag: "Популярно", color: "#00d4ff", variant: 1, url: "/almaznaya-prochka-diskov",
+    price: from(fixed.lathe), tag: "Популярно", color: "#00d4ff", variant: 1, url: servicePages.lathe,
   },
   {
-    id: 3, emoji: "🔧", title: "Ремонт и восстановление",
+    id: 3, slug: "repair", emoji: "🔧", title: "Ремонт и восстановление",
     short: "Восстановление технологией Димет, правка, сварка TIG/аргон, устранение трещин, сколов и деформаций.",
     long: "Технология Димет (динамическое металлизирование) позволяет восстановить диск без нагрева — металлический порошок наносится холодным способом, сохраняя структуру сплава. Итог: прочность как у нового диска.",
-    price: "от 1 500 ₽", tag: null, color: "#ff0080", variant: 2, url: "/remont-diskov-moskva",
+    price: from(minimum.repair), tag: null, color: "#ff0080", variant: 2, url: servicePages.repair,
   },
   {
-    id: 4, emoji: "✨", title: "Полировка",
+    id: 4, slug: "polish", emoji: "✨", title: "Полировка",
     short: "Зеркальная полировка вручную и машинным способом. Защитный лак.",
-    price: "от 800 ₽", tag: null, color: "#ffd700", variant: 3,
+    price: from(fixed.polish), tag: null, color: "#ffd700", variant: 3,
   },
   {
-    id: 5, emoji: "🛡️", title: "Антикоррозийная обработка",
+    id: 5, slug: "anticor", emoji: "🛡️", title: "Антикоррозийная обработка",
     short: "Грунтование и защитное покрытие — результат на годы вперёд.",
-    price: "от 600 ₽", tag: null, color: "#39ff14", variant: 0,
+    price: from(fixed.anticor), tag: null, color: "#39ff14", variant: 0,
   },
   {
-    id: 6, emoji: "🎯", title: "Кастомный дизайн",
+    id: 6, slug: "custom", emoji: "🎯", title: "Кастомный дизайн",
     short: "Двухцветные схемы со спицами в акцентном цвете, контрастный обод, брендирование под ваш стиль.",
-    price: "от 4 000 ₽", tag: "Эксклюзив", color: "#bf00ff", variant: 1, url: "/kastomnyy-dizayn-diskov",
+    price: from(fixed.custom), tag: "Эксклюзив", color: "#bf00ff", variant: 1, url: servicePages.custom,
   },
   {
-    id: 7, emoji: "🏎️", title: "Покраска суппортов",
+    id: 7, slug: "supporty", emoji: "🏎️", title: "Покраска суппортов",
     short: "Порошковая покраска в любой цвет. Нанесём вашу надпись, инициалы или название модели.",
-    slug: "supporty",
-    price: "от 2 000 ₽", tag: "Любая надпись", color: "#ffda22", variant: 2, url: "/pokraska-supportov-moskva",
+    price: from(singleCaliper), tag: "Любая надпись", color: "#ffda22", variant: 2, url: servicePages.supporty,
   },
   {
-    id: 8, emoji: "🔩", title: "Шиномонтаж",
+    id: 8, slug: "tyre", emoji: "🔩", title: "Шиномонтаж",
     short: "Монтаж, демонтаж, балансировка. Работаем с любыми размерами.",
-    price: "от 700 ₽", tag: null, color: "#00d4ff", variant: 3, url: "/shinomontazh-moskva",
+    price: from(minimum.tyre), tag: null, color: "#00d4ff", variant: 3, url: servicePages.tyre,
   },
   {
-    id: 9, emoji: "🪞", title: "Полировка кузова",
+    id: 9, slug: "body", emoji: "🪞", title: "Полировка кузова",
     short: "Устраняем царапины, свили и потёртости. Машинная полировка — кузов снова как зеркало.",
-    price: "по запросу", tag: "Новое", color: "#ffd700", variant: 0, url: "/polirovka-kuzova-moskva",
+    price: "по запросу", tag: "Новое", color: "#ffd700", variant: 0, url: servicePages.body,
   },
   {
-    id: 10, emoji: "🧼", title: "Химчистка",
+    id: 10, slug: "cleaning", emoji: "🧼", title: "Химчистка",
     short: "Профессиональная химчистка салона и кузова. Удаляем пятна, запахи, восстанавливаем пластик.",
-    price: "по запросу", tag: "Новое", color: "#00d4ff", variant: 1, url: "/himchistka-avtomobilya-moskva",
+    price: "по запросу", tag: "Новое", color: "#00d4ff", variant: 1, url: servicePages.cleaning,
   },
 ];
 
+const expressTitle = "Срочный заказ за 24 часа (+" + expressPct + "%)";
 const PROMOS = [
   {
     icon: "🆓",
@@ -136,8 +140,8 @@ const PROMOS = [
   },
   {
     icon: "⚡",
-    title: "Срочный заказ за 24 часа",
-    desc: "Нужно быстро? Поднимем срочность — сдадим диски на следующий день.",
+    title: expressTitle,
+    desc: "Возможность срочной покраски и время выдачи подтвердит мастер.",
     badge: "Срочно",
     badgeColor: "#ff0080",
   },
@@ -153,7 +157,7 @@ const PROMOS = [
 const ADVANTAGES = [
   { icon: "🏆", title: "7 лет на рынке", desc: "Сотни довольных клиентов и тысячи восстановленных дисков." },
   { icon: "⚙️", title: "ЧПУ оборудование", desc: "Токарные станки с числовым управлением — точность до микрона." },
-  { icon: "🏆", title: "Гарантия 4 года", desc: "Выдаём письменную гарантию на все виды работ. Редкость на рынке.", highlight: true },
+  { icon: "🏆", title: "Гарантия 4 года", desc: "Даём письменную гарантию на порошковое покрытие дисков.", highlight: true },
   { icon: "🔍", title: "Бесплатная диагностика", desc: "Осмотрим диски и оценим объём работ бесплатно, без обязательств." },
   { icon: "⏱️", title: "Сроки не срываем", desc: "Назвали дату — сдали в срок. Без «ещё пару дней»." },
   { icon: "💬", title: "Фото-отчёт", desc: "Присылаем фото процесса и результата в мессенджер." },
@@ -173,7 +177,7 @@ const STATS = [
   { value: "500+", label: "дисков в месяц" },
   { value: "7", label: "лет опыта" },
   { value: "98%", label: "довольных клиентов" },
-  { value: "1–2", label: "дня срок работы" },
+  { value: "1–2", label: "дня на покраску" },
 ];
 
 const PROMO_ICONS = [
@@ -266,6 +270,14 @@ const Logo = () => {
   );
 };
 
+// Mail remains an additional notification, never proof of delivery.
+const sendMailCopy = data => fetch("https://script.google.com/macros/s/AKfycbzHSP19AM38PtjnEELHNG1qsRwFyMENA6gb0vW-D5k0jZmgA4lKpNRlUpvkHHNOv36I1A/exec", {
+      method: "POST",
+      mode: "no-cors", keepalive: true,
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(data),
+    });
+
 const getMoscowIsOpen = () => {
   const now = new Date();
   const moscow = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Moscow' }));
@@ -282,24 +294,32 @@ export default function App() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [activeService, setActiveService] = useState(null);
   const [params] = useSearchParams();
+  const initialService = SERVICES.find(s => s.slug === params.get("service"));
+  const sourcePage = initialService?.url;
+  const [promotion, setPromotion] = useState("");
+  const [withQuote, setWithQuote] = useState(false);
+  const sendingRef = useRef(false);
+  const attempt = useRef(null);
   const [formData, setFormData] = useState(() => ({
     name: "", phone: "", comment: "",
-    service: SERVICES.find(s => s.slug && s.slug === params.get("service"))?.title ?? "",
+    service: initialService?.title ?? "",
   }));
-  const [submitted, setSubmitted] = useState(false);
+  const [receipt, setReceipt] = useState("");
   const [sending, setSending] = useState(false);
-  const [sendFailed, setSendFailed] = useState(false);
+  const [sendFailed, setSendFailed] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [leadCaptcha, setLeadCaptcha] = useState("");
   const leadCaptchaRef = useRef(null);
   const [statusOpen, setStatusOpen] = useState(false);
-  const nameInputRef = useRef(null);
   const [calcSize, setCalcSize] = useState('R17');
   const [openFaq, setOpenFaq] = useState(null);
   const [shopOpen] = useState(getMoscowIsOpen);
   const [calcService, setCalcService] = useState('paint');
   const [calcCount, setCalcCount] = useState(4);
-  const [calcSpecial, setCalcSpecial] = useState(false);
+  const [calcColor, setCalcColor] = useState(standardColor);
+  const quote = paintQuote(calcSize, calcService, calcCount, calcColor, promotion === expressTitle && !receipt);
+  const selectedService = withQuote ? (calcService === "paint" ? paintTitle : combined) : formData.service;
+  const canSend = Boolean(bcEnabled && formData.name.trim() && formData.phone.replace(/\D/g, "").length === 11 && !sending);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -319,51 +339,63 @@ export default function App() {
     setFormData({ ...formData, phone: formatted });
   };
 
-  const phoneComplete = formData.phone.replace(/\D/g, '').length === 11;
-
   const handleSubmit = async () => {
-    if (!formData.name || !formData.phone) return;
+    if (!canSend || sendingRef.current || receipt) return;
+    sendingRef.current = true;
     setSending(true);
-    setSendFailed(false);
-    // Путь 1 (как раньше): Google Apps Script → почта. Остаётся, пока не проверен путь в CRM.
-    const googlePath = honeypot ? Promise.resolve() : fetch("https://script.google.com/macros/s/AKfycbzHSP19AM38PtjnEELHNG1qsRwFyMENA6gb0vW-D5k0jZmgA4lKpNRlUpvkHHNOv36I1A/exec", {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify(formData),
-    });
-    // Путь 2: заявка в CRM (только если задан VITE_BC_SITE_KEY).
-    const crmPath = bcEnabled
-      ? sendLead({ ...formData, website: honeypot, captcha: leadCaptcha }).then(r => { if (!r.ok) throw new Error(r.error); })
-      : Promise.reject(new Error("disabled"));
-    const [g, c] = await Promise.allSettled([googlePath, crmPath]);
-    leadCaptchaRef.current?.reset();
-    setSending(false);
-    if (g.status === "fulfilled" || c.status === "fulfilled") {
-      setSubmitted(true);
-      // Цель Метрики для Директа: заявка с сайта ушла.
-      try { window.ym?.(109118479, "reachGoal", "lead_sent"); } catch { /* Метрика не загрузилась */ }
+    setSendFailed("");
+    try {
+      const data = leadData(formData, { quote: withQuote ? quote : null, promo: promotion, page: sourcePage });
+      attempt.current = requestFor(data, attempt.current);
+      const result = await deliverLead({
+        data, requestId: attempt.current.id,
+        website: honeypot, captcha: leadCaptcha,
+        send: sendLead,
+        copy: sendMailCopy,
+        onConfirmed: () => reachGoal("lead_sent"),
+      });
+      if (result.ok) {
+        setReceipt(result.receipt);
+        setFormData({ name: "", phone: "", service: "", comment: "" });
+        attempt.current = null;
+      } else {
+        setSendFailed(result.error || "server");
+      }
+    } catch {
+      setSendFailed("network");
+    } finally {
+      setSending(false);
+      sendingRef.current = false;
+      leadCaptchaRef.current?.reset();
     }
-    else setSendFailed(true);
+  };
+
+  const startNewLead = () => {
+    if (!receipt) return;
+    attempt.current = null;
+    setReceipt("");
+    setSendFailed("");
+    setPromotion("");
+    setWithQuote(false);
+    setFormData({ name: "", phone: "", comment: "", service: "" });
   };
 
   const scrollTo = (id) => {
     setMobileMenu(false);
-    setTimeout(() => {
+    requestAnimationFrame(() => {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      if (id === "contact") setTimeout(() => nameInputRef.current?.focus(), 600);
-    }, 350);
+    });
   };
 
   return (
     <div style={{ fontFamily: "'Nunito', sans-serif", background: "#08090c", color: "#fff", overflowX: "hidden" }}>
       <Helmet>
         <title>Покраска, реставрация и ремонт дисков в Москве — BI Color | Внуково</title>
-        <meta name="description" content="Порошковая покраска, реставрация, алмазная проточка и ремонт литых дисков в Москве. Гарантия 4 года. Сервис Би Колор (BI Color) — пос. Внуково, ежедневно 10:00–19:00." />
+        <meta name="description" content="Порошковая покраска, реставрация, алмазная проточка и ремонт литых дисков в Москве. Гарантия на порошковое покрытие 4 года. Сервис Би Колор (BI Color) — пос. Внуково, ежедневно 10:00–19:00." />
         <meta name="keywords" content="покраска дисков москва, реставрация дисков москва, би колор, Би Колор, BI Color, ремонт дисков москва, алмазная проточка, порошковая покраска дисков, реставрация дисков внуково" />
         <link rel="canonical" href="https://bi-color.ru/" />
         <meta property="og:title" content="BI Color — покраска и ремонт дисков в Москве" />
-        <meta property="og:description" content="Порошковая покраска, алмазная проточка, ремонт литых дисков. Гарантия 4 года. Москва, Внуково." />
+        <meta property="og:description" content="Порошковая покраска, алмазная проточка, ремонт литых дисков. Гарантия на порошковое покрытие 4 года. Москва, Внуково." />
         <meta property="og:image" content="https://bi-color.ru/og-image.png" />
         <meta property="og:url" content="https://bi-color.ru/" />
         <meta property="og:type" content="website" />
@@ -375,7 +407,7 @@ export default function App() {
           "url": "https://bi-color.ru",
           "logo": "https://bi-color.ru/favicon-192.png",
           "image": "https://bi-color.ru/og-image.png",
-          "description": "Порошковая покраска, алмазная проточка и ремонт литых дисков в Москве. Гарантия 4 года.",
+          "description": "Порошковая покраска, алмазная проточка и ремонт литых дисков в Москве. Гарантия на порошковое покрытие 4 года.",
           "telephone": "+79251101052",
           "address": {
             "@type": "PostalAddress",
@@ -406,10 +438,10 @@ export default function App() {
             "@type": "OfferCatalog",
             "name": "Услуги по восстановлению дисков",
             "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Порошковая покраска дисков" }, "price": "2500", "priceCurrency": "RUB" },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Алмазная проточка дисков" }, "price": "5000", "priceCurrency": "RUB" },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ремонт литых дисков" }, "price": "1500", "priceCurrency": "RUB" },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Покраска суппортов", "description": "Любой цвет и надпись на заказ", "url": "https://bi-color.ru/pokraska-supportov-moskva" }, "price": "2000", "priceCurrency": "RUB" }
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Порошковая покраска дисков" }, "price": minimum.paint, "priceCurrency": "RUB" },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Алмазная проточка дисков" }, "price": fixed.lathe, "priceCurrency": "RUB" },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ремонт литых дисков" }, "price": minimum.repair, "priceCurrency": "RUB" },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Покраска суппортов", "description": "Любой цвет и надпись на заказ", "url": "https://bi-color.ru/pokraska-supportov-moskva" }, "price": singleCaliper, "priceCurrency": "RUB" }
             ]
           }
         })}</script>
@@ -550,7 +582,7 @@ export default function App() {
         }
         .calc-grid { grid-template-columns: 1fr !important; }
         @media (min-width:900px) {
-          .calc-grid { grid-template-columns: 1fr auto !important; }
+          .calc-grid { grid-template-columns: minmax(0,1fr) 385px !important; }
         }
         @media (max-width:900px) {
           .grid-3, .grid-4 { grid-template-columns: repeat(2,1fr); }
@@ -659,7 +691,7 @@ export default function App() {
           </div>
           <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 32px", gap: 8 }}>
             {[["Услуги", "services"], ["Акции", "promos"], ["Цены", "prices"], ["О нас", "about"], ["Отзывы", "reviews"], ["FAQ", "faq"], ["Контакты", "contact"]].map(([label, id]) => (
-              <div key={id} onClick={() => scrollTo(id)} style={{ fontFamily: "'Nunito', sans-serif", fontSize: 32, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,255,255,.7)", cursor: "pointer", padding: "12px 0", borderBottom: "1px solid rgba(255,255,255,.05)", transition: "color .2s" }}
+              <div key={id} onClick={() => id === "prices" ? navigate("/tseny") : scrollTo(id)} style={{ fontFamily: "'Nunito', sans-serif", fontSize: 32, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,255,255,.7)", cursor: "pointer", padding: "12px 0", borderBottom: "1px solid rgba(255,255,255,.05)", transition: "color .2s" }}
                 onMouseEnter={e => e.currentTarget.style.color = "#ff6b00"}
                 onMouseLeave={e => e.currentTarget.style.color = "rgba(255,255,255,.7)"}>
                 {label}
@@ -725,7 +757,7 @@ export default function App() {
 
         <div className="nav-desktop" style={{ display: "flex", gap: 36, alignItems: "center" }}>
           {[["Услуги", "services"], ["Акции", "promos"], ["Цены", "prices"], ["О нас", "about"], ["Отзывы", "reviews"], ["FAQ", "faq"], ["Контакты", "contact"]].map(([label, id]) => (
-            <span key={id} className="nav-item" onClick={() => scrollTo(id)}>{label}</span>
+            <span key={id} className="nav-item" onClick={() => id === "prices" ? navigate("/tseny") : scrollTo(id)}>{label}</span>
           ))}
           <Link to="/blog" className="nav-item" style={{ textDecoration: "none" }}>Блог</Link>
         </div>
@@ -781,7 +813,7 @@ export default function App() {
             </p>
 
             <div className="hero-btns fade-up d4" style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 64 }}>
-              <button className="btn btn-grad" onClick={() => scrollTo("contact")}>
+              <button className="btn btn-grad" onClick={() => scrollTo("prices")}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                 Рассчитать стоимость
               </button>
@@ -824,7 +856,7 @@ export default function App() {
         <div className="ticker">
           {[...Array(2)].map((_, rep) =>
             SERVICES.map((s) => (
-              <span key={`${rep}-${s.id}`} className="ticker-item" onClick={() => setActiveService(s)}>
+              <span key={`${rep}-${s.id}`} className="ticker-item" onClick={() => s.url ? navigate(s.url) : setActiveService(s)}>
                 <span className="ticker-dot" style={{ background: s.color }} /> {s.title}
               </span>
             ))
@@ -850,7 +882,7 @@ export default function App() {
               <div style={{ color: p.badgeColor, marginBottom: 4 }}>{PROMO_ICONS[i]}</div>
               <div style={{ fontFamily: "'Rajdhani'", fontSize: 22, fontWeight: 700 }}>{p.title}</div>
               <div style={{ fontSize: 14, color: "rgba(255,255,255,.55)", lineHeight: 1.65 }}>{p.desc}</div>
-              <button className="btn btn-outline btn-sm" onClick={() => scrollTo("contact")} style={{ alignSelf: "flex-start", marginTop: "auto" }}>
+              <button className="btn btn-outline btn-sm" disabled={sending} onClick={() => { startNewLead(); setPromotion(p.title); scrollTo("contact"); }} style={{ alignSelf: "flex-start", marginTop: "auto" }}>
                 Воспользоваться
               </button>
             </div>
@@ -864,9 +896,7 @@ export default function App() {
           <p className="section-kicker">Что мы делаем</p>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 20, marginBottom: 40 }}>
             <h2 className="section-title" style={{ marginBottom: 0 }}>Наши <span className="grad-text">услуги</span></h2>
-            <a href="#contact" style={{ fontFamily: "'Rajdhani'", fontSize: 15, fontWeight: 600, letterSpacing: 1, color: "var(--orange)", textDecoration: "none" }} onClick={(e) => { e.preventDefault(); scrollTo("contact"); }}>
-              Все цены →
-            </a>
+            <Link to="/tseny" style={{ fontFamily: "'Rajdhani'", fontSize: 15, fontWeight: 600, letterSpacing: 1, color: "var(--orange)", textDecoration: "none" }}>Все цены →</Link>
           </div>
 
           <div className="grid-4">
@@ -888,8 +918,12 @@ export default function App() {
                     {s.url ? <Link to={s.url} onClick={e => e.stopPropagation()} style={{ color: "inherit", textDecoration: "none" }}>{s.title}</Link> : s.title}
                   </h3>
                   <p style={{ fontSize: 13, color: "rgba(255,255,255,.48)", lineHeight: 1.6, marginBottom: 14, flex: 1 }}>{s.short}</p>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                    <div style={{ fontFamily: "'Rajdhani'", fontSize: 21, fontWeight: 700, color: s.color }}>{s.price}</div>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
+                    <div style={{ fontFamily: "'Rajdhani'", fontSize: 21, fontWeight: 700, color: s.color }}>{s.price}
+                      {s.price !== "по запросу" && <small style={{ display: "block", font: "13px/1.3 var(--sans)", color: "#b5b3b8" }}>
+                        {s.slug === "supporty" ? "за суппорт" : s.slug === "tyre" ? "за колесо" : "за диск"}
+                      </small>}
+                    </div>
                     {s.url && <span style={{ fontFamily: "'Rajdhani'", fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,.35)", letterSpacing: 0.5 }}>Подробнее →</span>}
                   </div>
                 </div>
@@ -914,8 +948,8 @@ export default function App() {
               <h3 style={{ fontFamily: "'Rajdhani'", fontSize: 28, fontWeight: 700, marginBottom: 10 }}>{activeService.title}</h3>
               <p style={{ color: "rgba(255,255,255,.6)", lineHeight: 1.7, marginBottom: activeService.long ? 12 : 20 }}>{activeService.short}</p>
               {activeService.long && <p style={{ color: "rgba(255,255,255,.45)", fontSize: 14, lineHeight: 1.75, marginBottom: 20 }}>{activeService.long}</p>}
-              <div style={{ fontFamily: "'Rajdhani'", fontSize: 32, fontWeight: 700, color: activeService.color, marginBottom: 24 }}>{activeService.price}</div>
-              <button className="btn btn-grad" style={{ width: "100%", justifyContent: "center" }} onClick={() => { setFormData(f => ({ ...f, service: activeService.title })); setActiveService(null); scrollTo("contact"); }}>Записаться на эту услугу</button>
+              <div style={{ fontFamily: "'Rajdhani'", fontSize: 32, fontWeight: 700, color: activeService.color, marginBottom: 24 }}>{activeService.price} за диск</div>
+              <button className="btn btn-grad" style={{ width: "100%", justifyContent: "center" }} disabled={sending} onClick={() => { startNewLead(); setWithQuote(false); setFormData(f => ({ ...f, service: activeService.title })); setActiveService(null); scrollTo("contact"); }}>Записаться на эту услугу</button>
             </div>
           </div>
         </div>
@@ -923,22 +957,9 @@ export default function App() {
 
       {/* ── PRICE CALCULATOR ── */}
       {(() => {
-        const CALC_PRICES = {
-          'R13–16': { paint: 11000, paintLathe: 21000 },
-          'R17':    { paint: 14000, paintLathe: 23000 },
-          'R18':    { paint: 15000, paintLathe: 23000 },
-          'R19':    { paint: 16000, paintLathe: 25000 },
-          'R20':    { paint: 17000, paintLathe: 27000 },
-          'R21–22': { paint: 19000, paintLathe: 31000 },
-        };
-        const sizes = Object.keys(CALC_PRICES);
-        const priceSet = CALC_PRICES[calcSize][calcService === 'paint' ? 'paint' : 'paintLathe'];
-        const perDisk = priceSet / 4;
-        const specialAdd = calcSpecial ? 3000 : 0;
-        const total = Math.round(perDisk * calcCount + specialAdd);
         const btnBase = { border: "none", borderRadius: 50, cursor: "pointer", fontFamily: "'Rajdhani'", fontWeight: 700, fontSize: 15, transition: "all .2s", padding: "10px 20px" };
         return (
-          <section id="prices" style={{ padding: "80px 40px", background: "rgba(255,255,255,.015)", borderTop: "1px solid rgba(255,255,255,.06)", borderBottom: "1px solid rgba(255,255,255,.06)" }}>
+          <section id="prices" className="section-pad" style={{ padding: "80px 40px", background: "rgba(255,255,255,.015)", borderTop: "1px solid rgba(255,255,255,.06)", borderBottom: "1px solid rgba(255,255,255,.06)" }}>
             <div style={{ maxWidth: 1100, margin: "0 auto" }}>
               <p className="section-kicker">Прозрачные цены</p>
               <h2 className="section-title">Рассчитайте <span className="grad-text">стоимость</span></h2>
@@ -951,9 +972,9 @@ export default function App() {
                   {/* Size */}
                   <div>
                     <div style={{ fontSize: 13, color: "rgba(255,255,255,.4)", letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 14 }}>Размер дисков</div>
-                    <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                    <div className="quote-sizes">
                       {sizes.map(s => (
-                        <button key={s} onClick={() => setCalcSize(s)} style={{ ...btnBase, background: calcSize === s ? "#ff6b00" : "rgba(255,255,255,.06)", color: calcSize === s ? "#fff" : "rgba(255,255,255,.6)", border: calcSize === s ? "1px solid #ff6b00" : "1px solid rgba(255,255,255,.1)" }}>{s}</button>
+                        <button key={s} disabled={sending} aria-pressed={calcSize === s} onClick={() => setCalcSize(s)} style={{ ...btnBase, background: calcSize === s ? "#ff6b00" : "rgba(255,255,255,.06)", color: calcSize === s ? "#fff" : "rgba(255,255,255,.6)", border: calcSize === s ? "1px solid #ff6b00" : "1px solid rgba(255,255,255,.1)" }}>{s}</button>
                       ))}
                     </div>
                   </div>
@@ -961,12 +982,12 @@ export default function App() {
                   {/* Service */}
                   <div>
                     <div style={{ fontSize: 13, color: "rgba(255,255,255,.4)", letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 14 }}>Услуга</div>
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                    <div className="quote-types" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                       {[
                         { key: 'paint', label: 'Порошковая покраска', sub: 'Грунт · Краска · Лак', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="24" height="24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z"/><path d="M20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg> },
                         { key: 'paintLathe', label: 'Покраска + Проточка', sub: 'Алмазная проточка в комплекте', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="24" height="24"><path d="M6 3h12l3.3 5-9.3 13-9.3-13z"/><line x1="3" y1="8" x2="21" y2="8"/><path d="M6 3l6 5 6-5"/></svg> },
                       ].map(opt => (
-                        <button key={opt.key} onClick={() => setCalcService(opt.key)} style={{ background: calcService === opt.key ? "linear-gradient(135deg,rgba(255,107,0,.18),rgba(255,0,128,.1))" : "rgba(255,255,255,.04)", border: `1px solid ${calcService === opt.key ? "rgba(255,107,0,.5)" : "rgba(255,255,255,.1)"}`, borderRadius: 16, padding: "16px 20px", cursor: "pointer", textAlign: "left", transition: "all .2s" }}>
+                        <button key={opt.key} disabled={sending} aria-pressed={calcService === opt.key} onClick={() => setCalcService(opt.key)} style={{ background: calcService === opt.key ? "linear-gradient(135deg,rgba(255,107,0,.18),rgba(255,0,128,.1))" : "rgba(255,255,255,.04)", border: `1px solid ${calcService === opt.key ? "rgba(255,107,0,.5)" : "rgba(255,255,255,.1)"}`, borderRadius: 16, padding: "16px 20px", cursor: "pointer", textAlign: "left", transition: "all .2s" }}>
                           <div style={{ marginBottom: 6, color: calcService === opt.key ? "#ff6b00" : "rgba(255,255,255,.5)" }}>{opt.icon}</div>
                           <div style={{ fontFamily: "'Rajdhani'", fontWeight: 700, fontSize: 16, color: "#fff", marginBottom: 4 }}>{opt.label}</div>
                           <div style={{ fontSize: 12, color: "rgba(255,255,255,.4)" }}>{opt.sub}</div>
@@ -980,44 +1001,38 @@ export default function App() {
                     <div style={{ fontSize: 13, color: "rgba(255,255,255,.4)", letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 14 }}>Количество дисков</div>
                     <div style={{ display: "flex", gap: 10 }}>
                       {[1, 2, 3, 4].map(n => (
-                        <button key={n} onClick={() => setCalcCount(n)} style={{ ...btnBase, width: 52, height: 52, padding: 0, background: calcCount === n ? "#ff6b00" : "rgba(255,255,255,.06)", color: calcCount === n ? "#fff" : "rgba(255,255,255,.6)", border: calcCount === n ? "1px solid #ff6b00" : "1px solid rgba(255,255,255,.1)", borderRadius: 14, fontSize: 18 }}>{n}</button>
+                        <button key={n} disabled={sending} aria-pressed={calcCount === n} onClick={() => setCalcCount(n)} style={{ ...btnBase, width: 52, height: 52, padding: 0, background: calcCount === n ? "#ff6b00" : "rgba(255,255,255,.06)", color: calcCount === n ? "#fff" : "rgba(255,255,255,.6)", border: calcCount === n ? "1px solid #ff6b00" : "1px solid rgba(255,255,255,.1)", borderRadius: 14, fontSize: 18 }}>{n}</button>
                       ))}
                     </div>
                   </div>
 
-                  {/* Special color */}
-                  <div>
-                    <div style={{ fontSize: 13, color: "rgba(255,255,255,.4)", letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 14 }}>Цвет</div>
-                    <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                      {[
-                        { key: false, label: 'Стандартный', sub: 'Любой цвет RAL' },
-                        { key: true,  label: 'Графит / Алюмохром', sub: '+3 000 ₽ за комплект' },
-                      ].map(opt => (
-                        <button key={String(opt.key)} onClick={() => setCalcSpecial(opt.key)} style={{ ...btnBase, borderRadius: 14, padding: "12px 20px", textAlign: "left", background: calcSpecial === opt.key ? "rgba(191,0,255,.15)" : "rgba(255,255,255,.04)", border: `1px solid ${calcSpecial === opt.key ? "rgba(191,0,255,.5)" : "rgba(255,255,255,.1)"}`, color: "#fff" }}>
-                          <div style={{ fontSize: 14, fontWeight: 700 }}>{opt.label}</div>
-                          <div style={{ fontSize: 12, color: "rgba(255,255,255,.4)", marginTop: 2 }}>{opt.sub}</div>
-                        </button>
-                      ))}
-                    </div>
+                  <div className="quote-colors" role="group" aria-label="Цвет">
+                    <h3>Цвет</h3>
+                    <div>{colors.map(color => (
+                      <button key={color} disabled={sending} type="button" aria-pressed={calcColor === color}
+                        onClick={() => setCalcColor(color)}>{color}</button>
+                    ))}</div>
+                    <p>Стандартный RAL входит в цену. Остальные цвета +{rub(liquid.perDisk)} за диск.</p>
+                    {quote.extra > 0 && <p>На жидкую краску гарантия 4 года не распространяется.</p>}
                   </div>
                 </div>
 
-                {/* Result card */}
-                <div style={{ background: "linear-gradient(135deg, rgba(255,107,0,.1), rgba(255,0,128,.06))", border: "1px solid rgba(255,107,0,.25)", borderRadius: 28, padding: "40px 36px", minWidth: 300, textAlign: "center", position: "sticky", top: 100 }}>
-                  <div style={{ fontSize: 13, color: "rgba(255,255,255,.4)", letterSpacing: 2, textTransform: "uppercase", marginBottom: 16 }}>Итоговая стоимость</div>
-                  <div style={{ fontFamily: "'Rajdhani'", fontSize: 58, fontWeight: 700, color: "#ff6b00", lineHeight: 1, marginBottom: 8 }}>
-                    {total.toLocaleString('ru-RU')} <span style={{ fontSize: 28 }}>₽</span>
+                <div className="quote-result">
+                  <div aria-live="polite" aria-atomic="true">
+                    <div className="quote-kicker">Предварительная стоимость</div>
+                    <strong>{rub(quote.total)}</strong>
+                    <p>{quote.size} · {quote.count} {quote.count === 1 ? "диск" : "диска"} · {calcService === "paint" ? "Покраска" : combined}</p>
+                    <p>{quote.color}</p>
+                    {quote.rush > 0 && <p className="quote-extra">Включена срочность +{rub(quote.rush)}</p>}
+                    {quote.extra > 0 && <p className="quote-extra">Включена доплата за цвет +{rub(quote.extra)}</p>}
                   </div>
-                  <div style={{ fontSize: 13, color: "rgba(255,255,255,.35)", marginBottom: 28 }}>
-                    {calcCount} диск{calcCount === 1 ? '' : calcCount < 5 ? 'а' : 'ов'} · {calcSize} · {calcService === 'paint' ? 'Покраска' : 'Покраска + Проточка'}{calcSpecial ? ' · Алюмохром' : ''}
-                  </div>
-                  <button className="btn btn-grad" style={{ width: "100%", justifyContent: "center", fontSize: 16, padding: "16px 24px" }}
-                    onClick={() => { setFormData(f => ({ ...f, service: `${calcService === 'paint' ? 'Порошковая покраска' : 'Покраска + Проточка'}, ${calcSize}, ${calcCount} дисков${calcSpecial ? ', Алюмохром' : ''}` })); scrollTo("contact"); }}>
-                    Записаться по этой цене
-                  </button>
-                  <div style={{ marginTop: 20, padding: "14px 16px", background: "rgba(255,255,255,.04)", borderRadius: 12, fontSize: 13, color: "rgba(255,255,255,.4)", textAlign: "left" }}>
-                    💡 Ремонт бордюрки — <b style={{ color: "rgba(255,255,255,.6)" }}>250 ₽/см</b>, рассчитывается при осмотре
-                  </div>
+                  <button className="btn btn-grad" type="button" disabled={sending} onClick={() => {
+                    startNewLead();
+                    setWithQuote(true);
+                    setSendFailed("");
+                    scrollTo("contact");
+                  }}>Записаться с расчётом</button>
+                  <small>Финальную цену согласуем после осмотра. Ремонт бордюрки — {rub(fixed.curb)}/см.</small>
                 </div>
 
               </div>
@@ -1090,7 +1105,7 @@ export default function App() {
               {[
                 { n: "01", label: "Заявка",  title: "Позвоните или оставьте заявку", desc: "Обсудим задачу, назовём цену и назначим удобное время." },
                 { n: "02", label: "Приёмка", title: "Привезите диски",               desc: "Сдаёте диски — проводим бесплатную диагностику и согласовываем объём работ." },
-                { n: "03", label: "Работа",  title: "Мы работаем",                   desc: "Фото-отчёт в процессе. Срок — 1–2 рабочих дня." },
+                { n: "03", label: "Работа",  title: "Мы работаем",                   desc: "Фото-отчёт в процессе. Стандартная покраска занимает 1–2 рабочих дня." },
                 { n: "04", label: "Выдача",  title: "Забираете результат",           desc: "Принимаете работу, убеждаетесь в качестве и уезжаете довольным." },
               ].map((step, i) => (
                 <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
@@ -1225,11 +1240,11 @@ export default function App() {
             },
             {
               q: "Чем отличается цвет Графит от Алюмохрома?",
-              a: "Графит — тёмно-серый насыщенный цвет с лёгким металлическим отблеском, смотрится строго и спортивно. Алюмохром (Aluma) — имитирует полированный алюминий или хром: светло-серебристый, почти зеркальный. Оба варианта наносятся порошком в три слоя: грунт, краска, лак."
+              a: "Графит — тёмно-серый насыщенный цвет с лёгким металлическим отблеском, смотрится строго и спортивно. Алюмохром (Aluma) — имитирует полированный алюминий или хром: светло-серебристый, почти зеркальный. Для этих цветов используем жидкую краску. Доплата зависит от количества дисков, её видно в калькуляторе."
             },
             {
               q: "Почему порошковая покраска лучше жидкой краски?",
-              a: "Порошковое покрытие наносится в три слоя — грунт, краска, лак — и запекается в печи при высокой температуре. Это даёт покрытие прочнее заводского: устойчивое к сколам, реагентам, мойке высокого давления и перепадам температур. На жидкую краску мы не даём гарантию 4 года — на порошковую даём."
+              a: "Порошковое покрытие наносится в три слоя — грунт, краска, лак — и запекается в печи при высокой температуре. Это даёт покрытие прочнее заводского: устойчивое к сколам, реагентам, мойке высокого давления и перепадам температур. Гарантия 4 года распространяется на порошковое покрытие. На участки с жидкой краской эта гарантия не действует."
             },
             {
               q: "Можно ли покрасить один диск, а не весь комплект?",
@@ -1237,7 +1252,7 @@ export default function App() {
             },
             {
               q: "Сколько времени занимает работа?",
-              a: "Стандартный срок — 1–2 рабочих дня. Если диски нужны срочно, берём в работу вне очереди и сдаём за 24 часа. Точные сроки называем при приёмке после осмотра."
+              a: "Стандартная покраска занимает 1–2 рабочих дня, кастомный дизайн комплекта — 3–5 рабочих дней. Срочная покраска за 24 часа возможна по согласованию с мастером с доплатой " + expressPct + "%. Точные сроки называем при приёмке после осмотра."
             },
             {
               q: "Можно ли восстановить диск с трещиной?",
@@ -1265,41 +1280,61 @@ export default function App() {
       <section id="contact" className="section-pad" style={{ padding: "80px 40px", background: "linear-gradient(135deg, rgba(255,107,0,.06) 0%, rgba(255,0,128,.04) 100%)", borderTop: "1px solid rgba(255,107,0,.1)" }}>
         <div style={{ maxWidth: 680, margin: "0 auto", textAlign: "center" }}>
           <p className="section-kicker">Записаться</p>
-          <h2 className="section-title">Оставьте заявку —<br /><span className="grad-text">перезвоним за 30 минут</span></h2>
+          <h2 className="section-title">Оставьте заявку —<br /><span className="grad-text">мы перезвоним</span></h2>
           <p style={{ color: "rgba(255,255,255,.45)", fontSize: 15, marginBottom: 40 }}>
             Бесплатная консультация и расчёт стоимости. Без обязательств.
           </p>
 
-          {submitted ? (
-            <div style={{ padding: "48px 32px", background: "rgba(57,255,20,.08)", border: "1px solid rgba(57,255,20,.25)", borderRadius: 24 }}>
+          {receipt ? (
+            <div role="status" style={{ padding: "48px 32px", background: "rgba(57,255,20,.08)", border: "1px solid rgba(57,255,20,.25)", borderRadius: 24 }}>
               <div style={{ marginBottom: 16, color: "#39ff14" }}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="64" height="64"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
               </div>
               <h3 style={{ fontFamily: "'Rajdhani'", fontSize: 26, fontWeight: 700, color: "#39ff14", marginBottom: 12 }}>Заявка принята!</h3>
-              <p style={{ color: "rgba(255,255,255,.5)" }}>Мы перезвоним вам в ближайшие 30 минут.</p>
+              <p style={{ color: "rgba(255,255,255,.5)" }}>Номер заявки <b>{receipt}</b>. Мастер свяжется с вами в рабочее время.</p>
+              <button className="btn btn-outline btn-sm" style={{marginTop: 20}} onClick={startNewLead}>Новая заявка</button>
             </div>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 16, textAlign: "left" }}>
+              {withQuote && (
+                <div className="booking-recap">
+                  <div>
+                    <span className="quote-kicker">Ваш расчёт</span>
+                    <strong>{rub(quote.total)}</strong>
+                  </div>
+                  <b>{selectedService}</b>
+                  <small style={{display: "block"}}>Предварительно, до осмотра</small>
+                  <p>{quote.size} · {quote.count} {quote.count === 1 ? "диск" : "диска"} · {quote.color}</p>
+                  <button type="button" disabled={sending} onClick={() => scrollTo("prices")}>Изменить расчёт ↑</button>
+                </div>
+              )}
+              {promotion && <div className="booking-promo">{promotion}
+                <button type="button" disabled={sending} onClick={() => setPromotion("")}>Убрать</button>
+              </div>}
               <div className="grid-2">
                 <div>
-                  <label style={{ fontSize: 13, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8, letterSpacing: .5 }}>Ваше имя</label>
-                  <input ref={nameInputRef} className="input-field" placeholder="Александр" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} />
+                  <label htmlFor="lead-name" style={{ fontSize: 13, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8, letterSpacing: .5 }}>Ваше имя</label>
+                  <input id="lead-name" autoComplete="name" maxLength={100} disabled={sending} className="input-field" placeholder="Александр" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} />
                 </div>
                 <div>
-                  <label style={{ fontSize: 13, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8, letterSpacing: .5 }}>Телефон</label>
-                  <input className="input-field" placeholder="+7 XXX XXX XX XX" value={formData.phone} onChange={handlePhoneChange} inputMode="tel" />
+                  <label htmlFor="lead-phone" style={{ fontSize: 13, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8, letterSpacing: .5 }}>Телефон</label>
+                  <input className="input-field" id="lead-phone" autoComplete="tel" disabled={sending} placeholder="+7 XXX XXX XX XX" value={formData.phone} onChange={handlePhoneChange} inputMode="tel" />
                 </div>
               </div>
               <div>
-                <label style={{ fontSize: 13, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8, letterSpacing: .5 }}>Услуга</label>
-                <select className="input-field" value={formData.service} onChange={e => setFormData({ ...formData, service: e.target.value })}>
+                <label htmlFor="lead-service" style={{ fontSize: 13, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8, letterSpacing: .5 }}>Услуга</label>
+                <select className="input-field" id="lead-service" disabled={sending} value={selectedService} onChange={e => {
+                  setWithQuote(false);
+                  setFormData({ ...formData, service: e.target.value });
+                }}>
                   <option value="">Выберите услугу</option>
+                  <option value={combined}>{combined}</option>
                   {SERVICES.map(s => <option key={s.id} value={s.title}>{s.title}</option>)}
                 </select>
               </div>
               <div>
-                <label style={{ fontSize: 13, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8, letterSpacing: .5 }}>Комментарий (необязательно)</label>
-                <textarea className="input-field" rows={3} placeholder={formData.service === "Покраска суппортов" ? "Модель авто, количество суппортов, цвет и текст надписи" : "Опишите задачу, марку авто, размер дисков..."} value={formData.comment} onChange={e => setFormData({ ...formData, comment: e.target.value })} style={{ resize: "vertical" }} />
+                <label htmlFor="lead-comment" style={{ fontSize: 13, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8, letterSpacing: .5 }}>Комментарий (необязательно)</label>
+                <textarea id="lead-comment" maxLength={1000} disabled={sending} className="input-field" rows={3} placeholder={selectedService === "Ремонт и восстановление" ? "Укажите диаметр диска и опишите повреждение" : selectedService === "Покраска суппортов" ? "Модель авто, количество суппортов, цвет и текст надписи" : "Опишите задачу, марку авто, размер дисков..."} value={formData.comment} onChange={e => setFormData({ ...formData, comment: e.target.value })} style={{ resize: "vertical" }} />
               </div>
               {bcEnabled && (
                 <input type="text" name="website" value={honeypot} onChange={e => setHoneypot(e.target.value)}
@@ -1307,16 +1342,17 @@ export default function App() {
                   style={{ position: "absolute", left: "-10000px", width: 1, height: 1, opacity: 0, overflow: "hidden" }} />
               )}
               {bcEnabled && <SmartCaptcha ref={leadCaptchaRef} onToken={setLeadCaptcha} />}
-              <button className="btn btn-grad" onClick={handleSubmit} disabled={sending || !formData.name || !phoneComplete} style={{ width: "100%", justifyContent: "center", marginTop: 8, padding: "18px", fontSize: 18, opacity: (sending || !formData.name || !phoneComplete) ? 0.5 : 1, cursor: (!formData.name || !phoneComplete) ? "not-allowed" : "pointer" }}>
+              <button className="btn btn-grad" onClick={handleSubmit} disabled={!canSend} style={{ width: "100%", justifyContent: "center", marginTop: 8, padding: "18px", fontSize: 18, opacity: (!canSend) ? 0.5 : 1, cursor: (!canSend) ? "not-allowed" : "pointer" }}>
                 {sending ? (
                   <><svg style={{ animation: "spin 0.8s linear infinite", flexShrink: 0 }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" width="18" height="18"><circle cx="12" cy="12" r="10" strokeOpacity="0.25"/><path d="M22 12A10 10 0 0012 2"/></svg> Отправка…</>
                 ) : (
-                  <><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="18" height="18"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Отправить заявку</>
+                  <><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="18" height="18"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> {sendFailed ? "Отправить ещё раз" : "Отправить заявку"}</>
                 )}
               </button>
-              {sendFailed && (
+              {(sendFailed || !bcEnabled) && (
                 <p role="alert" style={{ fontSize: 14, color: "#ff9a9a", textAlign: "center" }}>
-                  Не удалось отправить заявку. Проверьте интернет или позвоните нам: +7 (965) 213-09-99
+                  {leadErrors[bcEnabled ? sendFailed : "disabled"] || "Не удалось подтвердить запись. Данные остались в форме, попробуйте ещё раз."}{" "}
+                  <a style={{color:"inherit"}} href="tel:+79251101052">Позвонить в мастерскую</a>
                 </p>
               )}
               <p style={{ fontSize: 12, color: "rgba(255,255,255,.25)", textAlign: "center" }}>

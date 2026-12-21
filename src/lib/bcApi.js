@@ -7,24 +7,31 @@ export const bcEnabled = SITE_KEY !== "";
 export const captchaEnabled = CAPTCHA_KEY !== "";
 
 async function post(path, body) {
-  const res = await fetch(`${API_BASE}/api/bc/public/${encodeURIComponent(SITE_KEY)}/${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  let data = {};
-  try { data = await res.json(); } catch { /* пустой или не-JSON ответ */ }
-  return { status: res.status, ok: res.ok, data };
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const res = await fetch(`${API_BASE}/api/bc/public/${encodeURIComponent(SITE_KEY)}/${path}`, {
+      method: "POST",
+      signal: controller.signal,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    let data = {};
+    try { data = await res.json(); } catch { /* пустой или не-JSON ответ */ }
+    return { status: res.status, ok: res.ok, data };
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
-// → { ok:true } | { ok:false, error:"phone"|"captcha"|"rate"|"network"|"server" }
-export async function sendLead({ name, phone, service, comment, website, captcha }) {
+// The receipt is returned only for a stored lead with a request_id.
+export async function sendLead({ name, phone, service, comment, website, captcha, request_id }) {
   if (!bcEnabled) return { ok: false, error: "disabled" };
   try {
-    const r = await post("lead", { name, phone, service, comment, website: website || "", captcha: captcha || "" });
-    if (r.ok && r.data.ok) return { ok: true };
+    const r = await post("lead", { name, phone, service, comment, request_id, website: website || "", captcha: captcha || "" });
+    if (r.ok && r.data?.ok === true) return { ok: true, receipt: r.data.receipt };
     if (r.status === 429) return { ok: false, error: "rate" };
-    return { ok: false, error: r.data.error || "server" };
+    return { ok: false, error: r.data?.error || "server" };
   } catch {
     return { ok: false, error: "network" };
   }
