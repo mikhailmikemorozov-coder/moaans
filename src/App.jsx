@@ -106,7 +106,7 @@ const SERVICES = [
   {
     id: 7, emoji: "🏎️", title: "Покраска суппортов",
     short: "Порошковая покраска в любой цвет. Нанесём вашу надпись, инициалы или название модели.",
-    slug: "supporty", photo: "/support-lettering-small.webp",
+    slug: "supporty",
     price: "от 2 000 ₽", tag: "Любая надпись", color: "#ffda22", variant: 2, url: "/pokraska-supportov-moskva",
   },
   {
@@ -205,10 +205,24 @@ const SERVICE_ICONS = [
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="48" height="48"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 13c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5c0-1.5-2.5-4.5-2.5-4.5S9.5 11.5 9.5 13z"/></svg>,
   /* 6. Кастомный дизайн — pen/edit */
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="48" height="48"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>,
-  /* 7. Покраска суппортов — flame */
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="48" height="48"><path d="M12 2C9.5 6.5 7 9 7 13a5 5 0 0010 0c0-3.5-1.5-5.5-3-7 0 1.5-.5 2.5-1 3C12.5 7 12.5 4 12 2z"/></svg>,
+  /* 7. Покраска суппортов */
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="48" height="48">
+    <path d="M10 3.6A9 9 0 1 0 20.4 14" />
+    <path d="M10 2.5A10.5 10.5 0 0 1 21.5 14H17a1 1 0 0 1-1-1 5 5 0 0 0-5-5 1 1 0 0 1-1-1Z" />
+    <circle cx="11.5" cy="12.5" r="2.5" />
+    <path d="m6 10 1-1m-1 6 1 1m4 2h1m3-12 3 3" />
+  </svg>,
   /* 8. Шиномонтаж — tire/wheel */
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="48" height="48"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="22"/><line x1="2" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="22" y2="12"/></svg>,
+  /* 9. Полировка кузова */
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="48" height="48">
+    <path d="M13 6H8a2 2 0 0 0-1.8 1.1L4 12l-2 2v4h20v-4l-2-2H4M5 18v2m14-2v2M5 15h2m10 0h2" />
+    <path d="M18 2q.5 3.5 4 4-3.5.5-4 4-.5-3.5-4-4 3.5-.5 4-4Z" />
+  </svg>,
+  /* 10. Химчистка */
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="48" height="48">
+    <path d="M5 3h10v3l-5 2H6V6H3V5a2 2 0 0 1 2-2ZM6 8v3l-2.5 5v4a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1v-4L10 11V8m-4 3h4m3-4 1.5 3M18 3l3-1m-3 4 3 1" />
+  </svg>,
 ];
 
 const Logo = () => {
@@ -861,9 +875,7 @@ export default function App() {
                 onClick={() => s.url ? navigate(s.url) : setActiveService(s)}>
                 {/* Illustration */}
                 <div style={{ position: "relative", height: 160, overflow: "hidden" }}>
-                  {s.photo
-                    ? <img loading="lazy" src={s.photo} alt="Жёлтый тормозной суппорт с красной надписью" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                    : <ServiceIllustration color={s.color} variant={s.variant} icon={SERVICE_ICONS[s.id - 1]} />}
+                  <ServiceIllustration color={s.color} variant={s.variant} icon={SERVICE_ICONS[s.id - 1]} />
                   {s.tag && (
                     <div style={{ position: "absolute", top: 10, right: 10 }}>
                       <span className="tag" style={{ background: "rgba(255,107,0,.9)", color: "#fff", fontSize: 10, padding: "3px 10px" }}>{s.tag}</span>
