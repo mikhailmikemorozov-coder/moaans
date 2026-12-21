@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { nightStory } from "./lib/nightStory";
 import { bcEnabled, sendLead } from "./lib/bcApi";
 import SmartCaptcha from "./components/SmartCaptcha";
 import OrderStatusModal from "./components/OrderStatusModal";
@@ -470,6 +471,30 @@ export default function App() {
           margin-bottom: 20px;
         }
 
+        .home-story {
+          display: flex; gap: 18px; align-items: center; padding: 12px;
+          margin-top: 36px; border: 1px solid #ffffff26; border-radius: 18px;
+          background: #0b0c10e6; font-family: var(--sans); max-width: 580px;
+        }
+        .home-story:hover, .home-story:focus-visible { border-color: #ff9b48; }
+        .home-story img { display: block; width: 32%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+        .home-story span { color: #ff9b48; display: block; font-size: 13px; line-height: 1.4; font-weight: 650; }
+        .home-story strong { display: block; font-size: clamp(16px, 2.2vw, 22px); line-height: 1.18; margin: 6px 0 10px; letter-spacing: -.02em; }
+        .home-story time { white-space: nowrap; }
+        @media (min-width: 1150px) {
+          .home-story {
+            position: absolute; right: 0; top: 48%; transform: translateY(-50%);
+            width: 35%; max-width: 400px; display: block; margin: 0; padding: 0; overflow: hidden;
+          }
+          .home-story img { width: 100%; aspect-ratio: 1.24; border-radius: 0; }
+          .home-story > div { padding: 20px 24px 22px; }
+          .home-story strong { font-size: clamp(22px, 1.8vw, 26px); }
+        }
+        @media (max-width: 600px) {
+          .hero-section h1.fade-up { font-size: min(11.3vw, 56px) !important; }
+          .home-story { gap: 12px; }
+          .home-story span { font-size: 12px; }
+        }
         .hero-bg {
           position: absolute; inset: 0; overflow: hidden;
         }
@@ -769,6 +794,14 @@ export default function App() {
               ))}
             </div>
           </div>
+          <Link to={nightStory.path} className="home-story">
+            <img src="/night-teaser.webp" width="810" height="589" alt="Диск MKW после алмазной проточки" />
+            <div>
+              <span>Из мастерской · <time dateTime={nightStory.date}>{nightStory.dateLabel}</time></span>
+              <strong>{nightStory.headline}</strong>
+              <span>Смотреть в блоге →</span>
+            </div>
+          </Link>
         </div>
       </section>
 

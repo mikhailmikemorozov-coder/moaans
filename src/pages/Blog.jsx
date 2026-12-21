@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Logo } from "../components/Logo";
+import { nightStory } from "../lib/nightStory";
 import { SiteHeader } from "../components/SiteHeader";
 
 const POSTS = [
@@ -98,7 +99,7 @@ const POSTS = [
 
 export default function Blog() {
   return (
-    <div style={{ fontFamily: "'Nunito', sans-serif", background: "#08090c", color: "#fff", minHeight: "100vh" }}>
+    <div className="workshop-blog" style={{ fontFamily: "'Nunito', sans-serif", background: "#08090c", color: "#fff", minHeight: "100vh" }}>
       <Helmet>
         <title>Блог о дисках — советы, технологии, цены | BI Color</title>
         <meta name="description" content="Статьи об алмазной проточке, покраске и восстановлении дисков. Советы от мастеров BI Color в Москве." />
@@ -112,9 +113,21 @@ export default function Blog() {
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap');
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         a { color: inherit; text-decoration: none; }
+        .blog-lead { display: grid; grid-template-columns: 44% 1fr; border: 1px solid #343539; grid-column: 1 / -1; border-radius: 20px; overflow: hidden; background: #15151a; }
+        .blog-lead img { display: block; height: 100%; width: 100%; object-fit: cover; }
+        .blog-lead > div { padding: 32px; align-self: center; }
+        .blog-lead span { color: #ff9b48; font-size: 13px; font-weight: 750; }
+        .blog-lead time { font-size: 13px; color: #bbbcc5; margin-left: 14px; }
+        .blog-lead h2 { margin: 14px 0; font: 760 clamp(26px, 3vw, 34px)/1.1 var(--sans); letter-spacing: -.035em; }
+        .blog-lead p { font-size: 16px; color: #cccdd4; line-height: 1.55; }
+        .blog-lead strong { display: inline-block; color: #ff9b48; margin-top: 18px; font-size: 15px; }
+        .blog-lead:hover { border-color: #ff9b48; }
         .post-card:hover .post-img { transform: scale(1.04); }
         @media (max-width: 768px) {
-          .blog-hero { padding: 110px 20px 50px !important; }
+          .blog-hero { padding: 98px 20px 32px !important; }
+          .blog-lead { grid-template-columns: 1fr; }
+          .blog-lead img { height: auto; aspect-ratio: 1.7; }
+          .blog-lead > div { padding: 20px; }
           .blog-grid { padding: 0 20px 80px !important; grid-template-columns: 1fr !important; }
           .site-hdr-nav { display: none !important; }
         }
@@ -130,16 +143,25 @@ export default function Blog() {
           <span style={{ color: "rgba(255,255,255,.2)" }}>›</span>
           <span style={{ fontFamily: "'Rajdhani'", fontSize: 13, color: "rgba(255,107,0,.7)", letterSpacing: 1 }}>Блог</span>
         </div>
-        <h1 style={{ fontFamily: "'Rajdhani'", fontWeight: 700, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, marginBottom: 16 }}>
+        <h1 style={{ fontFamily: "var(--sans)", fontWeight: 750, fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1, marginBottom: 16 }}>
           Блог о <span style={{ background: "linear-gradient(135deg,#ff6b00,#ff0080)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>дисках</span>
         </h1>
-        <p style={{ fontSize: 16, color: "rgba(255,255,255,.4)", lineHeight: 1.7 }}>
-          Технологии, советы и цены — от мастеров сервиса BI Color
+        <p style={{ fontSize: 16, color: "#bdbfc6", lineHeight: 1.7 }}>
+          Снимаем в мастерской во Внуково и рассказываем, как меняются ваши диски.
         </p>
       </section>
 
       {/* POSTS GRID */}
       <main className="blog-grid" style={{ maxWidth: 900, margin: "0 auto", padding: "0 40px 100px", display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 24 }}>
+        <Link to={nightStory.path} className="blog-lead">
+          <img src="/night-teaser.webp" alt="Диск MKW с проточенными спицами на станке BI Color" width="810" height="589" fetchPriority="high" />
+          <div>
+            <span>Ночная смена</span>{" "}<time dateTime={nightStory.date}>{nightStory.dateLabel}</time>
+            <h2>{nightStory.headline}</h2>
+            <p>В 23:10 спицы тёмные. В 01:03 они уже серебристые. Переключайте кадры и следите за тремя буквами на спице.</p>
+            <strong>Смотреть фотоисторию →</strong>
+          </div>
+        </Link>
         {POSTS.map((post) => (
           <Link key={post.slug} to={`/blog/${post.slug}`} className="post-card" style={{
             display: "block", background: "rgba(255,255,255,.03)",
@@ -147,11 +169,11 @@ export default function Blog() {
             transition: "border-color .25s, transform .25s",
           }}>
             <div style={{ height: 220, overflow: "hidden" }}>
-              <img src={post.image} alt={post.title} className="post-img"
+              <img loading="lazy" src={post.image} alt={post.title} className="post-img"
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform .4s ease" }} />
             </div>
             <div style={{ padding: "24px 24px 28px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
                 <span style={{ fontFamily: "'Rajdhani'", fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: post.tagColor, padding: "3px 10px", border: `1px solid ${post.tagColor}44`, borderRadius: 50 }}>{post.tag}</span>
                 <span style={{ fontSize: 12, color: "rgba(255,255,255,.25)" }}>{post.date} · {post.readTime}</span>
               </div>
