@@ -1,9 +1,8 @@
+import { sizes, diskPrices, fixed, minimum, rub, from } from "../../lib/prices";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Logo } from "../../components/Logo";
 import { SiteHeader } from "../../components/SiteHeader";
-
-const PHONES = [{ label: "+7 (925) 110-10-52", href: "tel:+79251101052" }];
 
 export default function RemontDiskaPost() {
   return (
@@ -44,6 +43,7 @@ export default function RemontDiskaPost() {
         .price-table { width: 100%; border-collapse: collapse; margin: 24px 0 32px; }
         .price-table th { font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.4); padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; }
         .price-table td { font-size: 15px; color: rgba(255,255,255,.65); padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.05); }
+        @media (max-width: 550px) { .article .price-table :is(td, th, td:last-child) { font: 600 13px/1.4 var(--sans); padding: 12px 3px; letter-spacing: 0; text-transform: none; white-space: nowrap; } }
         .price-table tr:last-child td { border-bottom: none; }
         .price-table td:last-child { font-family: 'Rajdhani', sans-serif; font-size: 17px; font-weight: 700; color: #ff0080; }
         @media (max-width: 768px) {
@@ -100,28 +100,25 @@ export default function RemontDiskaPost() {
           На вопрос «сколько стоит ремонт диска» невозможно ответить не видя диск. Стоимость зависит от характера повреждения, технологии ремонта и состояния покрытия. Но можно дать ориентиры — и именно это мы сделаем.
         </p>
 
-        <h2>Виды повреждений и цены</h2>
+        <h2>Цены на правку одного диска</h2>
 
         <table className="price-table">
           <thead>
-            <tr>
-              <th>Повреждение</th>
-              <th>Технология</th>
-              <th>Цена от</th>
-            </tr>
+            <tr><th>Размер</th><th>Правка</th><th>С покраской</th></tr>
           </thead>
           <tbody>
-            <tr><td>Погнутый обод (лёгкая деформация)</td><td>Горячая или холодная правка</td><td>1 500 ₽</td></tr>
-            <tr><td>Погнутый обод (сильная деформация)</td><td>Правка + токарная обработка</td><td>2 500 ₽</td></tr>
-            <tr><td>Скол, вырыв куска</td><td>Аргонная сварка TIG + обработка</td><td>2 000 ₽</td></tr>
-            <tr><td>Трещина</td><td>Аргонная сварка TIG</td><td>2 500 ₽</td></tr>
-            <tr><td>Коррозия, раковины</td><td>Технология Димет + грунтовка</td><td>1 500 ₽</td></tr>
-            <tr><td>Восстановление геометрии + покраска</td><td>Ремонт + порошковая покраска</td><td>4 000 ₽</td></tr>
+            {sizes.map(size => (
+              <tr key={size}>
+                <td>{size}</td>
+                <td>{from(diskPrices[size].repair)}</td>
+                <td>{from(diskPrices[size].repair + diskPrices[size].paint)}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
 
         <p>
-          Цены указаны за одну операцию на один диск. Финальная стоимость называется после осмотра — диагностика бесплатная.
+          В последнем столбце учтена покраска в стандартный цвет RAL. Ремонт бордюрки стоит {rub(fixed.curb)} за сантиметр, аргонная сварка — {from(fixed.weld)}. Финальная стоимость называется после осмотра — диагностика бесплатная.
         </p>
 
         <h2>Технология Димет — что это</h2>
@@ -167,10 +164,10 @@ export default function RemontDiskaPost() {
 
         <h2>Ремонт + покраска = одна цена</h2>
         <p>
-          Часто ремонт совмещают с покраской — диск всё равно нужно разбортировать, очистить и снять покрытие. Поэтому комбинация «ремонт + покраска» обходится дешевле, чем делать это по отдельности в разное время.
+          Часто ремонт совмещают с покраской — диск всё равно нужно разбортировать, очистить и снять покрытие. За один визит можно согласовать и правку, и цвет.
         </p>
         <p>
-          В BI Color полный цикл «правка + покраска» начинается от 4 000 ₽ за диск. Гарантия на покрытие — 4 года, на сварку и правку — 1 год.
+          В BI Color полный цикл «правка + покраска» начинается {from(minimum.paint + minimum.repair)} за диск. На порошковое покрытие даём гарантию 4 года.
         </p>
 
         {/* CTA block */}

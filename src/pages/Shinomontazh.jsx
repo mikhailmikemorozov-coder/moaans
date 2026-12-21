@@ -1,10 +1,11 @@
+import * as prices from "../lib/prices";
 import ServicePage from "./ServicePage";
 
 export default function Shinomontazh() {
   return (
     <ServicePage
       meta={{
-        title: "Шиномонтаж в Москве — BI Color | от 700 ₽/колесо",
+        title: "Шиномонтаж в Москве — BI Color | " + prices.from(prices.minimum.tyre),
         description: "Шиномонтаж и балансировка в Москве: легковые, джипы, рамные авто (Land Cruiser, Prado). Без записи, ежедневно 10:00–19:00. Внуково, Центральная ул. 18с2.",
         keywords: "шиномонтаж москва, балансировка колёс москва, замена резины внуково, шиномонтаж внуково, сезонная замена шин",
         path: "/shinomontazh-moskva",
@@ -14,7 +15,7 @@ export default function Shinomontazh() {
       h1="Шиномонтаж"
       h1Accent="в Москве"
       intro="Монтаж, балансировка, сезонная замена шин. Работаем со всеми типами авто: легковые, джипы, паркетники, рамные. Без записи — ежедневно 10:00–19:00."
-      price="от 700 ₽/колесо"
+      price={prices.from(prices.minimum.tyre) + " за колесо"}
       benefits={[
         {
           icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="24" height="24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="22"/><line x1="2" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="22" y2="12"/></svg>,
@@ -40,7 +41,7 @@ export default function Shinomontazh() {
       faqItems={[
         {
           q: "Сколько стоит шиномонтаж для кроссовера R18?",
-          a: "Для джипа/паркетника R18 — от 1 075 ₽ за колесо, комплект 4 колеса от 4 300 ₽. Цена включает снятие/установку, монтаж/демонтаж шины и балансировку. Низкопрофильная резина и RUN-FLAT + 50% к стоимости работ.",
+          a: "Для джипа/паркетника R18 — от 1 075 ₽ за колесо, комплект 4 колеса от 4 300 ₽. Цена включает снятие/установку, монтаж/демонтаж шины и балансировку. Для низкого профиля и RUN-FLAT доплата " + prices.tyreExtras.lowProfilePct + "% только за монтаж и демонтаж шины.",
         },
         {
           q: "Делаете ли ошиповку шин?",
@@ -59,18 +60,7 @@ export default function Shinomontazh() {
         tabs: [
           {
             label: "Легковые",
-            rows: [
-              ["R13", "200 ₽", "250 ₽", "250 ₽", "700 ₽", "2 800 ₽"],
-              ["R14", "225 ₽", "250 ₽", "250 ₽", "725 ₽", "2 900 ₽"],
-              ["R15", "225 ₽", "275 ₽", "275 ₽", "775 ₽", "3 100 ₽"],
-              ["R16", "250 ₽", "275 ₽", "275 ₽", "800 ₽", "3 200 ₽"],
-              ["R17", "275 ₽", "300 ₽", "300 ₽", "875 ₽", "3 500 ₽"],
-              ["R18", "290 ₽", "330 ₽", "330 ₽", "950 ₽", "3 800 ₽"],
-              ["R19", "305 ₽", "385 ₽", "385 ₽", "1 075 ₽", "4 300 ₽"],
-              ["R20", "355 ₽", "425 ₽", "470 ₽", "1 250 ₽", "5 000 ₽"],
-              ["R21", "385 ₽", "495 ₽", "495 ₽", "1 375 ₽", "5 500 ₽"],
-              ["R22", "450 ₽", "525 ₽", "525 ₽", "1 500 ₽", "6 000 ₽"],
-            ],
+            rows: prices.tyreTable("cat1"),
             notes: ["Снять/поставить R13–R18 без доп. услуг — 350 ₽/шт"],
           },
           {
@@ -91,16 +81,8 @@ export default function Shinomontazh() {
           },
           {
             label: "Рамные (LC, Prado, Lexus)",
-            rows: [
-              ["R16", "300 ₽", "350 ₽", "350 ₽", "1 000 ₽", "4 000 ₽"],
-              ["R17", "350 ₽", "400 ₽", "400 ₽", "1 150 ₽", "4 600 ₽"],
-              ["R18", "400 ₽", "450 ₽", "450 ₽", "1 300 ₽", "5 200 ₽"],
-              ["R19", "450 ₽", "500 ₽", "500 ₽", "1 450 ₽", "5 800 ₽"],
-              ["R20", "500 ₽", "550 ₽", "550 ₽", "1 600 ₽", "6 400 ₽"],
-              ["R21", "550 ₽", "600 ₽", "600 ₽", "1 750 ₽", "7 000 ₽"],
-              ["R22", "600 ₽", "650 ₽", "650 ₽", "1 900 ₽", "7 600 ₽"],
-            ],
-            notes: ["Toyota Land Cruiser, Prado, Lexus GX/LX и другие рамные авто", "Снять/поставить R13–R18 без доп. услуг — 450 ₽/шт"],
+            rows: prices.tyreTable("cat3"),
+            notes: ["Toyota Land Cruiser, Prado, Lexus GX/LX и другие рамные авто", "Снять/поставить R16–R22 без доп. услуг — 450 ₽/шт"],
           },
           {
             label: "С и ЛТ",
@@ -112,8 +94,7 @@ export default function Shinomontazh() {
           },
         ],
         notes: [
-          "Низкопрофильная шина + 50% к стоимости шиномонтажных работ",
-          "RUN-FLAT + 50% к стоимости шиномонтажных работ",
+          "Низкий профиль и RUN-FLAT — доплата " + prices.tyreExtras.lowProfilePct + "% только за монтаж и демонтаж шины",
         ],
         extras: [
           { name: "Жгут", price: "350 ₽/шт" },
@@ -126,31 +107,22 @@ export default function Shinomontazh() {
           { name: "Чистка посадочного места", price: "101 ₽/кол." },
           { name: "Подкачка", price: "50 ₽/кол." },
           { name: "Пакеты", price: "200 ₽/4 шт" },
-          { name: "Сварка аргон 1 см", price: "300 ₽ (мин. 1 000 ₽)" },
+          { name: "Аргонная сварка", price: prices.from(prices.fixed.weld) },
           { name: "Утилизация шин", price: "250 ₽/шт" },
-          { name: "Винтель", price: "250 ₽/шт" },
+          { name: "Вентиль", price: prices.rub(prices.tyreExtras.valve) + "/шт" },
+          { name: "Датчик давления", price: prices.rub(prices.tyreExtras.tpms) + "/шт" },
           { name: "Ремонт стального диска", price: "900 ₽/шт + монтаж" },
         ],
       }}
       wheelCalc={[
-        {
-          label: "Легковые",
-          defaultSize: 4,
-          sizes: ["R13","R14","R15","R16","R17","R18","R19","R20","R21","R22"],
-          prices: [700, 725, 775, 800, 875, 950, 1075, 1250, 1375, 1500],
-        },
+        prices.tyreCalc("cat1", "Легковые"),
         {
           label: "Джипы / Паркетники",
           defaultSize: 4,
           sizes: ["R13","R14","R15","R16","R17","R18","R19","R20","R21","R22"],
           prices: [800, 825, 875, 950, 1025, 1075, 1175, 1375, 1500, 1750],
         },
-        {
-          label: "Рамные (LC, Prado, Lexus)",
-          defaultSize: 2,
-          sizes: ["R16","R17","R18","R19","R20","R21","R22"],
-          prices: [1000, 1150, 1300, 1450, 1600, 1750, 1900],
-        },
+        prices.tyreCalc("cat3", "Рамные (LC, Prado, Lexus)"),
         {
           label: "С и ЛТ",
           fixedOptions: [
@@ -163,8 +135,8 @@ export default function Shinomontazh() {
         {
           icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="32" height="32"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z"/><path d="M20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>,
           title: "Покраска дисков",
-          desc: "Порошковая покраска в любой цвет RAL. Гарантия 4 года.",
-          price: "от 2 500 ₽",
+          desc: "Порошковая покраска в любой цвет RAL. Гарантия на порошковое покрытие 4 года.",
+          price: prices.from(prices.minimum.paint),
           color: "#ff6b00",
           href: "/pokraska-diskov-moskva",
         },
@@ -172,7 +144,7 @@ export default function Shinomontazh() {
           icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="32" height="32"><path d="M6 3h12l3.3 5-9.3 13-9.3-13z"/><line x1="3" y1="8" x2="21" y2="8"/><path d="M6 3l6 5 6-5"/></svg>,
           title: "Алмазная проточка",
           desc: "Восстанавливаем заводской блеск на станке с ЧПУ.",
-          price: "от 5 000 ₽",
+          price: prices.from(prices.fixed.lathe),
           color: "#00d4ff",
           href: "/almaznaya-prochka-diskov",
         },
@@ -180,7 +152,7 @@ export default function Shinomontazh() {
           icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="32" height="32"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>,
           title: "Ремонт дисков",
           desc: "Правка геометрии, сварка TIG, технология Димет.",
-          price: "от 1 300 ₽",
+          price: prices.from(prices.minimum.repair),
           color: "#ff0080",
           href: "/remont-diskov-moskva",
         },

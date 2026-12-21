@@ -1,9 +1,8 @@
+import { from, minimum } from "../../lib/prices";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Logo } from "../../components/Logo";
 import { SiteHeader } from "../../components/SiteHeader";
-
-const PHONES = [{ label: "+7 (925) 110-10-52", href: "tel:+79251101052" }];
 
 export default function PokraskaCherniyPost() {
   return (
@@ -102,7 +101,7 @@ export default function PokraskaCherniyPost() {
         <ul>
           <li><strong>Плюс:</strong> мелкие царапины и потёртости почти не видны — матовая поверхность их «прячет».</li>
           <li><strong>Минус:</strong> труднее мыть. Жировые пятна и следы от силикона остаются заметнее, чем на глянце.</li>
-          <li><strong>Цена в BI Color:</strong> от 2 500 ₽ за диск.</li>
+          <li><strong>Цена в BI Color:</strong> {from(minimum.paint)} за диск.</li>
         </ul>
 
         {/* inline image */}
@@ -119,7 +118,7 @@ export default function PokraskaCherniyPost() {
         <ul>
           <li><strong>Плюс:</strong> эффектный вид, легко мыть — грязь не въедается в поверхность.</li>
           <li><strong>Минус:</strong> царапины и мелкие сколы заметны сразу. Потребуется более аккуратная эксплуатация.</li>
-          <li><strong>Цена в BI Color:</strong> от 2 500 ₽ за диск — та же, что и матовый.</li>
+          <li><strong>Цена в BI Color:</strong> {from(minimum.paint)} за диск — та же, что и матовый.</li>
         </ul>
 
         <h2>Антрацит</h2>
@@ -132,7 +131,7 @@ export default function PokraskaCherniyPost() {
         <ul>
           <li><strong>Плюс:</strong> универсальность, «дорогой» заводской вид.</li>
           <li><strong>Нюанс:</strong> в антраците важен оттенок — холодный (с синевой) и тёплый (с коричневатым тоном) — нужно смотреть образцы.</li>
-          <li><strong>Цена в BI Color:</strong> от 2 500 ₽ за диск.</li>
+          <li><strong>Цена в BI Color:</strong> {from(minimum.paint)} за диск.</li>
         </ul>
 
         {/* 2-column images */}
@@ -155,7 +154,7 @@ export default function PokraskaCherniyPost() {
           <li>Хотите универсальный тёмный вариант «под завод» — <strong>антрацит</strong>.</li>
         </ul>
         <p>
-          Все три варианта делаются порошковой покраской: трёхслойное покрытие (грунт — краска — лак), запекание в печи, гарантия 4 года. Цена одинаковая — от 2 500 ₽ за диск.
+          Все три варианта делаются порошковой покраской: трёхслойное покрытие (грунт — краска — лак), запекание в печи, гарантия 4 года. Цена одинаковая — {from(minimum.paint)} за диск.
         </p>
         <p>
           Если сомневаетесь — приезжайте на бесплатную диагностику, покажем образцы порошков вживую. Это принципиально: на экране монитора цвет всегда выглядит иначе, чем на настоящем диске.

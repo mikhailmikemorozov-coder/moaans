@@ -1,3 +1,4 @@
+import { caliperRows } from "../../lib/prices";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Logo } from "../../components/Logo";
@@ -166,15 +167,10 @@ export default function PokraskaSupportovPost() {
           Цена зависит от размера суппорта и его состояния. Большие спортивные суппорты (4–6-поршневые) занимают больше времени на подготовку.
         </p>
         <div style={{ background: "rgba(255,255,255,.03)", border: "1px solid rgba(255,255,255,.08)", borderRadius: 16, overflow: "hidden", marginBottom: 40 }}>
-          {[
-            ["Стандартный суппорт", "от 2 000 ₽"],
-            ["Спортивный (многопоршневой)", "от 3 000 ₽"],
-            ["Комплект (4 суппорта)", "от 8 000 ₽"],
-            ["Суппорты + диски", "по согласованию"],
-          ].map(([label, price], i) => (
-            <div key={label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 24px", borderBottom: i < 3 ? "1px solid rgba(255,255,255,.06)" : "none" }}>
+          {caliperRows.map(([label, price], i) => (
+            <div key={label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 24px", gap: 12, borderBottom: i < caliperRows.length - 1 ? "1px solid rgba(255,255,255,.06)" : "none" }}>
               <span style={{ fontSize: 14, color: "rgba(255,255,255,.6)" }}>{label}</span>
-              <span style={{ fontFamily: "'Rajdhani'", fontSize: 18, fontWeight: 700, color: "#ff6b00" }}>{price}</span>
+              <span style={{ fontFamily: "'Rajdhani'", fontSize: 18, fontWeight: 700, color: "#ff6b00", whiteSpace: "nowrap" }}>{price}</span>
             </div>
           ))}
         </div>
@@ -183,7 +179,7 @@ export default function PokraskaSupportovPost() {
         <div style={{ background: "rgba(255,255,255,.03)", border: "1px solid rgba(255,255,255,.08)", borderRadius: 16, padding: "24px 28px", marginBottom: 40 }}>
           <div style={{ fontFamily: "'Rajdhani'", fontSize: 16, fontWeight: 700, marginBottom: 10 }}>Совет: делайте вместе с дисками</div>
           <p style={{ fontSize: 14, color: "rgba(255,255,255,.55)", lineHeight: 1.8 }}>
-            Самый популярный вариант — привезти и диски, и суппорты за один приезд. Согласовываем цвета вместе, делаем всё в срок 1–2 дня. Цена за комплект выгоднее, чем по отдельности.
+            Самый популярный вариант — привезти и диски, и суппорты за один приезд. Согласуем цвета вместе, уточним срок и отдельно посчитаем снятие и сборку.
           </p>
         </div>
 

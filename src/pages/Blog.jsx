@@ -1,3 +1,4 @@
+import { fixed, rub } from "../lib/prices";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Logo } from "../components/Logo";
@@ -88,7 +89,7 @@ const POSTS = [
   {
     slug: "almaznaya-prochka-diskov-chto-eto",
     title: "Алмазная проточка дисков: что это, кому подходит и сколько стоит",
-    excerpt: "Разбираем технологию diamond cut по шагам: как работает станок с ЧПУ, чем отличается от полировки, когда имеет смысл делать и почему цена начинается от 5 000 ₽.",
+    excerpt: "Разбираем технологию diamond cut по шагам: как работает станок с ЧПУ, чем отличается от полировки, когда имеет смысл делать и почему проточка стоит " + rub(fixed.lathe) + " за диск.",
     date: "28 апреля 2026",
     readTime: "5 мин",
     image: "/prochka-1.webp",

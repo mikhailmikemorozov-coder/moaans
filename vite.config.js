@@ -1,3 +1,4 @@
+import { fixed, minimum, from, rub } from './src/lib/prices.js'
 import process from 'node:process'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -8,28 +9,28 @@ import { mkdirSync, readFileSync, writeFileSync } from 'fs'
 const routeMeta = {
   'shinomontazh-moskva': {
     title: 'Шиномонтаж в Москве — балансировка, монтаж шин | BI Color',
-    description: 'Шиномонтаж и балансировка в Москве: легковые от 700 ₽/колесо, джипы, рамные авто. Без записи, ежедневно 10:00–19:00. Внуково, Центральная ул. 18с2.',
+    description: 'Шиномонтаж и балансировка в Москве: легковые ' + from(minimum.tyre) + '/колесо, джипы, рамные авто. Без записи, ежедневно 10:00–19:00. Внуково, Центральная ул. 18с2.',
     canonical: 'https://bi-color.ru/shinomontazh-moskva',
   },
   'pokraska-diskov-moskva': {
     title: 'Покраска дисков в Москве — порошковая покраска литых дисков | BI Color',
-    description: 'Порошковая покраска литых дисков в Москве. Любой цвет RAL, трёхслойное покрытие, гарантия 4 года. Цена от 2 750 руб./диск. Сервис BI Color, Внуково.',
+    description: 'Порошковая покраска литых дисков в Москве. Любой цвет RAL, трёхслойное покрытие, гарантия на порошковое покрытие 4 года. Цена ' + from(minimum.paint) + ' за диск. Сервис BI Color, Внуково.',
     canonical: 'https://bi-color.ru/pokraska-diskov-moskva',
   },
   'almaznaya-prochka-diskov': {
     title: 'Алмазная проточка дисков в Москве — diamond cut | BI Color',
-    description: 'Алмазная проточка (diamond cut) литых дисков на станке с ЧПУ. Восстанавливаем заводской блеск. Гарантия 4 года. Цена от 5 000 руб. Москва, Внуково.',
+    description: 'Алмазная проточка (diamond cut) литых дисков на станке с ЧПУ. Восстанавливаем заводской блеск. Проточка ' + rub(fixed.lathe) + ' за диск, с покраской ' + from(minimum.paintLathe) + '. Москва, Внуково.',
     canonical: 'https://bi-color.ru/almaznaya-prochka-diskov',
   },
   'remont-diskov-moskva': {
     title: 'Реставрация и ремонт дисков в Москве — правка, сварка, восстановление | BI Color',
-    description: 'Реставрация и ремонт литых дисков в Москве: правка геометрии, аргонная сварка TIG, технология Димет. Бесплатная диагностика. Гарантия 4 года. Сервис BI Color, Внуково.',
+    description: 'Реставрация и ремонт литых дисков в Москве: правка геометрии, аргонная сварка TIG, технология Димет. Правка ' + from(minimum.repair) + ' за диск. Сервис BI Color, Внуково.',
     canonical: 'https://bi-color.ru/remont-diskov-moskva',
   },
   'pokraska-supportov-moskva': caliperMeta,
   'tseny': {
     title: 'Цены на покраску и ремонт дисков в Москве | BI Color',
-    description: 'Цены на покраску дисков, алмазную проточку, ремонт и восстановление, покраску суппортов в Москве. BI Color, Внуково. +7 (499) 136-55-00.',
+    description: 'Цены на покраску дисков, алмазную проточку, ремонт и восстановление, покраску суппортов в Москве. BI Color, Внуково. +7 (925) 110-10-52.',
     canonical: 'https://bi-color.ru/tseny',
   },
   [nightStory.path.slice(1)]: nightStory,
@@ -70,7 +71,7 @@ const routeMeta = {
   },
   'kastomnyy-dizayn-diskov': {
     title: 'Кастомный дизайн дисков в Москве — двухтоновая покраска | BI Color',
-    description: 'Кастомная покраска дисков в два и более цвета: жидкая краска, точная маскировка, порошковый лак. Уникальный дизайн под ваш стиль. Москва, Внуково, без записи.',
+    description: 'Двухцветная покраска дисков ' + from(fixed.custom) + ' за диск в Москве, Внуково. Срок на комплект 3–5 рабочих дней. Примеры работ BI Color.',
     canonical: 'https://bi-color.ru/kastomnyy-dizayn-diskov',
   },
   'blog/kastomnyy-dizayn-diskov': {

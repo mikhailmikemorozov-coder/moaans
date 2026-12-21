@@ -1,3 +1,5 @@
+import { bookingLink, servicePages } from "../lib/booking";
+import { fixed, from, rub, singleCaliper } from "../lib/prices";
 import { useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -6,7 +8,7 @@ import { Logo } from "../components/Logo";
 import { caliperMeta as meta } from "../lib/caliperMeta";
 import "./PokraskaSupportov.css";
 
-const booking = "/?service=supporty#contact";
+const booking = bookingLink(servicePages.supporty);
 const phone = "tel:+79251101052";
 const photos = [
   { src: "lettering", alt: "Красная надпись на жёлтом тормозном суппорте крупным планом", label: "Жёлтый глянец · красная надпись" },
@@ -24,7 +26,7 @@ const steps = [
     text: "На месте видно, как надпись повторяет изгиб суппорта. Красные буквы хорошо читаются на жёлтом фоне." },
 ];
 const faq = [
-  ["Сколько стоит покраска суппортов с надписью?", "Покраска стоит от 2 000 ₽ за один суппорт. Для расчёта укажите модель автомобиля, количество суппортов, цвет и текст. Итоговую цену с надписью согласуем до начала работы."],
+  ["Сколько стоит покраска суппортов с надписью?", "Один суппорт — " + from(singleCaliper) + ", комплект из четырёх — " + rub(fixed.caliper_set) + ". Снятие, разборку и сборку на автомобиле считаем отдельно. Для расчёта укажите модель автомобиля, количество суппортов, цвет и текст. Итоговую цену с надписью согласуем до начала работы."],
   ["Что можно написать на суппорте?", "Любой текст, например ваши инициалы, название клуба или модели автомобиля. Если есть эскиз, пришлите его в Telegram. Если нет, достаточно текста. Подберём размер и расположение букв под форму детали."],
   ["Можно заказать покраску без надписи?", "Да. Выберите однотонное покрытие по палитре RAL. Можно подобрать оттенок в тон кузову или сделать яркий акцент за спицами диска."],
   ["Нужно ли снимать суппорты?", "Для равномерного покрытия со всех сторон рекомендуем красить снятые детали. Если хотите приехать на машине, заранее обсудите с мастером снятие и установку."],
@@ -106,7 +108,7 @@ export default function PokraskaSupportov() {
           name: "Покраска тормозных суппортов с надписью", url: meta.canonical, image: meta.image,
           provider: { "@type": "AutoRepair", name: "BI Color", url: "https://bi-color.ru" },
           areaServed: "Москва и Московская область",
-          offers: { "@type": "Offer", priceSpecification: { "@type": "PriceSpecification", minPrice: 2000, priceCurrency: "RUB" } },
+          offers: { "@type": "Offer", priceSpecification: { "@type": "PriceSpecification", minPrice: singleCaliper, priceCurrency: "RUB" } },
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org", "@type": "FAQPage",
@@ -123,7 +125,8 @@ export default function PokraskaSupportov() {
           <Gallery />
           <div className="cp-intro">
             <p>Выберите цвет и любую надпись. Подберём шрифт и размер букв под форму тормозного суппорта.</p>
-            <p className="cp-price"><strong>от 2 000 ₽</strong> за суппорт</p>
+            <p className="cp-price"><strong>{from(singleCaliper)}</strong> за суппорт</p>
+            <p style={{fontSize: 16, marginTop: 6}}>Пара — {rub(fixed.caliper_front)} · Комплект — {rub(fixed.caliper_set)}<br /><Link to="/tseny#supporty" style={{color: "inherit"}}>Снятие и ремкомплекты</Link></p>
             <div className="cp-actions">
               <Link className="cp-primary" to={booking}>Узнать стоимость <Arrow /></Link>
               <a href={phone}>Позвонить</a>

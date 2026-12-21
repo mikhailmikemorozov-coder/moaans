@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import { Logo } from "../../components/Logo";
 import { SiteHeader } from "../../components/SiteHeader";
 
-const PHONES = [{ label: "+7 (925) 110-10-52", href: "tel:+79251101052" }];
-
 export default function WorkNissanQashqaiPost() {
   return (
     <div style={{ fontFamily: "'Nunito', sans-serif", background: "#08090c", color: "#fff", minHeight: "100vh" }}>
@@ -136,7 +134,7 @@ export default function WorkNissanQashqaiPost() {
               Все четыре диска покрашены в одной партии — цвет одинаковый на каждом. После покраски — новые вентили, балансировка на стенде.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
-              {[["R17", "размер дисков"], ["3 слоя", "грунт + цвет + лак"], ["4 года", "гарантия"]].map(([v, l]) => (
+              {[["R17", "размер дисков"], ["3 слоя", "грунт + цвет + лак"], ["4 года", "на порошковое покрытие"]].map(([v, l]) => (
                 <div key={l}>
                   <div style={{ fontFamily: "'Rajdhani'", fontSize: 26, fontWeight: 700, color: "#ff6b00" }}>{v}</div>
                   <div style={{ fontSize: 12, color: "rgba(255,255,255,.3)", marginTop: 2 }}>{l}</div>
@@ -160,7 +158,7 @@ export default function WorkNissanQashqaiPost() {
             ["Цвет", "Алюмохром"],
             ["Технология", "Порошковый грунт → алюмохром (жидкий) → порошковый лак"],
             ["Срок выполнения", "1 день"],
-            ["Гарантия", "4 года"],
+            ["Гарантия", "4 года на порошковое покрытие"],
           ].map(([k, v], i) => (
             <div key={k} style={{ display: "flex", padding: "14px 20px", borderBottom: i < 6 ? "1px solid rgba(255,255,255,.05)" : "none" }}>
               <div style={{ width: "45%", fontSize: 14, color: "rgba(255,255,255,.35)", fontFamily: "'Rajdhani'", fontWeight: 600, letterSpacing: .5 }}>{k}</div>

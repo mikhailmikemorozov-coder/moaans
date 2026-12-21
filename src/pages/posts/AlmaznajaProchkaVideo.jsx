@@ -1,9 +1,8 @@
+import { fixed, from, minimum, rub } from "../../lib/prices";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Logo } from "../../components/Logo";
 import { SiteHeader } from "../../components/SiteHeader";
-
-const PHONES = [{ label: "+7 (925) 110-10-52", href: "tel:+79251101052" }];
 
 export default function AlmaznajaProchkaVideoPost() {
   return (
@@ -108,7 +107,7 @@ export default function AlmaznajaProchkaVideoPost() {
               Характерные микробороздки, которые видны после проточки, — это и есть заводской diamond cut. Поверхность играет на свету, как драгоценный камень.
             </p>
             <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
-              {[["20–40 мин", "на 1 диск"], ["0,1–0,3 мм", "снимает резец"], ["4 года", "гарантия"]].map(([val, label]) => (
+              {[["20–40 мин", "на 1 диск"], ["0,1–0,3 мм", "снимает резец"], ["4 года", "на порошковое покрытие"]].map(([val, label]) => (
                 <div key={label}>
                   <div style={{ fontFamily: "'Rajdhani'", fontSize: 26, fontWeight: 700, color: "#00d4ff" }}>{val}</div>
                   <div style={{ fontSize: 12, color: "rgba(255,255,255,.3)", marginTop: 2 }}>{label}</div>
@@ -162,7 +161,7 @@ export default function AlmaznajaProchkaVideoPost() {
           Если диски <strong>изначально были с заводским diamond cut</strong> — это единственный способ вернуть им первозданный вид. Перекраска не даст того же эффекта: краска не передаёт игру металла.
         </p>
         <p>
-          Также проточка хорошо работает в комбинации: лицевую часть точим, обод красим в выбранный цвет — чёрный, антрацит, бронза. Получается двухтонный диск, который выглядит как дорогой заводской вариант. У нас это стоит <strong>от 7 500 ₽ за диск</strong>.
+          Также проточка хорошо работает в комбинации: лицевую часть точим, обод красим в выбранный цвет — чёрный, антрацит, бронза. Получается двухтонный диск, который выглядит как дорогой заводской вариант. У нас это стоит <strong>{from(minimum.paintLathe)} за диск</strong>.
         </p>
 
         <h2>Что нельзя сделать проточкой</h2>
@@ -175,7 +174,7 @@ export default function AlmaznajaProchkaVideoPost() {
 
         <h2>Цена на алмазную проточку в BI Color</h2>
         <p>
-          Один диск — <strong>5 000 ₽</strong>. В стоимость входит разбортировка, проточка, лак, монтаж, балансировка. Комплект из 4 дисков — оговаривается индивидуально. Гарантия 4 года.
+          Один диск — <strong>{rub(fixed.lathe)}</strong>. Шиномонтаж и балансировку считаем отдельно.
         </p>
         <p>
           Если диски нуждаются в ремонте перед проточкой — скажем об этом сразу на диагностике, никаких скрытых доплат.

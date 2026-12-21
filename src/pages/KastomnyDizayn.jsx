@@ -1,10 +1,11 @@
+import * as prices from "../lib/prices";
 import ServicePage from "./ServicePage";
 
 export default function KastomnyDizayn() {
   return (
     <ServicePage
       meta={{
-        title: "Кастомный дизайн дисков в Москве — двухтоновая покраска | BI Color",
+        title: "Кастомный дизайн дисков в Москве " + prices.from(prices.fixed.custom) + " | BI Color",
         description: "Кастомная покраска дисков в два и более цвета: жидкая краска, точная маскировка, порошковый лак. Уникальный дизайн под ваш стиль. Москва, Внуково, без записи.",
         keywords: "кастомный дизайн дисков москва, двухцветная покраска дисков, двухтоновые диски, кастом диски москва, алюмохром черный диски",
         path: "/kastomnyy-dizayn-diskov",
@@ -14,7 +15,7 @@ export default function KastomnyDizayn() {
       h1="Кастомный дизайн"
       h1Accent="дисков"
       intro="Двух- и многоцветная покраска с точной маскировкой. Жидкие краски дают идеально чёткую границу цветов. Порошковый лак — максимальная стойкость. Каждый комплект уникален."
-      price="по запросу"
+      price={prices.from(prices.fixed.custom) + " за диск"}
       benefits={[
         {
           icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="24" height="24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
@@ -39,12 +40,16 @@ export default function KastomnyDizayn() {
       ]}
       faqItems={[
         {
+          q: "На что действует гарантия при двухцветной покраске?",
+          a: "Гарантия 4 года действует на порошковое покрытие. На участки с жидкой краской она не распространяется. Перед заказом покажем, где будет каждый материал.",
+        },
+        {
           q: "Чем кастомный дизайн отличается от обычной покраски?",
           a: "Обычная покраска — один цвет по всей поверхности. Кастом — два и более цветов с точной маскировкой. Часть поверхности красится первым цветом (жидкой краской), маскируется, затем наносится второй. После снятия маскировки — чёткая двухтоновая граница. Финиш — порошковый лак.",
         },
         {
           q: "Сколько стоит кастомный дизайн?",
-          a: "Цена индивидуальная: зависит от количества цветов, сложности маскировки, диаметра дисков и выбранных покрытий. Позвоните или приезжайте — обсудим дизайн и назовём стоимость.",
+          a: "Двухцветная покраска — " + prices.from(prices.fixed.custom) + " за диск. Итоговая стоимость зависит от количества цветов, сложности маскировки, диаметра дисков и выбранных покрытий. Позвоните или приезжайте — обсудим дизайн и назовём стоимость.",
         },
         {
           q: "Можно ли выбрать свой дизайн?",
@@ -84,15 +89,15 @@ export default function KastomnyDizayn() {
         stats: [
           { val: "4", label: "слоя нанесения" },
           { val: "3–5 дн.", label: "срок на комплект" },
-          { val: "4 года", label: "гарантия" },
+          { val: "4 года", label: "на порошковое покрытие" },
         ],
       }}
       relatedServices={[
         {
           icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="32" height="32"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z"/><path d="M20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>,
           title: "Покраска дисков",
-          desc: "Порошковая покраска в любой цвет RAL. Гарантия 4 года.",
-          price: "от 2 750 ₽",
+          desc: "Порошковая покраска в любой цвет RAL. Гарантия на порошковое покрытие 4 года.",
+          price: prices.from(prices.minimum.paint),
           color: "#ff6b00",
           href: "/pokraska-diskov-moskva",
         },
@@ -100,7 +105,7 @@ export default function KastomnyDizayn() {
           icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="32" height="32"><path d="M6 3h12l3.3 5-9.3 13-9.3-13z"/><line x1="3" y1="8" x2="21" y2="8"/><path d="M6 3l6 5 6-5"/></svg>,
           title: "Алмазная проточка",
           desc: "Восстанавливаем заводской блеск на станке с ЧПУ.",
-          price: "от 5 000 ₽",
+          price: prices.from(prices.fixed.lathe),
           color: "#00d4ff",
           href: "/almaznaya-prochka-diskov",
         },
@@ -108,7 +113,7 @@ export default function KastomnyDizayn() {
           icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="32" height="32"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>,
           title: "Ремонт дисков",
           desc: "Правка геометрии, сварка TIG, технология Димет.",
-          price: "от 1 300 ₽",
+          price: prices.from(prices.minimum.repair),
           color: "#ff0080",
           href: "/remont-diskov-moskva",
         },

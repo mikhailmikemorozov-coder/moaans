@@ -1,10 +1,11 @@
+import { caliperRows, diskGroups, fixed, from, liquid, rub, tyreRates, wheelTotal } from "../lib/prices";
+import { servicePages } from "../lib/booking";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Logo } from "../components/Logo";
 import { SiteHeader } from "../components/SiteHeader";
 
 const PHONES = [
-  { label: "+7 (925) 110-10-52", href: "tel:+79251101052" },
   { label: "+7 (925) 110-10-52", href: "tel:+79251101052" },
 ];
 
@@ -15,94 +16,56 @@ const ICON_WRENCH = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const ICON_FLAME = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="32" height="32"><path d="M12 2C9.5 6.5 7 9 7 13a5 5 0 0010 0c0-3.5-1.5-5.5-3-7 0 1.5-.5 2.5-1 3C12.5 7 12.5 4 12 2z"/></svg>;
 const ICON_CHAT = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="28" height="28"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>;
 
+function diskRows(service) {
+  return diskGroups(service).map(({ label, price }) => ({
+    name: label, price: rub(price), set: rub(price * 4),
+  }));
+}
+const surcharge = {
+  name: "Графит, алюмохром или титан",
+  price: "+" + rub(liquid.perDisk), set: "+" + rub(4 * liquid.perDisk),
+};
 const PRICE_SECTIONS = [
   {
-    id: "pokraska",
-    title: "Покраска дисков",
-    color: "#ff6b00",
-    icon: ICON_PAINT,
-    href: "/pokraska-diskov-moskva",
+    id: "pokraska", title: "Покраска дисков", color: "#ff6b00", icon: ICON_PAINT,
+    href: servicePages.paint, note: "Стандартный цвет RAL",
+    items: [...diskRows("paint"), surcharge],
+  },
+  {
+    id: "combo", title: "Покраска + проточка", color: "#00d4ff", icon: ICON_DIAMOND,
+    href: servicePages.lathe, note: "Цена за обе работы",
+    items: [...diskRows("paintLathe"), surcharge],
+  },
+  {
+    id: "prochka", title: "Отделка дисков", color: "#bf6bff", icon: ICON_DIAMOND,
+    note: "За один диск",
     items: [
-      { name: "1 диск R13–R16", price: "2 750 ₽" },
-      { name: "1 диск R17", price: "3 500 ₽" },
-      { name: "1 диск R18", price: "3 750 ₽" },
-      { name: "1 диск R19", price: "4 000 ₽" },
-      { name: "1 диск R20", price: "4 250 ₽" },
-      { name: "1 диск R21–R22", price: "4 750 ₽" },
-      { name: "Комплект 4 диска R13–R16", price: "11 000 ₽" },
-      { name: "Комплект 4 диска R17", price: "14 000 ₽" },
-      { name: "Комплект 4 диска R18", price: "15 000 ₽" },
-      { name: "Комплект 4 диска R19", price: "16 000 ₽" },
-      { name: "Комплект 4 диска R20", price: "17 000 ₽" },
-      { name: "Комплект 4 диска R21–R22", price: "19 000 ₽" },
-      { name: "Покраска + проточка, комплект R13–R16", price: "21 000 ₽" },
-      { name: "Покраска + проточка, комплект R17–R18", price: "23 000 ₽" },
-      { name: "Покраска + проточка, комплект R19", price: "25 000 ₽" },
-      { name: "Покраска + проточка, комплект R20", price: "27 000 ₽" },
-      { name: "Покраска + проточка, комплект R21–R22", price: "31 000 ₽" },
-      { name: "Цвет графит / алюмохром", price: "+2 000 ₽" },
+      { name: "Алмазная проточка", price: rub(fixed.lathe), href: servicePages.lathe },
+      { name: "Двухцветный дизайн", price: from(fixed.custom), href: servicePages.custom },
+      { name: "Полировка", price: from(fixed.polish) },
+      { name: "Антикоррозийная обработка", price: from(fixed.anticor) },
     ],
   },
   {
-    id: "prochka",
-    title: "Алмазная проточка",
-    color: "#00d4ff",
-    icon: ICON_DIAMOND,
-    href: "/almaznaya-prochka-diskov",
-    note: "Только для литых алюминиевых дисков",
+    id: "remont", title: "Ремонт и восстановление", color: "#ff5794", icon: ICON_WRENCH,
+    href: servicePages.repair, note: "Окончательная стоимость после осмотра",
     items: [
-      { name: "1 диск (алмазная проточка)", price: "5 000 ₽" },
-      { name: "Проточка + покраска обода (1 диск)", price: "7 500 ₽" },
+      ...diskGroups("repair").map(({ label, price }) => ({ name: "Правка диска " + label, price: from(price) })),
+      { name: "Ремонт бордюрки, за 1 см", price: rub(fixed.curb) },
+      { name: "Аргонная сварка", price: from(fixed.weld) },
     ],
   },
   {
-    id: "remont",
-    title: "Ремонт и восстановление",
-    color: "#ff0080",
-    icon: ICON_WRENCH,
-    href: "/remont-diskov-moskva",
-    note: "Бесплатная диагностика · цена зависит от степени повреждения",
-    items: [
-      { name: "Ремонт бордюрки, за 1 см", price: "250 ₽" },
-      { name: "Ремонт диска R13–R14", price: "от 1 300 ₽" },
-      { name: "Ремонт диска R15", price: "от 1 400 ₽" },
-      { name: "Ремонт диска R16", price: "от 1 600 ₽" },
-      { name: "Ремонт диска R17", price: "от 2 000 ₽" },
-      { name: "Ремонт диска R18", price: "от 2 100 ₽" },
-      { name: "Ремонт диска R19", price: "от 2 400 ₽" },
-      { name: "Ремонт диска R20", price: "от 2 700 ₽" },
-      { name: "Ремонт диска R21", price: "от 3 300 ₽" },
-      { name: "Ремонт диска R22", price: "от 3 800 ₽" },
-    ],
+    id: "supporty", title: "Покраска суппортов", color: "#ffda22", icon: ICON_FLAME,
+    href: servicePages.supporty, note: "Снятие и ремкомплекты оплачиваются отдельно",
+    items: caliperRows.map(([name, price]) => ({ name, price })),
   },
   {
-    id: "shinomontazh",
-    title: "Шиномонтаж",
-    color: "#00d4ff",
-    icon: ICON_TIRE,
-    href: "/shinomontazh-moskva",
-    note: "Легковые, джипы, паркетники, рамные авто · без записи",
-    items: [
-      { name: "1 колесо R13–R16 (монтаж + балансировка)", price: "от 700 ₽" },
-      { name: "1 колесо R17–R18", price: "от 875 ₽" },
-      { name: "1 колесо R19–R22", price: "от 1 075 ₽" },
-      { name: "Комплект 4 колеса R13–R16", price: "от 2 800 ₽" },
-      { name: "Комплект 4 колеса R17–R18", price: "от 3 500 ₽" },
-      { name: "Комплект 4 колеса R19–R22", price: "от 4 300 ₽" },
-      { name: "Джипы / паркетники / рамные авто", price: "цена выше — уточнять" },
-    ],
-  },
-  {
-    id: "supporty",
-    title: "Покраска суппортов",
-    color: "#39ff14",
-    icon: ICON_FLAME,
-    href: "/pokraska-supportov-moskva",
-    note: "Любой цвет и надпись на заказ. Точную стоимость с надписью рассчитаем по вашему тексту или эскизу.",
-    items: [
-      { name: "1 суппорт", price: "от 2 000 ₽" },
-      { name: "Комплект 4 суппорта", price: "от 8 000 ₽" },
-    ],
+    id: "shinomontazh", title: "Шиномонтаж", color: "#00d4ff", icon: ICON_TIRE,
+    href: servicePages.tyre, note: "Легковые авто · снятие, установка, шиномонтаж и балансировка",
+    items: Object.entries(tyreRates.cat1).map(([name, row]) => ({
+      name, price: rub(wheelTotal(row)), set: rub(wheelTotal(row) * 4),
+    })),
   },
 ];
 
@@ -119,13 +82,28 @@ export default function Tseny() {
       </Helmet>
 
       <style>{`
+        .tseny-main [id] { scroll-margin-top: 80px; }
+        .price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 32px; font-size: 16px; }
+        .price-row + .price-row { border-top: 1px solid #ffffff10; }
+        .price-row.set { display: grid; grid-template-columns: minmax(0,1fr) repeat(2, minmax(82px, 22%)); }
+        .price-row > :not(:first-child) { white-space: nowrap; text-align: right; }
+        .price-row > :first-child { overflow-wrap: anywhere; color: #ddd; }
+        .price-row a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+        .price-row.labels { font-size: 14px; color: #bbb; }
+        @media (max-width: 500px) {
+          .price-row { gap: 6px; font-size: 14px; }
+          .price-row.set { grid-template-columns: minmax(0,1fr) 74px 80px; }
+          .price-row.labels { font-size: 12px; }
+          .price-row.set.extra > :first-child { grid-column: 1 / -1; }
+          .price-row.set.extra b:first-of-type { grid-column: 2; }
+        }
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap');
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         a { color: inherit; text-decoration: none; }
         @media (max-width: 768px) {
-          .tseny-grid { grid-template-columns: 1fr !important; }
-          .tseny-hero { padding: 110px 20px 60px !important; }
-          .tseny-main { padding: 40px 20px 80px !important; }
+          .price-head, .price-row { padding: 16px !important; }
+          .tseny-hero { padding: 100px 20px 32px !important; }
+          .tseny-main { padding: 0 16px 80px !important; }
           .site-hdr-nav { display: none !important; }
         }
       `}</style>
@@ -147,7 +125,7 @@ export default function Tseny() {
           </span>
         </h1>
         <p style={{ fontSize: 17, color: "rgba(255,255,255,.45)", lineHeight: 1.75, maxWidth: 560 }}>
-          Финальная стоимость уточняется после осмотра. Бесплатная диагностика — без записи.
+          Финальная стоимость уточняется после осмотра. Бесплатная диагностика — без записи. <Link style={{color:"#ff984e"}} to="/#prices">Рассчитать покраску →</Link>
         </p>
       </section>
 
@@ -155,13 +133,13 @@ export default function Tseny() {
       <main className="tseny-main" style={{ padding: "0 40px 100px", maxWidth: 900, margin: "0 auto" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
           {PRICE_SECTIONS.map((section) => (
-            <div key={section.id} style={{
+            <div id={section.id} key={section.id} style={{
               background: "rgba(255,255,255,.03)",
               border: `1px solid ${section.color}22`,
               borderRadius: 24, overflow: "hidden",
             }}>
               {/* Section header */}
-              <div style={{
+              <div className="price-head" style={{
                 padding: "24px 32px",
                 background: `${section.color}0a`,
                 borderBottom: `1px solid ${section.color}18`,
@@ -171,28 +149,28 @@ export default function Tseny() {
                   <div style={{ color: section.color, flexShrink: 0 }}>{section.icon}</div>
                   <div>
                     <div style={{ fontFamily: "'Rajdhani'", fontSize: 24, fontWeight: 700 }}>{section.title}</div>
-                    {section.note && <div style={{ fontSize: 13, color: "rgba(255,255,255,.35)", marginTop: 2 }}>{section.note}</div>}
+                    {section.note && <div style={{ fontSize: 13, color: "rgba(255,255,255,.72)", marginTop: 2 }}>{section.note}</div>}
                   </div>
                 </div>
-                <Link to={section.href} style={{
+                {section.href && <Link to={section.href} style={{
                   fontFamily: "'Rajdhani'", fontSize: 14, fontWeight: 600,
                   color: section.color, letterSpacing: 1,
                 }}>
                   Подробнее →
-                </Link>
+                </Link>}
               </div>
               {/* Price rows */}
               <div>
-                {section.items.map((item, i) => (
-                  <div key={i} style={{
-                    display: "flex", justifyContent: "space-between", alignItems: "center",
-                    padding: "18px 32px",
-                    borderBottom: i < section.items.length - 1 ? "1px solid rgba(255,255,255,.05)" : "none",
-                  }}>
-                    <span style={{ fontSize: 15, color: "rgba(255,255,255,.7)" }}>{item.name}</span>
-                    <span style={{ fontFamily: "'Rajdhani'", fontSize: 22, fontWeight: 700, color: section.color, flexShrink: 0, marginLeft: 20 }}>
-                      {item.price}
-                    </span>
+                {section.items[0].set && <div className="price-row set labels">
+                  <span>Диаметр</span>
+                  <span>{section.id === "shinomontazh" ? "Колесо" : "Диск"}</span>
+                  <span>4 шт.</span>
+                </div>}
+                {section.items.map(item => (
+                  <div key={item.name} className={"price-row" + (item.set ? " set" : "") + (item === surcharge ? " extra" : "")}>
+                    <span>{item.href ? <Link to={item.href}>{item.name} →</Link> : item.name}</span>
+                    <b style={{ color: section.color }}>{item.price}</b>
+                    {item.set && <b style={{ color: section.color }}>{item.set}</b>}
                   </div>
                 ))}
               </div>

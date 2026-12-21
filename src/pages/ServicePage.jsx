@@ -1,3 +1,5 @@
+import { tyreExtras } from "../lib/prices";
+import { bookingLink, servicePages } from "../lib/booking";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -6,17 +8,17 @@ import { SiteHeader } from "../components/SiteHeader";
 
 const PHONES = [
   { label: "+7 (925) 110-10-52", href: "tel:+79251101052" },
-  { label: "+7 (925) 110-10-52", href: "tel:+79251101052" },
 ];
 
-const GUARANTEE_ITEMS = [
-  { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="20" height="20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>, text: "Гарантия 4 года" },
+const serviceFacts = path => [
+  { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="20" height="20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>, text: [servicePages.paint, servicePages.lathe, servicePages.custom].includes(path) ? "4 года на порошковое покрытие" : "Внуково · 10:00–19:00" },
   { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="20" height="20"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>, text: "Бесплатная диагностика" },
-  { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="20" height="20"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>, text: "Срок 1–2 дня" },
+  { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="20" height="20"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>, text: path === servicePages.custom ? "Комплект за 3–5 рабочих дней" : path === servicePages.paint ? "Покраска за 1–2 рабочих дня" : "Срок согласуем при приёмке" },
   { icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="20" height="20"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>, text: "Фото-отчёт" },
 ];
 
 export default function ServicePage({ meta, color = "#ff6b00", h1, h1Accent, intro, price, benefits, faqItems, gallery, video, relatedServices, priceTable, wheelCalc }) {
+  const booking = bookingLink(meta.path);
   const [openFaq, setOpenFaq] = useState(null);
   const [activeTab, setActiveTab] = useState(0);
   const [calcVehicleIdx, setCalcVehicleIdx] = useState(0);
@@ -62,17 +64,22 @@ export default function ServicePage({ meta, color = "#ff6b00", h1, h1Accent, int
           .sp-hero { padding:100px 20px 60px !important; }
           .sp-section { padding:60px 20px !important; }
           .sp-benefits { grid-template-columns:1fr !important; }
-          .sp-trust { grid-template-columns:1fr 1fr !important; }
+          .sp-trust { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px !important; }
+          .sp-trust > div { flex-direction:column; align-items:flex-start !important; padding:14px !important; overflow-wrap:anywhere; }
+          .sp-benefits > div { padding: 20px 16px !important; gap: 12px !important; overflow-wrap:anywhere; }
+          .sp-hero .sp-price { font: 750 clamp(23px,7.6vw,38px)/1.25 var(--sans) !important; }
+          .sp-calc-grid > div { min-width:0 !important; }
+          .sp-calc-grid > div:last-child { position:static !important; padding:28px 16px !important; }
           .sp-related { grid-template-columns:1fr !important; }
           .sp-btns { flex-direction:column; }
           .sp-footer-inner { flex-direction:column; align-items:flex-start !important; gap:16px !important; }
           .sp-calc-grid { grid-template-columns:1fr !important; }
-          .sp-calc-vehicle-grid { grid-template-columns:1fr 1fr !important; }
+          .sp-calc-vehicle-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; overflow-wrap:anywhere; }
         }
       `}</style>
 
       {/* ── HEADER ── */}
-      <SiteHeader />
+      <SiteHeader bookingHref={booking} />
 
       {/* ── HERO ── */}
       <section className="sp-hero" style={{ padding: "130px 40px 80px", maxWidth: 1200, margin: "0 auto", position: "relative", overflow: "hidden" }}>
@@ -98,15 +105,15 @@ export default function ServicePage({ meta, color = "#ff6b00", h1, h1Accent, int
           </h1>
           <p style={{ fontSize: 18, color: "rgba(255,255,255,.55)", lineHeight: 1.75, maxWidth: 560, marginBottom: 40 }}>{intro}</p>
           <div style={{ marginBottom: 40 }}>
-            <div style={{ fontFamily: "'Rajdhani'", fontSize: 52, fontWeight: 700, color, lineHeight: 1, marginBottom: 6 }}>{price}</div>
-            <div style={{ fontSize: 13, color: "rgba(255,255,255,.3)" }}>Финальная цена после осмотра · Бесплатная диагностика</div>
+            <div className="sp-price" style={{ fontFamily: "'Rajdhani'", fontSize: 52, fontWeight: 700, color, lineHeight: 1, marginBottom: 6 }}>{price}</div>
+            <div style={{ fontSize: 13, color: "rgba(255,255,255,.7)" }}>{meta.path === servicePages.repair ? "Минимальная цена за R13–R14. Окончательная стоимость после диагностики." : meta.path === servicePages.paint ? "Цена для R13–R16 в стандартном цвете RAL." : "Окончательная цена после осмотра."}</div>
           </div>
           <div className="sp-btns" style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
             <a href={PHONES[0].href} className="sp-btn sp-btn-grad">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92v2z"/></svg>
               Позвонить
             </a>
-            <a href="/#contact" className="sp-btn sp-btn-outline">Оставить заявку</a>
+            <a href={booking} className="sp-btn sp-btn-outline">Оставить заявку</a>
           </div>
         </div>
       </section>
@@ -133,7 +140,7 @@ export default function ServicePage({ meta, color = "#ff6b00", h1, h1Accent, int
       {/* ── TRUST STRIP ── */}
       <section className="sp-section" style={{ padding: "48px 40px" }}>
         <div className="sp-trust" style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 20 }}>
-          {GUARANTEE_ITEMS.map((g, i) => (
+          {serviceFacts(meta.path).map((g, i) => (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "16px 20px", background: "rgba(255,255,255,.03)", border: "1px solid rgba(255,107,0,.12)", borderRadius: 14 }}>
               <span style={{ fontSize: 22 }}>{g.icon}</span>
               <span style={{ fontFamily: "'Rajdhani'", fontSize: 15, fontWeight: 600, color: "rgba(255,255,255,.7)" }}>{g.text}</span>
@@ -152,7 +159,7 @@ export default function ServicePage({ meta, color = "#ff6b00", h1, h1Accent, int
         const total = isFixed ? v.fixedOptions[calcFixedOpt].price : perWheel * calcCount;
         const displaySize = !isFixed ? v.sizes[sizeIdx] : null;
         const pill = (active, onClick, children) => (
-          <button onClick={onClick} style={{
+          <button key={children} onClick={onClick} style={{
             fontFamily: "'Rajdhani'", fontWeight: 700, fontSize: 14, letterSpacing: 1,
             border: "none", borderRadius: 50, cursor: "pointer", padding: "9px 20px",
             transition: "all .2s",
@@ -225,7 +232,7 @@ export default function ServicePage({ meta, color = "#ff6b00", h1, h1Accent, int
                   )}
 
                   <div style={{ padding: "14px 16px", background: "rgba(255,255,255,.03)", borderRadius: 12, fontSize: 13, color: "rgba(255,255,255,.4)", borderLeft: `3px solid ${color}55` }}>
-                    Низкопрофильная шина и RUN-FLAT — +50% к стоимости шиномонтажных работ
+                    Низкий профиль и RUN-FLAT — доплата {tyreExtras.lowProfilePct}% только за монтаж и демонтаж шины. В расчёт не включена.
                   </div>
                 </div>
 
@@ -450,6 +457,7 @@ export default function ServicePage({ meta, color = "#ff6b00", h1, h1Accent, int
           <p style={{ color: "rgba(255,255,255,.45)", marginBottom: 40, lineHeight: 1.7 }}>Бесплатная диагностика и расчёт стоимости. Ежедневно с 10:00 до 19:00.<br />Москва, пос. Внуково, Центральная ул., 18с2</p>
           <div className="sp-btns" style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
             <a href={PHONES[0].href} className="sp-btn sp-btn-grad">{PHONES[0].label}</a>
+            <Link to={booking} className="sp-btn sp-btn-outline">Оставить заявку</Link>
             <a href="https://t.me/+79652130999" target="_blank" rel="noopener noreferrer" className="sp-btn sp-btn-outline">Telegram</a>
           </div>
         </div>
