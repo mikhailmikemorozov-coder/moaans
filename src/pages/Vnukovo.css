@@ -35,6 +35,8 @@
 .vko h1 span { background: linear-gradient(120deg,#ff820f,#ff5131 46%,#ff1886); background-clip: text; color: transparent; }
 .vko-hero p, .vko-section > p { font-size: clamp(17px,1.4vw,20px); color: #c7c7d0; line-height: 1.55; max-width: 780px; }
 .vko-hero p b { color: #fff; font-weight: 650; }
+.vko a.vko-walk { display: inline-flex; align-items: center; gap: 7px; color: #ffab70; font-size: clamp(14px, 1.35vw, 17px); font-weight: 650; line-height: 1.5; margin-top: 16px; }
+.vko-walk svg { flex: none; }
 .vko-actions { display: flex; align-items: center; gap: 26px; margin-top: 32px; font-weight: 600; }
 .vko a.vko-button {
   display: inline-flex;

@@ -16,7 +16,7 @@ export default function VnukovoBanner() {
       <span className="vko-stub" aria-hidden="true"><FlightMark />VKO</span>
       <span className="vko-message">
         <strong>Улетаете из Внуково?</strong>
-        <span>Покрасим диски, пока вы в отпуске. При заказе покраски стоянка у нас <b>бесплатна</b> на согласованный срок.</span>
+        <span>Покрасим диски, пока вы в отпуске. При заказе покраски стоянка <b>бесплатна</b> на согласованный срок. До терминала А меньше 2&nbsp;км пешком.</span>
       </span>
       <span className="vko-go">Сравнить расходы <span aria-hidden="true">→</span></span>
     </Link>

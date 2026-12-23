@@ -105,6 +105,13 @@ export default function Vnukovo() {
             <div className="vko-label"><FlightMark /> Улетаете из Внуково?</div>
             <h1>Вы — в отпуск.<br/><span>Диски —<br/>в покраску.</span></h1>
             <p>Привезите машину в BI Color перед вылетом. Пока вы отдыхаете, мы покрасим диски. <b>Стоянка на территории мастерской бесплатна</b> на согласованный срок.</p>
+            <a className="vko-walk" href="https://yandex.ru/maps/213/moscow/?mode=routes&rtext=55.618515,37.274933~55.605058,37.286293&rtt=pd&ruri=ymapsbm1%3A%2F%2Forg%3Foid%3D229939060915~ymapsbm1%3A%2F%2Forg%3Foid%3D1069515206" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.8" />
+              </svg>
+              <span>До терминала А меньше 2&nbsp;км пешком&nbsp;↗</span>
+            </a>
             <div className="vko-actions">
               <a className="vko-button" href="#compare">Сравнить расходы <span aria-hidden="true">↓</span></a>
               <a href="#terms">Условия</a>
