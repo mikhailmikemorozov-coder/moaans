@@ -7,7 +7,7 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { contactLinks } from "./lib/contactLinks";
-import { nightStory } from "./lib/nightStory";
+import { yellowStory } from "./lib/yellowStory";
 import { bcEnabled, sendLead } from "./lib/bcApi";
 import SmartCaptcha from "./components/SmartCaptcha";
 import OrderStatusModal from "./components/OrderStatusModal";
@@ -537,7 +537,7 @@ export default function App() {
         .home-story:hover, .home-story:focus-visible { border-color: #ff9b48; }
         .home-story img { display: block; width: 32%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
         .home-story span { color: #ff9b48; display: block; font-size: 13px; line-height: 1.4; font-weight: 650; }
-        .home-story strong { display: block; font-size: clamp(16px, 2.2vw, 22px); line-height: 1.18; margin: 6px 0 10px; letter-spacing: -.02em; }
+        .home-story strong { display: block; font-size: clamp(16px, 2.2vw, 22px); line-height: 1.18; margin: 6px 0 10px; letter-spacing: -.02em; text-wrap: balance; }
         .home-story time { white-space: nowrap; }
         @media (min-width: 1150px) {
           .home-intro, .home-stats { max-width: min(690px,62%); }
@@ -843,12 +843,12 @@ export default function App() {
 
 
           </div>
-          <Link to={nightStory.path} className="home-story">
-            <img src="/night-teaser.webp" width="810" height="589" alt="Диск MKW после алмазной проточки" />
+          <Link to={yellowStory.path} className="home-story">
+            <img src={yellowStory.teaser} width="744" height="600" alt={yellowStory.alt} />
             <div>
-              <span>Из мастерской · <time dateTime={nightStory.date}>{nightStory.dateLabel}</time></span>
-              <strong>{nightStory.headline}</strong>
-              <span>Смотреть в блоге →</span>
+              <span>Из мастерской · <time dateTime={yellowStory.date}>{yellowStory.dateLabel}</time></span>
+              <strong>{yellowStory.headline}</strong>
+              <span>Сравнить суппорты →</span>
             </div>
           </Link>
           <div className="stats-row home-stats">

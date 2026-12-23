@@ -3,9 +3,20 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Logo } from "../components/Logo";
 import { nightStory } from "../lib/nightStory";
+import { yellowStory } from "../lib/yellowStory";
 import { SiteHeader } from "../components/SiteHeader";
 
 const POSTS = [
+  {
+    slug: nightStory.path.split("/").pop(),
+    title: nightStory.headline,
+    excerpt: "В 23:10 спицы тёмные. В 01:03 они уже серебристые. Переключайте кадры и следите за тремя буквами на спице.",
+    date: nightStory.dateLabel,
+    readTime: nightStory.readTime,
+    image: "/night-teaser.webp",
+    tag: "Ночная смена",
+    tagColor: "#ff9b48",
+  },
   {
     slug: "polirovka-kuzova-honda-crz",
     title: "Полировка кузова Honda CR-Z: убираем царапины и свили",
@@ -119,7 +130,7 @@ export default function Blog() {
         .blog-lead > div { padding: 32px; align-self: center; }
         .blog-lead span { color: #ff9b48; font-size: 13px; font-weight: 750; }
         .blog-lead time { font-size: 13px; color: #bbbcc5; margin-left: 14px; }
-        .blog-lead h2 { margin: 14px 0; font: 760 clamp(26px, 3vw, 34px)/1.1 var(--sans); letter-spacing: -.035em; }
+        .blog-lead h2 { margin: 14px 0; font: 760 clamp(26px, 3vw, 34px)/1.1 var(--sans); letter-spacing: -.035em; text-wrap: balance; }
         .blog-lead p { font-size: 16px; color: #cccdd4; line-height: 1.55; }
         .blog-lead strong { display: inline-block; color: #ff9b48; margin-top: 18px; font-size: 15px; }
         .blog-lead:hover { border-color: #ff9b48; }
@@ -127,7 +138,7 @@ export default function Blog() {
         @media (max-width: 768px) {
           .blog-hero { padding: 98px 20px 32px !important; }
           .blog-lead { grid-template-columns: 1fr; }
-          .blog-lead img { height: auto; aspect-ratio: 1.7; }
+          .blog-lead img { height: auto; aspect-ratio: 1.55; }
           .blog-lead > div { padding: 20px; }
           .blog-grid { padding: 0 20px 80px !important; grid-template-columns: 1fr !important; }
           .site-hdr-nav { display: none !important; }
@@ -154,13 +165,13 @@ export default function Blog() {
 
       {/* POSTS GRID */}
       <main className="blog-grid" style={{ maxWidth: 900, margin: "0 auto", padding: "0 40px 100px", display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 24 }}>
-        <Link to={nightStory.path} className="blog-lead">
-          <img src="/night-teaser.webp" alt="Диск MKW с проточенными спицами на станке BI Color" width="810" height="589" fetchPriority="high" />
+        <Link to={yellowStory.path} className="blog-lead">
+          <img src={yellowStory.teaser} alt={yellowStory.alt} width="744" height="600" fetchPriority="high" />
           <div>
-            <span>Ночная смена</span>{" "}<time dateTime={nightStory.date}>{nightStory.dateLabel}</time>
-            <h2>{nightStory.headline}</h2>
-            <p>В 23:10 спицы тёмные. В 01:03 они уже серебристые. Переключайте кадры и следите за тремя буквами на спице.</p>
-            <strong>Смотреть фотоисторию →</strong>
+            <span>Из мастерской</span>{" "}<time dateTime={yellowStory.date}>{yellowStory.dateLabel}</time>
+            <h2>{yellowStory.headline}</h2>
+            <p>Четыре буквы, «2.0» и вырез посередине суппорта. Сравните обе стороны машины и найдите, куда поместились цифры.</p>
+            <strong>Сравнить фотографии →</strong>
           </div>
         </Link>
         {POSTS.map((post) => (
