@@ -1,0 +1,54 @@
+a.vko-banner {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 42px);
+  padding-right: 32px;
+  margin-bottom: 24px;
+  background: linear-gradient(110deg, #38190f, #21131b 50%, #25111f);
+  color: white;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px #ff723758;
+  font: 16px/1.55 var(--sans);
+  text-decoration: none;
+  transition: box-shadow .2s;
+}
+.vko-banner:is(:hover,:focus-visible) { box-shadow: inset 0 0 0 2px #ff7b31; }
+.vko-stub {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  align-self: stretch;
+  padding: 26px 40px;
+  font: 900 27px/1 var(--sans);
+  letter-spacing: 2px;
+  background: linear-gradient(145deg, #ff7800, #fa105c);
+  border-radius: 20px 0 0 20px;
+  border-right: 2px dashed #fffc;
+  position: relative;
+}
+.vko-stub::before, .vko-stub::after {
+  content: "";
+  position: absolute;
+  background: #08090c;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  right: -12px;
+  top: -11px;
+}
+.vko-stub::after { top: auto; bottom: -11px; }
+.vko-stub svg { width: 46px; height: 46px; }
+.vko-message { padding: 26px 0; flex: 1; color: #e3d4d1; }
+.vko-message strong { display: block; margin-bottom: 8px; font: 800 clamp(23px, 2.5vw, 32px)/1.12 var(--sans); color: #fff; letter-spacing: -.03em; }
+.vko-message b { color: #ffac6c; }
+.vko-go { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 750; background: #fff; color: #171217; padding: 12px 20px; border-radius: 32px; }
+.vko-go span { font: 22px/1 var(--sans); }
+@media (max-width: 800px) {
+  a.vko-banner { padding: 20px; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .vko-stub { display: flex; gap: 10px; align-items: center; color: #ff9a50; font-size: 16px; padding: 0 0 12px; border: 0; border-bottom: 1px dashed #ff906566; background: none; }
+  .vko-stub svg { width: 24px; height: 24px; }
+  .vko-stub::before, .vko-stub::after { display: none; }
+  .vko-message { padding: 0; font-size: 15px; }
+  .vko-go { padding: 11px 16px; }
+}

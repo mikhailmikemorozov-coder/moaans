@@ -7,6 +7,8 @@ import RemontDiskov from "./pages/RemontDiskov";
 import PokraskaSupportov from "./pages/PokraskaSupportov";
 import Tseny from "./pages/Tseny";
 import Blog from "./pages/Blog";
+import Vnukovo from "./pages/Vnukovo";
+import { vnukovo } from "./lib/vnukovo";
 import NightShift from "./pages/posts/NightShift";
 import { nightStory } from "./lib/nightStory";
 import YellowCalipers from "./pages/posts/YellowCalipers";
@@ -47,6 +49,7 @@ export default function AppRouter() {
         <Route path="/pokraska-supportov-moskva" element={<PokraskaSupportov />} />
         <Route path="/tseny" element={<Tseny />} />
         <Route path="/blog" element={<Blog />} />
+        <Route path={vnukovo.path} element={<Vnukovo />} />
         <Route path={yellowStory.path} element={<YellowCalipers />} />
         <Route path={nightStory.path} element={<NightShift />} />
         <Route path="/blog/almaznaya-prochka-diskov-chto-eto" element={<AlmaznajaProchkaPost />} />

@@ -8,6 +8,8 @@ import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { contactLinks } from "./lib/contactLinks";
 import { yellowStory } from "./lib/yellowStory";
+import VnukovoBanner from "./components/VnukovoBanner";
+import { readTripBooking, vnukovo } from "./lib/vnukovo";
 import { bcEnabled, sendLead } from "./lib/bcApi";
 import SmartCaptcha from "./components/SmartCaptcha";
 import OrderStatusModal from "./components/OrderStatusModal";
@@ -296,9 +298,10 @@ export default function App() {
   const [activeService, setActiveService] = useState(null);
   const [params] = useSearchParams();
   const initialService = SERVICES.find(s => s.slug === params.get("service"));
-  const sourcePage = initialService?.url;
-  const [promotion, setPromotion] = useState("");
-  const [withQuote, setWithQuote] = useState(false);
+  const [trip] = useState(() => readTripBooking(params));
+  const sourcePage = trip ? vnukovo.path : initialService?.url;
+  const [promotion, setPromotion] = useState(trip?.promo ?? "");
+  const [withQuote, setWithQuote] = useState(Boolean(trip?.size));
   const sendingRef = useRef(false);
   const attempt = useRef(null);
   const [formData, setFormData] = useState(() => ({
@@ -312,17 +315,19 @@ export default function App() {
   const [leadCaptcha, setLeadCaptcha] = useState("");
   const leadCaptchaRef = useRef(null);
   const [statusOpen, setStatusOpen] = useState(false);
-  const [calcSize, setCalcSize] = useState('R17');
+  const [calcSize, setCalcSize] = useState(trip?.size ?? "R17");
   const [openFaq, setOpenFaq] = useState(null);
   const [shopOpen] = useState(getMoscowIsOpen);
   const [calcService, setCalcService] = useState('paint');
   const [calcCount, setCalcCount] = useState(4);
   const [calcColor, setCalcColor] = useState(
-    initialService?.slug === "paint" && params.get("example") === "nissan" ? "Алюмохром" : standardColor
+    !trip && initialService?.slug === "paint" && params.get("example") === "nissan" ? "Алюмохром" : standardColor
   );
-  const [tyres, setTyres] = useState({ mode: "none", frame: false, lowProfile: false });
+  const [tyres, setTyres] = useState({ mode: trip ? "car" : "none", frame: false, lowProfile: false });
   const quote = paintQuote(calcSize, calcService, calcCount, calcColor, promotion === expressTitle && !receipt, tyres);
   const selectedService = withQuote ? (calcService === "paint" ? paintTitle : combined) : formData.service;
+  const tripActive = promotion === trip?.promo && selectedService === paintTitle && (!withQuote || tyres.mode === "car");
+  const activePromo = promotion === trip?.promo && !tripActive ? "" : promotion;
   const canSend = Boolean(bcEnabled && formData.name.trim() && formData.phone.replace(/\D/g, "").length === 11 && !sending);
 
   useEffect(() => {
@@ -349,7 +354,7 @@ export default function App() {
     setSending(true);
     setSendFailed("");
     try {
-      const data = leadData(formData, { quote: withQuote ? quote : null, promo: promotion, page: sourcePage });
+      const data = leadData(formData, { quote: withQuote ? quote : null, promo: activePromo, page: sourcePage });
       attempt.current = requestFor(data, attempt.current);
       const result = await deliverLead({
         data, requestId: attempt.current.id,
@@ -877,6 +882,7 @@ export default function App() {
       <section id="promos" className="section-pad" style={{ padding: "80px 40px", maxWidth: 1200, margin: "0 auto" }}>
         <p className="section-kicker">Актуальные предложения</p>
         <h2 className="section-title">Акции и <span className="grad-text">спецпредложения</span></h2>
+        <VnukovoBanner />
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }} className="promos-grid">
           {PROMOS.map((p, i) => (
@@ -1324,7 +1330,7 @@ export default function App() {
                   <button type="button" disabled={sending} onClick={() => scrollTo("prices")}>Изменить расчёт ↑</button>
                 </div>
               )}
-              {promotion && <div className="booking-promo">{promotion}
+              {activePromo && <div className="booking-promo">{activePromo}
                 <button type="button" disabled={sending} onClick={() => setPromotion("")}>Убрать</button>
               </div>}
               <div className="grid-2">
@@ -1341,6 +1347,7 @@ export default function App() {
                 <label htmlFor="lead-service" style={{ fontSize: 13, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8, letterSpacing: .5 }}>Услуга</label>
                 <select className="input-field" id="lead-service" disabled={sending} value={selectedService} onChange={e => {
                   setWithQuote(false);
+                  if (promotion === trip?.promo) setPromotion("");
                   setFormData({ ...formData, service: e.target.value });
                 }}>
                   <option value="">Выберите услугу</option>
@@ -1350,7 +1357,7 @@ export default function App() {
               </div>
               <div>
                 <label htmlFor="lead-comment" style={{ fontSize: 13, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8, letterSpacing: .5 }}>Комментарий (необязательно)</label>
-                <textarea id="lead-comment" maxLength={1000} disabled={sending} className="input-field" rows={3} placeholder={selectedService === "Ремонт и восстановление" ? "Укажите диаметр диска и опишите повреждение" : selectedService === "Покраска суппортов" ? "Модель авто, количество суппортов, цвет и текст надписи" : "Опишите задачу, марку авто, размер дисков..."} value={formData.comment} onChange={e => setFormData({ ...formData, comment: e.target.value })} style={{ resize: "vertical" }} />
+                <textarea id="lead-comment" maxLength={1000} disabled={sending} className="input-field" rows={3} placeholder={tripActive ? "Когда хотите оставить и забрать машину? Укажите даты, время и модель авто" : selectedService === "Ремонт и восстановление" ? "Укажите диаметр диска и опишите повреждение" : selectedService === "Покраска суппортов" ? "Модель авто, количество суппортов, цвет и текст надписи" : "Опишите задачу, марку авто, размер дисков..."} value={formData.comment} onChange={e => setFormData({ ...formData, comment: e.target.value })} style={{ resize: "vertical" }} />
               </div>
               {bcEnabled && (
                 <input type="text" name="website" value={honeypot} onChange={e => setHoneypot(e.target.value)}

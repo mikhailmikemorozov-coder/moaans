@@ -1,4 +1,5 @@
 import { rub } from "./prices.js";
+import { vnukovo } from "./vnukovo.js";
 
 export const servicePages = {
   paint: "/pokraska-diskov-moskva",
@@ -32,7 +33,7 @@ export const formatQuote = q => [
 
 export function leadData(form, { quote, promo, page } = {}) {
   // Only known paths. Never forward the original query string or arbitrary URL parameters.
-  const source = Object.values(servicePages).includes(page) ? page : (quote ? "Калькулятор" : "Главная");
+  const source = page === vnukovo.path || Object.values(servicePages).includes(page) ? page : (quote ? "Калькулятор" : "Главная");
   const service = quote ? formatQuote(quote) : form.service;
   const details = [service, promo && "Акция «" + promo + "»", source].filter(Boolean);
   return {

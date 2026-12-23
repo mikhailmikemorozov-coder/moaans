@@ -4,10 +4,12 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { nightStory } from './src/lib/nightStory.js'
 import { yellowStory } from './src/lib/yellowStory.js'
+import { vnukovo } from './src/lib/vnukovo.js'
 import { caliperMeta } from './src/lib/caliperMeta.js'
 import { mkdirSync, readFileSync, writeFileSync } from 'fs'
 
 const routeMeta = {
+  [vnukovo.path.slice(1)]: vnukovo,
   'shinomontazh-moskva': {
     title: 'Шиномонтаж в Москве — балансировка, монтаж шин | BI Color',
     description: 'Шиномонтаж и балансировка в Москве: легковые ' + from(minimum.tyre) + '/колесо, джипы, рамные авто. Без записи, ежедневно 10:00–19:00. Внуково, Центральная ул. 18с2.',
