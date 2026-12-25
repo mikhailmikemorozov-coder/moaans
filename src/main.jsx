@@ -16,6 +16,13 @@ document.addEventListener("click", event => {
   if (goal) reachGoal(goal);
 }, true);
 
+// Vite supplies metadata for crawlers. Remove those static copies once
+// React takes over so the previous page cannot keep its canonical URL.
+document.head.querySelectorAll(
+  'title, link[rel="canonical"], meta[name="description"], meta[property="og:title"], ' +
+  'meta[property="og:description"], meta[property="og:image"], meta[property="og:type"], meta[property="og:url"]'
+).forEach(tag => tag.remove());
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
