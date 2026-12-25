@@ -3,6 +3,7 @@ import process from 'node:process'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { nightStory } from './src/lib/nightStory.js'
+import { rimStory } from './src/lib/rimStory.js'
 import { yellowStory } from './src/lib/yellowStory.js'
 import { vnukovo } from './src/lib/vnukovo.js'
 import { caliperMeta } from './src/lib/caliperMeta.js'
@@ -36,6 +37,7 @@ const routeMeta = {
     description: 'Цены на покраску дисков, алмазную проточку, ремонт и восстановление, покраску суппортов в Москве. BI Color, Внуково. +7 (925) 110-10-52.',
     canonical: 'https://bi-color.ru/tseny',
   },
+  [rimStory.path.slice(1)]: rimStory,
   [yellowStory.path.slice(1)]: yellowStory,
   [nightStory.path.slice(1)]: nightStory,
   'blog': {
@@ -131,7 +133,7 @@ function injectMeta(html, meta) {
     /<meta property="og:description" content="[^"]*"/,
     `<meta property="og:description" content="${meta.description}"`
   )
-  if (meta === nightStory || meta === yellowStory) {
+  if (meta === nightStory || meta === yellowStory || meta === rimStory) {
     result = result.replace('property="og:type" content="website"', 'property="og:type" content="article"')
   }
   if (meta.image) {

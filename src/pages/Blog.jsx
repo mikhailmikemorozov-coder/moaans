@@ -5,8 +5,19 @@ import { Logo } from "../components/Logo";
 import { nightStory } from "../lib/nightStory";
 import { yellowStory } from "../lib/yellowStory";
 import { SiteHeader } from "../components/SiteHeader";
+import { rimStory } from "../lib/rimStory";
 
 const POSTS = [
+  {
+    slug: yellowStory.path.split("/").pop(),
+    title: yellowStory.headline,
+    excerpt: "Четыре буквы, «2.0» и вырез посередине суппорта. Сравните обе стороны машины и найдите, куда поместились цифры.",
+    date: yellowStory.dateLabel,
+    readTime: yellowStory.readTime,
+    image: yellowStory.teaser,
+    tag: "Из мастерской",
+    tagColor: "#ffda36",
+  },
   {
     slug: nightStory.path.split("/").pop(),
     title: nightStory.headline,
@@ -117,6 +128,9 @@ export default function Blog() {
         <meta name="description" content="Статьи об алмазной проточке, покраске и восстановлении дисков. Советы от мастеров BI Color в Москве." />
         <link rel="canonical" href="https://bi-color.ru/blog" />
         <link rel="alternate" type="application/rss+xml" title="BI Color — блог о дисках (Яндекс.Турбо)" href="https://bi-color.ru/turbo.rss" />
+        <meta property="og:url" content="https://bi-color.ru/blog" />
+        <meta property="og:type" content="website" />
+        <meta property="og:description" content="Статьи об алмазной проточке, покраске и восстановлении дисков. Советы от мастеров BI Color в Москве." />
         <meta property="og:title" content="Блог BI Color — о дисках и покрытиях" />
         <meta property="og:image" content="https://bi-color.ru/og-image.png" />
       </Helmet>
@@ -165,13 +179,13 @@ export default function Blog() {
 
       {/* POSTS GRID */}
       <main className="blog-grid" style={{ maxWidth: 900, margin: "0 auto", padding: "0 40px 100px", display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 24 }}>
-        <Link to={yellowStory.path} className="blog-lead">
-          <img src={yellowStory.teaser} alt={yellowStory.alt} width="744" height="600" fetchPriority="high" />
+        <Link to={rimStory.path} className="blog-lead">
+          <img src={rimStory.teaser} alt={rimStory.alt} width="744" height="600" fetchPriority="high" />
           <div>
-            <span>Из мастерской</span>{" "}<time dateTime={yellowStory.date}>{yellowStory.dateLabel}</time>
-            <h2>{yellowStory.headline}</h2>
-            <p>Четыре буквы, «2.0» и вырез посередине суппорта. Сравните обе стороны машины и найдите, куда поместились цифры.</p>
-            <strong>Сравнить фотографии →</strong>
+            <span>Из мастерской</span>{" "}<time dateTime={rimStory.date}>{rimStory.dateLabel}</time>
+            <h2>{rimStory.headline}</h2>
+            <p>На второй секунде сварки на краю диска появляется маленькая буква V. Откуда она взялась? Ответ нашёлся на фото, снятом четырьмя минутами раньше.</p>
+            <strong>Смотреть видео · 0:03 →</strong>
           </div>
         </Link>
         {POSTS.map((post) => (

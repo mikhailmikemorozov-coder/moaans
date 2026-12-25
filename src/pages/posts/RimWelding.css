@@ -1,0 +1,89 @@
+.rim-story {
+  --ember: #ffaa66;
+  --silver: #b9bdca;
+  --line: #30323a;
+  background: #0a0b0f;
+  color: #faf9f7;
+  font: 17px/1.55 var(--sans);
+  letter-spacing: 0;
+}
+.rim-story *, .rim-story *::before, .rim-story *::after { box-sizing: border-box; }
+.rim-story :is(main, footer) { width: min(1100px, 90%); margin: auto; }
+.rim-story main { padding-top: 70px; }
+.rim-story :is(figure, h1, h2) { margin: 0; }
+.rim-story img { width: 100%; height: auto; display: block; border-radius: 16px; background: #191a20; }
+.rim-story a { color: inherit; text-decoration: none; }
+.rim-story a:hover, .rim-story figcaption b { color: var(--ember); }
+.rim-story :focus-visible { outline: 3px solid var(--ember); outline-offset: 4px; }
+.rim-story button { color: inherit; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+.rim-story :is(h1, h2) { text-wrap: balance; font-weight: 800; letter-spacing: -.045em; line-height: 1.06; }
+.rim-story h1 { font-size: clamp(32px, 3.68vw, 53px); margin: 20px 0 28px; }
+.rim-story h1 em { color: var(--ember); font-style: normal; display: block; text-wrap: wrap; }
+.rim-story h2 { font-size: clamp(32px, 3.3vw, 44px); margin-bottom: 20px; }
+.rim-story p { text-wrap: pretty; }
+.rim-intro, .rim-earlier {
+  display: grid; grid-template-columns: 1.15fr 1fr;
+  align-items: center; gap: clamp(36px, 7vw, 100px);
+}
+.rim-story article > :is(header, section) { padding: clamp(42px, 4.8vw, 70px) 0; border-bottom: 1px solid var(--line); }
+.rim-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: clamp(32px, 4vw, 56px); font-size: 14px; color: var(--silver); }
+.rim-meta a { color: #fff; }
+.rim-story .rim-label {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 17px; font-size: 12px;
+  letter-spacing: .13em; font-weight: 750; color: var(--ember); text-transform: uppercase;
+}
+.rim-label::before { content: ""; background: currentColor; width: 30px; height: 2px; }
+.rim-lead { color: #e6e7ed; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.48; }
+.rim-guide { border-left: 2px solid var(--ember); padding-left: 18px; margin-top: 28px; color: #c8cbd5; }
+.rim-story figcaption { color: var(--silver); font-size: 15px; line-height: 1.5; margin-top: 12px; text-wrap: pretty; }
+.rim-story figcaption b { margin-right: 6px; font-variant-numeric: tabular-nums; }
+.rim-screen { aspect-ratio: 4 / 5; border-radius: 20px; position: relative; background: #16171c; }
+.rim-screen > * { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.rim-screen img { border-radius: inherit; }
+.rim-play span, .rim-frame span {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 6%; padding: 14px 21px;
+  font-size: 16px; font-weight: 720; white-space: nowrap; display: flex; gap: 10px; align-items: center;
+  border-radius: 40px; background: #fff; color: #13141a; box-shadow: 0 4px 30px #0006;
+}
+.rim-play:hover span { background: var(--ember); }
+.rim-frame span { color: white; background: #101117e6; }
+.rim-frame::after {
+  content: ""; position: absolute; top: 51%; left: 49%; transform: translate(-50%, -50%);
+  width: 19%; aspect-ratio: 1; border-radius: 50%; border: 3px solid #ff7614; box-shadow: 0 0 0 1px #0005;
+}
+.rim-media figcaption { display: flex; align-items: center; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; margin-top: 6px; font-size: 14px; }
+.rim-media figcaption button { color: var(--ember); min-height: 44px; font-weight: 660; }
+.rim-media figcaption button:hover, .rim-media a { text-decoration: underline; text-underline-offset: 4px; }
+.rim-earlier { grid-template-columns: .86fr 1.14fr; }
+.rim-copy, .rim-angles > p { font-size: clamp(17px, 1.5vw, 20px); color: #d9dbe3; line-height: 1.65; }
+.rim-copy h2 { color: #faf9f7; }
+.rim-copy p + p { margin-top: 18px; }
+.rim-angles > p { max-width: 720px; margin-bottom: 30px; }
+.rim-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.rim-advice { max-width: 710px; margin: auto; }
+.rim-actions, .rim-story footer { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+.rim-actions { margin-top: 30px; font-size: 16px; font-weight: 700; color: #fff; }
+.rim-actions a:first-child { border-radius: 40px; background: var(--ember); color: #141416; padding: 13px 22px; }
+.rim-actions a:first-child:hover { background: #ffc38f; }
+.rim-more { padding: 40px 0; font-size: clamp(19px, 2vw, 25px); font-weight: 670; }
+.rim-story footer { justify-content: space-between; border-top: 1px solid var(--line); padding: 28px 0; color: var(--silver); font-size: 15px; }
+.rim-story .shdr-cta, .rim-story .shdr-phone { font-family: var(--sans) !important; }
+@media (min-width: 1200px) and (max-width: 1380px) {
+  .rim-story .shdr-nav { display: none; }
+  .rim-story .shdr-burger { display: flex !important; }
+}
+@media (max-width: 800px) {
+  .rim-story :is(main, footer) { max-width: 540px; }
+  .rim-story article > :is(header, section) { padding: 36px 0; }
+  .rim-story article > header { padding: 24px 0; }
+  .rim-intro, .rim-earlier, .rim-pair { grid-template-columns: 1fr; gap: 24px; }
+  .rim-earlier .rim-copy { grid-row: 1; }
+  .rim-meta { gap: 6px 14px; margin-bottom: 22px; font-size: 13px; }
+  .rim-story .rim-label { font-size: 11px; letter-spacing: .08em; gap: 8px; margin-bottom: 12px; }
+  .rim-story h1 { margin: 12px 0 18px; font-size: clamp(32px, 9.5vw, 52px); }
+  .rim-story h2 { font-size: clamp(28px, 7.4vw, 38px); }
+  .rim-guide { font-size: 16px; padding-left: 14px; margin-top: 16px; }
+  .rim-play span { top: 24%; bottom: auto; transform: translate(-50%, -50%); }
+  .rim-play:hover span { background: #fff; }
+  .rim-media figcaption { font-size: 13px; }
+}
