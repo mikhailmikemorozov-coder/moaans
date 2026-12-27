@@ -1,0 +1,27 @@
+.rim-story.spokes-story { --ember: #a2efb9; }
+.spokes-story h1 { font-size: clamp(38px, 4.8vw, 70px); }
+.spokes-story .rim-screen { overflow: hidden; scroll-margin: 82px 0 70px; }
+.spokes-story .rim-play span { bottom: 7%; top: auto; transform: translateX(-50%); }
+.spokes-story .rim-play:focus-visible { outline-offset: -5px; }
+.spokes-story .rim-media figcaption { margin-top: 12px; }
+.spokes-frames { display: flex; align-items: center; gap: 8px; }
+.spokes-frames button {
+  border: 1px solid #484c55;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-variant-numeric: tabular-nums;
+}
+.spokes-frames button:hover { border-color: var(--ember); }
+.spokes-frames button[aria-pressed="true"] { background: var(--ember); color: #101b14; }
+.spokes-story .rim-actions a:first-child:hover { background: #c2f6d1; }
+.spokes-story blockquote {
+  margin: 24px 0; padding-left: 20px; color: var(--ember);
+  border-left: 2px solid currentColor; font-size: 1.1em; font-weight: 600;
+}
+@media (max-width: 800px) {
+  .spokes-story h1 { font-size: clamp(36px, 11vw, 56px); }
+  .spokes-story .rim-play span { top: 15%; bottom: auto; transform: translate(-50%, -50%); }
+}
+@media (max-width: 380px) {
+  .spokes-frames button { padding: 0 10px; }
+}

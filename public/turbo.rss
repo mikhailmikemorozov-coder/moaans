@@ -11,6 +11,25 @@
     <language>ru</language>
 
     <item turbo="true">
+      <title>Куда пропали спицы?</title>
+      <link>https://bi-color.ru/blog/kuda-propali-spitsy</link>
+      <pubDate>Sun, 27 Dec 2026 13:00:00 +0300</pubDate>
+      <author>BI Color</author>
+      <turbo:content><![CDATA[
+        <header>
+          <h1>Куда пропали спицы?</h1>
+          <figure>
+            <img src="https://bi-color.ru/spokes-cover.jpg" alt="Чёрный диск с пятью серебристыми контурами"/>
+            <figcaption>Широкие спицы похожи на лепестки. Между ними видны маленькие треугольники.</figcaption>
+          </figure>
+        </header>
+        <p>На отметке 5,4 секунды в нашем ролике блестит почти сплошной круг. Через десятую долю секунды уже можно пересчитать пять чёрных лепестков. На фотографии крупным планом видно, что блестит только узкая грань по краю каждого из них.</p>
+        <p>Если хотите похожий рисунок, покажите нам на фото одной спицы, где оставить блеск. Пришлите и общий вид своего диска, чтобы мы увидели, как устроены его грани.</p>
+        <p><a href="https://bi-color.ru/blog/kuda-propali-spitsy">Смотреть видео и сравнить два стоп-кадра</a></p>
+      ]]></turbo:content>
+    </item>
+
+    <item turbo="true">
       <title>Что видно, когда гаснет дуга?</title>
       <link>https://bi-color.ru/blog/svarka-diska-kogda-gasnet-duga</link>
       <pubDate>Fri, 25 Dec 2026 13:00:00 +0300</pubDate>

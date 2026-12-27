@@ -5,9 +5,20 @@ import { Logo } from "../components/Logo";
 import { nightStory } from "../lib/nightStory";
 import { yellowStory } from "../lib/yellowStory";
 import { SiteHeader } from "../components/SiteHeader";
+import { spokesStory } from "../lib/spokesStory";
 import { rimStory } from "../lib/rimStory";
 
 const POSTS = [
+  {
+    slug: rimStory.path.split("/").pop(),
+    title: rimStory.headline,
+    excerpt: "На второй секунде сварки на краю диска появляется маленькая буква V. Откуда она взялась? Ответ нашёлся на фото, снятом четырьмя минутами раньше.",
+    date: rimStory.dateLabel,
+    readTime: rimStory.readTime,
+    image: rimStory.teaser,
+    tag: "Из мастерской",
+    tagColor: "#ffaa66",
+  },
   {
     slug: yellowStory.path.split("/").pop(),
     title: yellowStory.headline,
@@ -179,13 +190,13 @@ export default function Blog() {
 
       {/* POSTS GRID */}
       <main className="blog-grid" style={{ maxWidth: 900, margin: "0 auto", padding: "0 40px 100px", display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 24 }}>
-        <Link to={rimStory.path} className="blog-lead">
-          <img src={rimStory.teaser} alt={rimStory.alt} width="744" height="600" fetchPriority="high" />
+        <Link to={spokesStory.path} className="blog-lead">
+          <img src={spokesStory.teaser} alt={spokesStory.alt} width="744" height="600" fetchPriority="high" />
           <div>
-            <span>Из мастерской</span>{" "}<time dateTime={rimStory.date}>{rimStory.dateLabel}</time>
-            <h2>{rimStory.headline}</h2>
-            <p>На второй секунде сварки на краю диска появляется маленькая буква V. Откуда она взялась? Ответ нашёлся на фото, снятом четырьмя минутами раньше.</p>
-            <strong>Смотреть видео · 0:03 →</strong>
+            <span>Из мастерской</span>{" "}<time dateTime={spokesStory.date}>{spokesStory.dateLabel}</time>
+            <h2>{spokesStory.headline}</h2>
+            <p>На станке крутится блестящая тарелка. Мгновение спустя на её месте пять чёрных лепестков. Переключайте два стоп-кадра и следите за краем диска.</p>
+            <strong>Смотреть видео · {spokesStory.duration} →</strong>
           </div>
         </Link>
         {POSTS.map((post) => (
