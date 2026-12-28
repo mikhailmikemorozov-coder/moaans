@@ -1,7 +1,7 @@
 {
-  "version": "2.1.15",
-  "build": 32,
-  "notes": "Шиномонтаж отдельной вкладкой приёмки",
-  "sha256": "68ed06eee350eae58fdcb649a5a2bbfe02db69810c940bca49278f0c3608afe5",
+  "version": "2.1.17",
+  "build": 34,
+  "notes": "Сессия до 30 дней и быстрый вход на Android. Автосервис — календарь, топливо и акт приёма.",
+  "sha256": "4f5c1b396ad8a8367bc718fd83a235bcfd77d7c3ae507baa33627471b38fc771",
   "url": "https://bi-color.ru/app/bicolor.apk"
 }
