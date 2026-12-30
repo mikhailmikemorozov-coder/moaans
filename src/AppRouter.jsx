@@ -9,6 +9,8 @@ import Tseny from "./pages/Tseny";
 import Blog from "./pages/Blog";
 import Vnukovo from "./pages/Vnukovo";
 import { vnukovo } from "./lib/vnukovo";
+import Probe from "./pages/posts/Probe";
+import { probeStory } from "./lib/probeStory";
 import Spokes from "./pages/posts/Spokes";
 import { spokesStory } from "./lib/spokesStory";
 import RimWelding from "./pages/posts/RimWelding";
@@ -54,6 +56,7 @@ export default function AppRouter() {
         <Route path="/tseny" element={<Tseny />} />
         <Route path="/blog" element={<Blog />} />
         <Route path={vnukovo.path} element={<Vnukovo />} />
+        <Route path={probeStory.path} element={<Probe />} />
         <Route path={spokesStory.path} element={<Spokes />} />
         <Route path={rimStory.path} element={<RimWelding />} />
         <Route path={yellowStory.path} element={<YellowCalipers />} />

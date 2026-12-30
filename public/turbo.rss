@@ -11,6 +11,25 @@
     <language>ru</language>
 
     <item turbo="true">
+      <title>Щуп и его двойник</title>
+      <link>https://bi-color.ru/blog/shchup-i-ego-dvoynik</link>
+      <pubDate>Wed, 30 Dec 2026 13:00:00 +0300</pubDate>
+      <author>BI Color</author>
+      <turbo:content><![CDATA[
+        <header>
+          <h1>Щуп и его двойник</h1>
+          <figure>
+            <img src="https://bi-color.ru/probe-cover.jpg" alt="Щуп станка над серебристой спицей"/>
+            <figcaption>Поищите кончик иголки под зелёным кольцом.</figcaption>
+          </figure>
+        </header>
+        <p>Сняли щуп так близко, что иголка будто ушла в металл. На другом снимке между кончиком и его отражением на спице видна узкая полоска тени. Вот где прячется двойник!</p>
+        <p>Если заметили на диске подозрительную полоску, снимите её прямо и чуть сбоку. Оставьте в кадре отверстие под болт. Если полоска сместилась относительно него, это может быть отражение.</p>
+        <p><a href="https://bi-color.ru/blog/shchup-i-ego-dvoynik">Рассмотреть все шесть фотографий из мастерской</a></p>
+      ]]></turbo:content>
+    </item>
+
+    <item turbo="true">
       <title>Куда пропали спицы?</title>
       <link>https://bi-color.ru/blog/kuda-propali-spitsy</link>
       <pubDate>Sun, 27 Dec 2026 13:00:00 +0300</pubDate>

@@ -6,9 +6,20 @@ import { nightStory } from "../lib/nightStory";
 import { yellowStory } from "../lib/yellowStory";
 import { SiteHeader } from "../components/SiteHeader";
 import { spokesStory } from "../lib/spokesStory";
+import { probeStory } from "../lib/probeStory";
 import { rimStory } from "../lib/rimStory";
 
 const POSTS = [
+  {
+    slug: spokesStory.path.split("/").pop(),
+    title: spokesStory.headline,
+    excerpt: "На станке крутится блестящая тарелка. Мгновение спустя на её месте пять чёрных лепестков. Переключайте два стоп-кадра и следите за краем диска.",
+    date: spokesStory.dateLabel,
+    readTime: spokesStory.readTime,
+    image: spokesStory.teaser,
+    tag: "Из мастерской",
+    tagColor: "#ffaa66",
+  },
   {
     slug: rimStory.path.split("/").pop(),
     title: rimStory.headline,
@@ -190,13 +201,13 @@ export default function Blog() {
 
       {/* POSTS GRID */}
       <main className="blog-grid" style={{ maxWidth: 900, margin: "0 auto", padding: "0 40px 100px", display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 24 }}>
-        <Link to={spokesStory.path} className="blog-lead">
-          <img src={spokesStory.teaser} alt={spokesStory.alt} width="744" height="600" fetchPriority="high" />
+        <Link to={probeStory.path} className="blog-lead">
+          <img src={probeStory.teaser} alt={probeStory.alt} width="744" height="600" fetchPriority="high" />
           <div>
-            <span>Из мастерской</span>{" "}<time dateTime={spokesStory.date}>{spokesStory.dateLabel}</time>
-            <h2>{spokesStory.headline}</h2>
-            <p>На станке крутится блестящая тарелка. Мгновение спустя на её месте пять чёрных лепестков. Переключайте два стоп-кадра и следите за краем диска.</p>
-            <strong>Смотреть видео · {spokesStory.duration} →</strong>
+            <span>Из мастерской</span>{" "}<time dateTime={probeStory.date}>{probeStory.dateLabel}</time>
+            <h2>{probeStory.headline}</h2>
+            <p>Тонкая иголка будто уходит в металл. Отодвинем камеру, найдём её на целом диске и посмотрим, где заканчивается щуп и начинается отражение.</p>
+            <strong>Рассмотреть фото · {probeStory.readTime} →</strong>
           </div>
         </Link>
         {POSTS.map((post) => (

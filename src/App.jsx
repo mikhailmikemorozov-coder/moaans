@@ -7,7 +7,7 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { contactLinks } from "./lib/contactLinks";
-import { spokesStory } from "./lib/spokesStory";
+import { probeStory } from "./lib/probeStory";
 import VnukovoBanner from "./components/VnukovoBanner";
 import { readTripBooking, vnukovo } from "./lib/vnukovo";
 import { bcEnabled, sendLead } from "./lib/bcApi";
@@ -848,12 +848,12 @@ export default function App() {
 
 
           </div>
-          <Link to={spokesStory.path} className="home-story">
-            <img src={spokesStory.teaser} width="744" height="600" alt={spokesStory.alt} />
+          <Link to={probeStory.path} className="home-story">
+            <img src={probeStory.teaser} width="744" height="600" alt={probeStory.alt} />
             <div>
-              <span>Из мастерской · <time dateTime={spokesStory.date}>{spokesStory.dateLabel}</time></span>
-              <strong>{spokesStory.headline}</strong>
-              <span>Смотреть видео · {spokesStory.duration} →</span>
+              <span>Из мастерской · <time dateTime={probeStory.date}>{probeStory.dateLabel}</time></span>
+              <strong>{probeStory.headline}</strong>
+              <span>Рассмотреть фото →</span>
             </div>
           </Link>
           <div className="stats-row home-stats">
