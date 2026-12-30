@@ -1,6 +1,7 @@
 import { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import App from "./App";
+import { trackPage } from "./lib/analytics";
 import PokraskaDisk from "./pages/PokraskaDisk";
 import AlmaznayaProchka from "./pages/AlmaznayaProchka";
 import RemontDiskov from "./pages/RemontDiskov";
@@ -33,20 +34,22 @@ import Polirovka from "./pages/Polirovka";
 import Himchistka from "./pages/Himchistka";
 import PolirovkaPost from "./pages/posts/PolirovkaPost";
 
-function ScrollToTop() {
+function PageEffects() {
   const { pathname, hash } = useLocation();
+  const navigation = useNavigationType();
   useEffect(() => {
     const target = hash && document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [pathname, hash]);
+  useEffect(() => trackPage(navigation), [pathname, navigation]);
   return null;
 }
 
 export default function AppRouter() {
   return (
     <>
-      <ScrollToTop />
+      <PageEffects />
       <Routes>
         <Route path="/" element={<App />} />
         <Route path="/pokraska-diskov-moskva" element={<PokraskaDisk />} />

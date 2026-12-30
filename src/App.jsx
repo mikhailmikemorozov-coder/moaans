@@ -318,7 +318,9 @@ export default function App() {
   const [calcSize, setCalcSize] = useState(trip?.size ?? "R17");
   const [openFaq, setOpenFaq] = useState(null);
   const [shopOpen] = useState(getMoscowIsOpen);
-  const [calcService, setCalcService] = useState('paint');
+  const [calcService, setCalcService] = useState(
+    initialService?.slug === "lathe" && params.get("quote") === "combined" ? "paintLathe" : "paint"
+  );
   const [calcCount, setCalcCount] = useState(4);
   const [calcColor, setCalcColor] = useState(
     !trip && initialService?.slug === "paint" && params.get("example") === "nissan" ? "Алюмохром" : standardColor

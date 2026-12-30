@@ -1,3 +1,4 @@
+import { ArticleQuote } from "../../components/ArticleQuote";
 import { fixed, from, minimum, rub } from "../../lib/prices";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -207,6 +208,7 @@ export default function AlmaznajaProchkaVideoPost() {
             <Link to="/almaznaya-prochka-diskov" style={{ display: "inline-flex", alignItems: "center", padding: "12px 28px", background: "transparent", color: "#fff", border: "1.5px solid rgba(0,212,255,.4)", borderRadius: 50, fontFamily: "'Rajdhani'", fontSize: 15, fontWeight: 700, letterSpacing: 1 }}>
               Страница услуги →
             </Link>
+            <ArticleQuote combined />
           </div>
         </div>
 

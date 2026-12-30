@@ -1,3 +1,4 @@
+import { ArticleQuote } from "../../components/ArticleQuote";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Logo } from "../../components/Logo";
@@ -88,15 +89,16 @@ export default function WorkNissanQashqaiPost() {
         </div>
       </div>
 
+      <article>
       {/* ARTICLE BODY */}
-      <article className="article post-body" style={{ maxWidth: 780, margin: "0 auto", padding: "32px 40px 0" }}>
+      <div className="article post-body" style={{ maxWidth: 780, margin: "0 auto", padding: "32px 40px 0" }}>
         <p>
           Клиент привёз четыре диска Nissan R17 — заводской серебристый потускнел, появились потёртости и пятна от реагентов. Задача: восстановить внешний вид, сохранив оригинальный металлический характер цвета.
         </p>
         <p>
           Технология — трёхэтапная. <strong>Порошковый грунт</strong> создаёт адгезионную основу и защищает металл. Затем наносится <strong>алюмохром жидким способом</strong> — это не порошок, а жидкая краска, которую распыляют как лак: только она даёт тот самый холодный металлический блеск с алюминиевым отливом, которого не добиться порошком. Финиш — <strong>порошковый прозрачный лак</strong>, он запечатывает покрытие и даёт твёрдость.
         </p>
-      </article>
+      </div>
 
       {/* BEFORE / AFTER GRID */}
       <div style={{ maxWidth: 780, margin: "0 auto", padding: "24px 40px 0" }}>
@@ -149,7 +151,7 @@ export default function WorkNissanQashqaiPost() {
       </div>
 
       {/* SPEC TABLE */}
-      <article className="article post-body" style={{ maxWidth: 780, margin: "0 auto", padding: "40px 40px 0" }}>
+      <div className="article post-body" style={{ maxWidth: 780, margin: "0 auto", padding: "40px 40px 0" }}>
         <div style={{ background: "rgba(255,255,255,.03)", border: "1px solid rgba(255,255,255,.07)", borderRadius: 16, overflow: "hidden" }}>
           {[
             ["Автомобиль", "Nissan"],
@@ -186,8 +188,11 @@ export default function WorkNissanQashqaiPost() {
             <Link to="/pokraska-diskov-moskva" style={{ display: "inline-flex", alignItems: "center", padding: "12px 28px", background: "transparent", color: "#fff", border: "1.5px solid rgba(255,107,0,.4)", borderRadius: 50, fontFamily: "'Rajdhani'", fontSize: 15, fontWeight: 700, letterSpacing: 1 }}>
               Покраска дисков →
             </Link>
+            <ArticleQuote nissan />
           </div>
         </div>
+      </div>
+
       </article>
 
       {/* FOOTER */}

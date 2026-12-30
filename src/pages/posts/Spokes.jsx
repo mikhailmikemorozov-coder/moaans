@@ -1,3 +1,4 @@
+import { ArticleQuote } from "../../components/ArticleQuote";
 import { useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -152,6 +153,7 @@ export default function Spokes() {
             <div className="rim-actions">
               <a href={contactLinks.telegram} target="_blank" rel="noopener noreferrer">Показать свой диск ↗</a>
               <Link to="/almaznaya-prochka-diskov">Алмазная проточка и цены →</Link>
+              <ArticleQuote combined />
             </div>
           </section>
           <aside className="rim-more">

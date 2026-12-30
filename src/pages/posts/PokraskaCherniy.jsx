@@ -1,3 +1,4 @@
+import { ArticleQuote } from "../../components/ArticleQuote";
 import { from, minimum } from "../../lib/prices";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -179,6 +180,7 @@ export default function PokraskaCherniyPost() {
             <Link to="/pokraska-diskov-moskva" style={{ display: "inline-flex", alignItems: "center", padding: "12px 28px", background: "transparent", color: "#fff", border: "1.5px solid rgba(255,107,0,.4)", borderRadius: 50, fontFamily: "'Rajdhani'", fontSize: 15, fontWeight: 700, letterSpacing: 1 }}>
               Страница услуги →
             </Link>
+            <ArticleQuote />
           </div>
         </div>
 

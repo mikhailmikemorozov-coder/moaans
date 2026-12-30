@@ -1,3 +1,4 @@
+import { ArticleQuote } from "../../components/ArticleQuote";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -109,6 +110,7 @@ export default function NightShift() {
             <div className="night-actions">
               <a href="https://t.me/+79652130999" target="_blank" rel="noopener noreferrer">Показать диск мастеру ↗</a>
               <Link to="/almaznaya-prochka-diskov">Цены на проточку →</Link>
+              <ArticleQuote combined />
             </div>
           </section>
           <aside className="night-more">
